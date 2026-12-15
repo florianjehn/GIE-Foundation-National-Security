@@ -26,6 +26,13 @@ fao_tm:
   license: CC BY 4.0
   used_in: [trade_network, trade]
 
+fao_scl:
+  url: https://bulks-faostat.fao.org/production/SUA_Crops_Livestock_E_All_Data_(Normalized).zip
+  file: SUA_Crops_Livestock_E_All_Data_(Normalized).zip
+  description: FAOSTAT supply utilization accounts (2010-), incl. production of processed products, long format
+  license: CC BY 4.0
+  used_in: [trade_network, baseline]
+
 fao_rfn:
   url: https://bulks-faostat.fao.org/production/Inputs_FertilizersNutrient_E_All_Data_(Normalized).zip
   file: Inputs_FertilizersNutrient_E_All_Data_(Normalized).zip

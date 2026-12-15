@@ -151,6 +151,7 @@ uv run pytest
 ## Documentation
 
 - `CLAUDE.md`: rules and conventions for this repo
+- `docs/model_assumptions.md`: every significant assumption the model makes, and why
 - `docs/white_paper_outline.md`: the paper this model feeds
 - `docs/repo_build_spec.md`: module and data specification
 - `docs/style_guide.md`: GIE Foundation style for figures, web and text

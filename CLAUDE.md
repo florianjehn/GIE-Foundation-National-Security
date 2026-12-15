@@ -36,7 +36,9 @@ get end-to-end numbers early, then refine.
    the policy mechanisms and the numbers the program already uses.
 5. pytradeshifts: https://github.com/allfed/pytradeshifts (its `CLAUDE.md`,
    `src/model.py`, `src/preprocessing.py`, `src/utils.py`).
-6. `docs/assumptions.txt`, section M1: the resilience claims the model has to
+6. `docs/model_assumptions.md`: every significant assumption the model makes,
+   why, and whether Florian has decided it. Read it before changing a method.
+7. `docs/assumptions.txt`, section M1: the resilience claims the model has to
    test, including "livestock is a buffer".
 
 ---
@@ -71,7 +73,10 @@ get end-to-end numbers early, then refine.
      defaults, gap-filling, keeping or dropping data, numbers without a source.
      Choices that cannot change results meaningfully (formats, naming,
      numerical tolerances far below the data's precision) may be made alone,
-     and the module report still names them. If unsure, ask.
+     and the module report still names them. If unsure, ask. Record every
+     such assumption in `docs/model_assumptions.md` (what, why, status,
+     where) in the same change that introduces it, and update its status
+     when Florian decides.
    - change any scoping decision in section 3
    - drop a module
    - use any dataset that is not open (stop and ask)
@@ -88,6 +93,7 @@ get end-to-end numbers early, then refine.
 | Freed land | Grows the substitutes. Anything left over leaves production |
 | Inputs | Fertilizer (N, P, K, plus natural gas for N), pesticides, energy (diesel, power). **No feed additives** |
 | Dependency | Import dependency ratio, supplier concentration (HHI), import share weighted by geopolitical risk |
+| Trade data | **Exporter-reported** FAOSTAT bilateral trade, re-export corrected (Croft et al. 2018). Dependency headline uses imports **consumed in the country** by producing country; gross imports reported beside it. Base years 2021–2023 |
 | Geopolitical risk | **WGI Political Stability** (main) combined with **UN General Assembly voting distance** to the home country. IFPRI export restriction tracker for validation only |
 | Shocks | Exactly three: (1) fertilizer exports from Russia, Belarus and China stop; (2) natural gas price spike; (3) Brazil stops soy exports |
 | Meat buffer | Quantified: size, speed of use, cost compared with grain reserves and resilient foods |
@@ -378,6 +384,14 @@ variant outputs (keep the combined index).
    fine, or should the shock be framed globally?
 6. Whether to commit the generated scenario notebooks with their outputs, so
    GitHub shows them (default: yes, if their size stays small).
+
+### Ideas for later
+
+- **Figure: global decrease in imports** (Florian, 2026-12-15): a final figure
+  showing how much imports from all countries decrease globally. To confirm
+  when building `figures.py`: decrease by supplying country (e.g. a world
+  map of how much US imports from each country fall under the scenarios), or
+  the decrease in imports across all countries if every country shifts.
 
 ---
 
