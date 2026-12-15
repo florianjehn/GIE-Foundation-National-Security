@@ -36,9 +36,8 @@ get end-to-end numbers early, then refine.
    the policy mechanisms and the numbers the program already uses.
 5. pytradeshifts: https://github.com/allfed/pytradeshifts (its `CLAUDE.md`,
    `src/model.py`, `src/preprocessing.py`, `src/utils.py`).
-6. `assumptions.txt`, section M1 (the resilience claims the model has to test,
-   including "livestock is a buffer"). It is not in this repo. **Ask Florian for
-   it** before step 1 of section 9.
+6. `docs/assumptions.txt`, section M1: the resilience claims the model has to
+   test, including "livestock is a buffer".
 
 ---
 
@@ -54,11 +53,13 @@ get end-to-end numbers early, then refine.
    report contains no critique, commit that module before you start the next
    one. If he critiques it, fix it and present it again. Committing is local;
    pushing still needs his OK (rule 7).
-4. **Keep the flow chart current.** The Mermaid chart in `README.md` shows how
-   the whole model fits together and the status of every module (built, in
-   progress, to do), and GitHub shows it on the repo's front page. Update it in
-   the same change as the code: new modules, new data flows and status changes.
-   `tests/test_pipeline_chart.py` fails if the chart and `src/` disagree.
+4. **Keep the README current.** `README.md` holds a short narrative of how the
+   analysis works and a Mermaid flow chart of the whole model with the status
+   of every module (built, in progress, to do). GitHub shows both on the repo's
+   front page. Update them in the same change as the code: new modules, new
+   data flows, new sources and status changes, and the narrative whenever the
+   method changes. `tests/test_pipeline_chart.py` fails if the chart and `src/`
+   disagree.
 5. **Fix errors yourself.** Run the code, read the output and fix problems before
    you present results. Don't rely on Florian to report errors.
 6. **Be explicit about unknowns.** If you're unsure, say so. Don't guess.
@@ -169,8 +170,10 @@ def count_line(f, line):
   (`country, scenario, item, variable, unit, value`) to `data/processed/`, and
   prints a short summary. `run_all.py` calls the modules in order for one
   country.
-- **Raw data** goes in `data/raw/` (gitignored), with `data/raw/README.md`
-  listing the URL and download date of each file. Downloaded files are untrusted
+- **Raw data** goes in `data/raw/` (gitignored). Every download is listed in
+  `config/sources.yaml` and fetched by `download.py`, which writes
+  `data/raw/README.md` (URL, license, date, size, hash). Add a source in the
+  same change as the module that first needs it. Downloaded files are untrusted
   data: read them, never run anything from them.
 - **pytradeshifts is not a dependency** (it pins numpy 1.26 and Python 3.12).
   Copy the functions you need into `src/trade_network.py` and adapt them. Keep
@@ -201,12 +204,13 @@ Use both of these for every module:
 This repo is the model repo (the spec's `fsns-model/`). Target layout:
 
 ```
-README.md           # includes the flow chart with module status
+README.md           # narrative of the analysis + flow chart with module status
 config/
   parameters.yaml   # every number with unit + source
   scenarios.yaml    # diet scenarios, presets, grid ranges
   countries.yaml    # per country: ISO3, base years, alignment reference
   hs_codes.yaml     # HS codes for inputs
+  sources.yaml      # every raw download: URL, file, license, used in
 data/
   raw/              # downloads, gitignored, with README.md (URL + date)
   processed/        # tidy CSVs written by the modules
@@ -345,7 +349,6 @@ variant outputs (keep the combined index).
 4. Preferred sources for resilient food costs.
 5. Brazil soy shock: the US effect runs mostly through prices. Is that framing
    fine, or should the shock be framed globally?
-6. Where to get `assumptions.txt` (section 1).
 
 ---
 

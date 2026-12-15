@@ -1,0 +1,76 @@
+# Every raw download. src/download.py fetches these into data/raw/ and lists
+# them in data/raw/README.md. Add a source here in the same change as the
+# module that first needs it. URLs and licenses checked on 2026-12-15.
+#
+# Each entry: url, file (name in data/raw/), description, license, used_in
+# (the modules that read it).
+
+fao_fbs:
+  url: https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip
+  file: FoodBalanceSheets_E_All_Data_(Normalized).zip
+  description: FAOSTAT Food Balances (2010-), long format
+  license: CC BY 4.0
+  used_in: [baseline, diet]
+
+fao_qcl:
+  url: https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip
+  file: Production_Crops_Livestock_E_All_Data_(Normalized).zip
+  description: FAOSTAT crop and livestock production, area and yields, long format
+  license: CC BY 4.0
+  used_in: [trade_network, baseline, production]
+
+fao_tm:
+  url: https://bulks-faostat.fao.org/production/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).zip
+  file: Trade_DetailedTradeMatrix_E_All_Data_(Normalized).zip
+  description: FAOSTAT detailed (bilateral) trade matrix, long format
+  license: CC BY 4.0
+  used_in: [trade_network, trade]
+
+fao_rfn:
+  url: https://bulks-faostat.fao.org/production/Inputs_FertilizersNutrient_E_All_Data_(Normalized).zip
+  file: Inputs_FertilizersNutrient_E_All_Data_(Normalized).zip
+  description: FAOSTAT fertilizer use by nutrient (N, P2O5, K2O), long format
+  license: CC BY 4.0
+  used_in: [inputs]
+
+fao_rp:
+  url: https://bulks-faostat.fao.org/production/Inputs_Pesticides_Use_E_All_Data_(Normalized).zip
+  file: Inputs_Pesticides_Use_E_All_Data_(Normalized).zip
+  description: FAOSTAT pesticide use, long format
+  license: CC BY 4.0
+  used_in: [inputs]
+
+baci_hs17:
+  url: https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip
+  file: BACI_HS17_V202601.zip
+  description: CEPII BACI bilateral trade, HS 2017 nomenclature, release 202601
+  license: Etalab 2.0
+  used_in: [inputs, trade, dependency]
+
+wgi:
+  url: https://www.worldbank.org/content/dam/sites/govindicators/doc/wgidataset_with_sourcedata-2026.xlsx
+  file: wgidataset_with_sourcedata-2026.xlsx
+  description: World Bank Worldwide Governance Indicators, 2026 release
+  license: World Bank, license not confirmed (check before publishing)
+  used_in: [dependency]
+
+unga_ideal_points:
+  url: https://dataverse.harvard.edu/api/access/datafile/14098429
+  file: IdealpointestimatesFP_2026FP.csv
+  description: UN General Assembly ideal points 1946-2025 (Bailey, Strezhnev & Voeten 2017), Harvard Dataverse doi:10.7910/DVN/LEJUQZ, version 39
+  license: CC0 1.0
+  used_in: [dependency]
+
+unga_ideal_points_codebook:
+  url: https://dataverse.harvard.edu/api/access/datafile/13642024
+  file: Codebook_IdealPointEstimates1946-2025.txt
+  description: Codebook for the UN General Assembly ideal points
+  license: CC0 1.0
+  used_in: [dependency]
+
+natural_earth_countries:
+  url: https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip
+  file: ne_110m_admin_0_countries.zip
+  description: Natural Earth 1:110m country polygons, for maps
+  license: Public domain
+  used_in: [figures]

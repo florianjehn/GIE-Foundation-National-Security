@@ -3,10 +3,49 @@
 Analysis model behind the GIE Foundation white paper *Food security is national
 security: increasing resilience with plant protein*.
 
-## How the model works
+## How the analysis works
 
-The flow from open data to the white paper and the web tool. Colors show the
-build status of each module: **teal** built and tested, **pale teal** in
+We ask one question: would the United States be less exposed to food and
+farm-input shocks if more of its protein came from plants? The model answers it
+in six steps, for any country (US first, then Germany and the EU).
+
+1. **Baseline.** What the country eats, produces, imports and exports, from
+   FAOSTAT food balances averaged over three recent years, including how much
+   of each crop goes to animal feed.
+2. **Diet scenarios.** Replace a share of land-animal protein (0–100 %) with
+   domestically grown pulses, soy foods, nuts and some processed plant protein,
+   on a protein basis. Guideline diets (EAT-Lancet, the US healthy vegetarian
+   pattern) and concrete policy levers (school meals, federal purchasing) are
+   presets on the same scale.
+3. **Production and inputs.** Livestock production falls with demand. Feed
+   that is no longer needed frees cropland, which grows the substitutes. From
+   the new crop and livestock mix we compute the fertilizer (N, P, K and the
+   natural gas behind N), pesticides and energy the food system needs.
+4. **Trade and dependency.** Imports of food and inputs by partner country,
+   corrected for re-exports so they point to the country that actually
+   produced them. We then measure how dependent the country is: import share,
+   how concentrated the suppliers are, and how risky they are (political
+   stability from the World Bank governance indicators, plus distance from the
+   home country in UN General Assembly voting).
+5. **Stress tests.** Three shocks, each run for the current diet and every
+   scenario: fertilizer exports from Russia, Belarus and China stop, natural gas
+   prices spike, and Brazil stops exporting soy. We report the calories,
+   protein and cost at risk. We also test the main counterargument, that
+   livestock is a buffer because feed grain can be eaten in a crisis: how big
+   that buffer is, how fast it can be used, and what it costs compared with
+   grain reserves.
+6. **Impacts.** For each scenario: import bill, food spending, healthcare
+   costs, emissions and climate damages, and health effects scaled from
+   published studies.
+
+The results feed the white paper's figures and a static web tool where readers
+can move the diet slider themselves. Every number the model uses sits in
+`config/parameters.yaml` with its unit and source.
+
+## Flow chart
+
+From open data to the white paper and the web tool. Colors show the build
+status of each module: **teal** built and tested, **pale teal** in
 progress, **stone with dashed border** still to build, **white** data, config
 and outputs.
 
@@ -17,6 +56,7 @@ flowchart TD
         usda[("USDA ERS · NASS")]
         baci[("CEPII BACI<br/>bilateral trade")]
         risk[("WGI · UN voting · IFPRI")]
+        ne[("Natural Earth<br/>country shapes")]
         lit[("Published studies<br/>emissions, prices, health,<br/>diets, yield response")]
     end
 
@@ -48,7 +88,7 @@ flowchart TD
         paper[["White paper<br/>sections II–V"]]
     end
 
-    fao & usda & baci & risk --> download
+    fao & usda & baci & risk & ne --> download
     lit --> cfg
     cfg --> config
     config --> PIPE
@@ -83,9 +123,9 @@ flowchart TD
     classDef todo fill:#F4F4F3,color:#4F4F4F,stroke:#6B6B69,stroke-dasharray:4 3
     classDef data fill:#FFFFFF,color:#4F4F4F,stroke:#D6D6D3
 
-    class fao,usda,baci,risk,lit,cfg,paper data
-    class config,plot_style built
-    class run_all,download,trade_network,baseline,diet,production,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,site todo
+    class fao,usda,baci,risk,ne,lit,cfg,paper data
+    class config,plot_style,download built
+    class run_all,trade_network,baseline,diet,production,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,site todo
 ```
 
 The modules and steps are specified in `docs/repo_build_spec.md`.
