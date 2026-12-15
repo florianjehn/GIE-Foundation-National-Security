@@ -135,8 +135,8 @@ flowchart TD
     classDef data fill:#FFFFFF,color:#4F4F4F,stroke:#D6D6D3
 
     class fao,usda,baci,risk,ne,lit,cfg,scen,paper data
-    class config,plot_style,download,scenarios built
-    class run_all,trade_network,baseline,diet,production,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,notebooks,site todo
+    class config,plot_style,download,scenarios,trade_network built
+    class run_all,baseline,diet,production,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,notebooks,site todo
 ```
 
 The modules and steps are specified in `docs/repo_build_spec.md`.

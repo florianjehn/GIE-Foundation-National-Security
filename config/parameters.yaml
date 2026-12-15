@@ -25,3 +25,15 @@ high_risk_quantile:
   unit: dimensionless
   source: ASSUMPTION, ask Florian
   note: Partners in the top third of the combined risk score count as high risk (repo_build_spec.md 5.8).
+
+prebalance_precision:
+  value: 0.001
+  unit: t
+  source: Croft, West & Green 2018, doi:10.1016/j.jclepro.2018.08.267; as implemented in pytradeshifts model.py (prebalance)
+  note: Exports may exceed production plus imports by at most this amount after prebalancing.
+
+reexport_min_flow:
+  value: 0.001
+  unit: t
+  source: Croft, West & Green 2018, doi:10.1016/j.jclepro.2018.08.267; as implemented in pytradeshifts model.py (correct_reexports)
+  note: Corrected flows below this are set to zero (hard coded in the original R code).

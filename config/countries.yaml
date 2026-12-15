@@ -1,12 +1,13 @@
 # Per-country settings. Keys are ISO3 codes. Code reads everything country
 # specific from here, so a new country is a new entry, not new code.
 #
-# base_years: the years averaged for the baseline. Set in step 1 (baseline.py)
-#   to the latest three years with FAOSTAT FBS, QCL and TM all complete.
+# base_years: the years averaged for the baseline: the latest three years with
+#   FAOSTAT FBS, QCL and TM all complete (2024 trade is incomplete: 117 of ~155
+#   exporters reported as of the December 2025 release).
 # alignment_reference: ISO3 code(s) whose UN General Assembly ideal point is the
 #   "home" position in the alignment risk score.
 USA:
   name: United States of America
   m49_code: 840
-  base_years: null
+  base_years: [2021, 2022, 2023]
   alignment_reference: [USA]

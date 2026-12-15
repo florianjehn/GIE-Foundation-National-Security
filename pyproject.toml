@@ -11,6 +11,8 @@ dependencies = [
     "requests>=2.34.2",
     "geopandas>=1.2.1",
     "openpyxl>=3.1.5",
+    "pyarrow>=26.0.1",
+    "pycountry>=26.2.16",
 ]
 
 [dependency-groups]

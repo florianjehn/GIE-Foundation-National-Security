@@ -66,6 +66,12 @@ get end-to-end numbers early, then refine.
 7. **Ask Florian before you:**
    - push to GitHub or create a GitHub repo
    - turn on GitHub Pages
+   - make any non-trivial assumption, meaning anything that could have a
+     meaningful impact on the results: method choices, data interpretations,
+     defaults, gap-filling, keeping or dropping data, numbers without a source.
+     Choices that cannot change results meaningfully (formats, naming,
+     numerical tolerances far below the data's precision) may be made alone,
+     and the module report still names them. If unsure, ask.
    - change any scoping decision in section 3
    - drop a module
    - use any dataset that is not open (stop and ask)

@@ -1,0 +1,243 @@
+"""Tests for src/trade_network.py on small hand-checkable trade networks."""
+
+import zipfile
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src import trade_network as tn
+
+PARAMETERS = {
+    "prebalance_precision": {"value": 0.001},
+    "reexport_min_flow": {"value": 0.001},
+}
+
+
+def matrix(flows, countries):
+    """
+    Builds an exporter x importer matrix from a flow dictionary.
+
+    Arguments:
+        flows (dict[tuple[str, str], float]): (exporter, importer) to tonnes
+        countries (list[str]): all countries, in order
+
+    Returns:
+        pandas.DataFrame: the square matrix, zeros where no flow is given.
+    """
+    frame = pd.DataFrame(0.0, index=countries, columns=countries)
+    for (exporter, importer), value in flows.items():
+        frame.loc[exporter, importer] = value
+    return frame
+
+
+def chain():
+    """
+    A produces 100 and sells 40 to B, which passes 30 on to C.
+
+    Returns:
+        tuple[pandas.Series, pandas.DataFrame]: production and trade.
+    """
+    production = pd.Series({"A": 100.0, "B": 0.0, "C": 0.0})
+    return production, matrix({("A", "B"): 40, ("B", "C"): 30}, ["A", "B", "C"])
+
+
+def test_correct_reexports_traces_chain_to_producer():
+    """
+    Tests that C's imports are attributed to A, the producer, not B.
+    """
+    production, trade = chain()
+    corrected = tn.correct_reexports(production, trade, 0.001)
+    assert corrected.loc["A", "C"] == pytest.approx(30)
+    assert corrected.loc["B", "C"] == pytest.approx(0)
+    assert corrected.loc["A", "B"] == pytest.approx(10)
+    assert corrected.loc["A", "A"] == pytest.approx(60)
+
+
+def test_correct_reexports_conserves_production_on_random_network():
+    """
+    Tests that, after prebalancing, each producer's output is fully consumed
+    somewhere: row sums of the corrected matrix equal production.
+    """
+    rng = np.random.default_rng(1)
+    countries = [f"C{i}" for i in range(12)]
+    production = pd.Series(rng.uniform(0, 100, 12), index=countries)
+    flows = rng.uniform(0, 30, (12, 12))
+    np.fill_diagonal(flows, 0)
+    trade = pd.DataFrame(flows, index=countries, columns=countries)
+    balanced = tn.prebalance(production, trade, 1e-9)
+    corrected = tn.correct_reexports(production, balanced, 0.0)
+    assert np.allclose(corrected.sum(axis=1), production)
+
+
+def test_prebalance_caps_exports_at_supply():
+    """
+    Tests that a country exporting more than it has is scaled down.
+    """
+    production = pd.Series({"A": 10.0, "B": 0.0})
+    trade = matrix({("A", "B"): 50}, ["A", "B"])
+    balanced = tn.prebalance(production, trade, 1e-9)
+    assert balanced.loc["A", "B"] == pytest.approx(10)
+
+
+def test_prebalance_leaves_balanced_matrix_unchanged():
+    """
+    Tests that a feasible matrix passes through untouched.
+    """
+    production, trade = chain()
+    pd.testing.assert_frame_equal(tn.prebalance(production, trade, 1e-9), trade)
+
+
+def test_remove_net_zero_countries_drops_inactive_only():
+    """
+    Tests that only countries without production, exports and imports go.
+    """
+    production = pd.Series({"A": 5.0, "B": 0.0, "Z": 0.0})
+    trade = matrix({("A", "B"): 1}, ["A", "B", "Z"])
+    kept_production, kept_trade = tn.remove_net_zero_countries(production, trade)
+    assert list(kept_production.index) == ["A", "B"]
+    assert list(kept_trade.index) == list(kept_trade.columns) == ["A", "B"]
+
+
+def test_unify_indices_adds_producers_without_trade():
+    """
+    Tests that production-only countries get zero rows and columns.
+    """
+    production = pd.Series({"B": 3.0, "D": 7.0})
+    trade = pd.DataFrame({"B": [2.0]}, index=["A"])
+    aligned_production, aligned_trade = tn.unify_indices(production, trade)
+    assert list(aligned_trade.index) == ["A", "B", "D"]
+    assert aligned_production.tolist() == [0.0, 3.0, 7.0]
+    assert aligned_trade.to_numpy().sum() == 2.0
+
+
+def test_corrected_trade_handles_exporter_without_supply():
+    """
+    Tests that a pure re-exporter with no supply is zeroed and dropped instead
+    of breaking the matrix inversion.
+    """
+    production = pd.Series({"A": 50.0})
+    trade = matrix({("A", "B"): 20, ("X", "B"): 5}, ["A", "B", "X"])
+    corrected = tn.corrected_trade(production, trade, PARAMETERS)
+    assert "X" not in corrected.index
+    assert corrected.loc["A", "B"] == pytest.approx(20)
+
+
+def test_scale_exports_stops_one_exporter():
+    """
+    Tests that a factor of 0 removes one country's exports only.
+    """
+    production, trade = chain()
+    scaled = tn.scale_exports(trade, {"B": 0.0, "NOT_THERE": 0.5})
+    assert scaled.loc["B", "C"] == 0
+    assert scaled.loc["A", "B"] == 40
+
+
+def test_m49_to_iso3_maps_countries_and_drops_aggregates():
+    """
+    Tests M49 codes with FAOSTAT's apostrophe, an aggregate and a region.
+    """
+    codes = pd.Series(["'840", "'156", "'159", "'002", "076"])
+    result = tn.m49_to_iso3(codes)
+    assert result.iloc[[0, 1, 4]].tolist() == ["USA", "CHN", "BRA"]
+    assert result.iloc[[2, 3]].isna().all()
+
+
+def test_read_faostat_bulk_filters_element_and_unit(tmp_path):
+    """
+    Tests streaming a small FAOSTAT-style zip and keeping one element in tonnes.
+    """
+    csv = (
+        "Area Code (M49),Item Code,Item,Element,Year,Unit,Value\n"
+        "'840,236,Soya beans,Production,2022,t,100\n"
+        "'840,236,Soya beans,Area harvested,2022,ha,50\n"
+        "'076,236,Soya beans,Production,2022,t,120.5\n"
+        "'076,236,Soya beans,Production,2022,1000 t,1\n"
+    )
+    path = tmp_path / "Demo_E_All_Data_(Normalized).zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("Demo_E_All_Data_(Normalized).csv", csv)
+    frame = tn.read_faostat_bulk(path, tn.PRODUCTION_COLUMNS, "Production")
+    assert frame["m49"].tolist() == ["'840", "'076"]
+    assert frame["value"].tolist() == [100.0, 120.5]
+    assert list(frame.columns) == ["m49", "item_code", "item", "year", "value"]
+
+
+def test_tradable_items_needs_trade_and_production_every_year():
+    """
+    Tests that items missing trade or production in any year are left out.
+    """
+    exports = pd.DataFrame(
+        {"item_code": [1, 1, 2, 3, 3], "year": [2021, 2022, 2021, 2021, 2022]}
+    )
+    production = pd.DataFrame(
+        {
+            "item_code": [1, 1, 2, 2, 3],
+            "item": ["One", "One", "Two", "Two", "Three"],
+            "year": [2021, 2022, 2021, 2022, 2021],
+        }
+    )
+    items = tn.tradable_items(exports, production, [2021, 2022])
+    assert items["item_code"].tolist() == [1]
+
+
+def test_imports_by_partner_excludes_own_and_zero():
+    """
+    Tests that the importer's own production and zero flows are left out.
+    """
+    corrected = matrix({("A", "C"): 30, ("C", "C"): 5, ("B", "C"): 0}, ["A", "B", "C"])
+    imports = tn.imports_by_partner(corrected, "C", "imports_by_producer")
+    assert imports["partner"].tolist() == ["A"]
+    assert imports["value"].tolist() == [30]
+    assert tn.imports_by_partner(corrected, "USA", "x").empty
+
+
+def test_corrected_trade_survives_rounding_residue_in_transit_loop():
+    """
+    Tests the case found in FAOSTAT data (Bambara beans 2022): countries
+    without production pass ~1e-9 t around in a loop after prebalancing, which
+    made the matrix singular.
+    """
+    production = pd.Series({"A": 100.0})
+    flows = {("A", "C"): 50, ("FRA", "BEL"): 1e-9, ("BEL", "FRA"): 1e-9}
+    trade = matrix(flows, ["A", "BEL", "C", "FRA"])
+    corrected = tn.corrected_trade(production, trade, PARAMETERS)
+    assert list(corrected.index) == ["A", "C"]
+    assert corrected.loc["A", "C"] == pytest.approx(50)
+    assert corrected.to_numpy().sum() == pytest.approx(100)
+
+
+def test_corrected_trade_survives_loop_within_tolerance():
+    """
+    Tests the second FAOSTAT case (Bambara beans 2022): two non-producers
+    trade back and forth with an imbalance below the balancing precision.
+    """
+    production = pd.Series({"A": 100.0})
+    flows = {("A", "C"): 50, ("CZE", "SVK"): 0.0161, ("SVK", "CZE"): 0.0153}
+    trade = matrix(flows, ["A", "C", "CZE", "SVK"])
+    corrected = tn.corrected_trade(production, trade, PARAMETERS)
+    assert list(corrected.index) == ["A", "C"]
+    assert corrected.to_numpy().sum() == pytest.approx(100)
+
+
+def test_reachable_from_producers_follows_chains_only_downstream():
+    """
+    Tests that reach spreads along export links from producers, not upstream.
+    """
+    production = pd.Series({"A": 1.0, "B": 0.0, "C": 0.0, "D": 0.0})
+    trade = matrix({("A", "B"): 1, ("B", "C"): 1, ("D", "A"): 1}, list("ABCD"))
+    reached = tn.reachable_from_producers(production, trade)
+    assert reached.to_dict() == {"A": True, "B": True, "C": True, "D": False}
+
+
+def test_drop_unsupplied_flows_keeps_supplied_ones():
+    """
+    Tests that only exports of unreachable countries are zeroed.
+    """
+    production = pd.Series({"A": 10.0, "X": 0.0, "Y": 0.0})
+    trade = matrix({("A", "X"): 5, ("X", "Y"): 1, ("Y", "X"): 1}, ["A", "X", "Y"])
+    cleaned = tn.drop_unsupplied_flows(production, trade)
+    pd.testing.assert_frame_equal(cleaned, trade)
+    trade.loc["A", "X"] = 0
+    cleaned = tn.drop_unsupplied_flows(production, trade)
+    assert cleaned.to_numpy().sum() == 0
