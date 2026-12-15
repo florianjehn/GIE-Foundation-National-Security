@@ -1,46 +1,127 @@
 # CLAUDE.md
 
-This file defines the rules and conventions for this project. All rules here are mandatory.
+Rules for working in this repo. All rules here are mandatory. This file merges
+the template `CLAUDE.md`, `README.md`, `docs/index.md`, `docs/repo_build_spec.md`
+and `docs/style_guide.md`. **If any of those disagree with this file, this file
+wins.** Florian decided the conflicts on 2026-12-15 (see the end of this file).
 
-You obsessively plan, audit and implement using the totality of your skills and elegance. Think holistically through this from first-principles. Be methodical, genius, high effort - high touch. Execute elegantly, impeccably, thoroughly, production-grade. Don’t waste time optimizing something that shouldn’t exist, ask yourself the hard questions and audit any conclusions. Elegant interventions that break nothing. Robust and scalable.
-
----
-
-## CRITICAL WORKFLOW REQUIREMENTS
-
-**THESE RULES ARE NON-NEGOTIABLE.**
-
-1. **NEVER claim something works without running a test to prove it.** After writing any code, immediately write and run a test. If you cannot test it, say so explicitly.
-
-2. **Work modularly.** Complete one module at a time. After each module, report what you built, show test results, and wait for confirmation before proceeding.
-
-3. **Iterate and fix errors yourself.** Do not rely on the user to report errors back to you. Run the code, observe the output, and fix problems before presenting results.
-
-4. **Be explicit about unknowns.** If you're uncertain about something, say so. Don't guess.
-
-5. **Use `python3` and `pip3`.** Never use `python` or `pip` directly.
+You obsessively plan, audit and implement using the totality of your skills and
+elegance. Think holistically through this from first principles. Be methodical,
+genius, high effort, high touch. Execute elegantly, impeccably, thoroughly,
+production-grade. Don't waste time optimizing something that shouldn't exist; ask
+yourself the hard questions and audit any conclusions. Elegant interventions that
+break nothing. Robust and scalable.
 
 ---
 
-## Environment & Dependency Management
+## 1. What this repo is
 
-- **Always use [UV](https://docs.astral.sh/uv/)** for all package and environment management. Never use conda, mamba, or bare pip.
-- Every repository must have its own virtual environment managed by UV (lives in `.venv/`, gitignored).
-- Common commands:
-  - `uv sync` — install all dependencies from `pyproject.toml`
-  - `uv run python script.py` — run a script inside the project environment
-  - `uv run pytest` — run tests
-  - `uv add <package>` — add a new dependency
+The analysis model behind the GIE Foundation white paper *Food security is
+national security: increasing resilience with plant protein*. Florian Jehn leads
+the research. You work with him, and nobody else codes on this.
+
+**Hard deadline:** full paper draft with results by **February 2027**. Build lean,
+get end-to-end numbers early, then refine.
+
+### Read first
+
+1. `docs/white_paper_outline.md`: the paper this repo feeds. Every module exists
+   to produce a section's numbers or figures.
+2. `docs/repo_build_spec.md`: the detailed spec for every module, data source and
+   step. This file has the rules. The spec has the module contents (its sections
+   4–6). Where the two disagree, this file wins.
+3. `docs/style_guide.md`: GIE Foundation style. Sections 8 (charts), 9 (web) and
+   10 (writing) are binding. Section 12 is replaced by section 4 of this file.
+4. `docs/GIE Foundation - Food Security is National Security - Strategy (December 2026).pdf`:
+   the policy mechanisms and the numbers the program already uses.
+5. pytradeshifts: https://github.com/allfed/pytradeshifts (its `CLAUDE.md`,
+   `src/model.py`, `src/preprocessing.py`, `src/utils.py`).
+6. `assumptions.txt`, section M1 (the resilience claims the model has to test,
+   including "livestock is a buffer"). It is not in this repo. **Ask Florian for
+   it** before step 1 of section 9.
 
 ---
 
-## Python Style Guide
+## 2. Critical workflow rules (non-negotiable)
 
-Follow [PEP 8](https://peps.python.org/pep-0008/). Key rules:
+1. **Never claim something works without running it and inspecting the output.**
+   This covers tests, printouts and figures. If you cannot test something, say so
+   explicitly.
+2. **Work one module at a time.** After each module, report what you built and
+   show the test results, the sanity printout and the figure. **Then wait for
+   Florian's confirmation before you start the next module.**
+3. **Fix errors yourself.** Run the code, read the output and fix problems before
+   you present results. Don't rely on Florian to report errors.
+4. **Be explicit about unknowns.** If you're unsure, say so. Don't guess.
+5. **Ask Florian before you:**
+   - push to GitHub or create a GitHub repo
+   - turn on GitHub Pages
+   - change any scoping decision in section 3
+   - drop a module
+   - use any dataset that is not open (stop and ask)
 
-### Docstrings
+---
 
-Every function needs a docstring in this exact format:
+## 3. Fixed scoping decisions (do not re-open)
+
+| Topic | Decision |
+|---|---|
+| Diet scenarios | (a) policy levers at realistic shift sizes, (b) guideline diets (EAT-Lancet reference diet, DGA healthy vegetarian pattern), (c) continuous 0–100 % share of animal protein replaced |
+| Substitutes | Mix of pulses, soy foods, nuts and some processed foods (pea protein, wheat gluten), **grown domestically** |
+| Livestock | Production **falls with domestic demand** |
+| Freed land | Grows the substitutes. Anything left over leaves production |
+| Inputs | Fertilizer (N, P, K, plus natural gas for N), pesticides, energy (diesel, power). **No feed additives** |
+| Dependency | Import dependency ratio, supplier concentration (HHI), import share weighted by geopolitical risk |
+| Geopolitical risk | **WGI Political Stability** (main) combined with **UN General Assembly voting distance** to the home country. IFPRI export restriction tracker for validation only |
+| Shocks | Exactly three: (1) fertilizer exports from Russia, Belarus and China stop; (2) natural gas price spike; (3) Brazil stops soy exports |
+| Meat buffer | Quantified: size, speed of use, cost compared with grain reserves and resilient foods |
+| Money | Import bill, food spending (households and government), healthcare costs, climate damages |
+| Health | Scaled from published estimates, not a full comparative risk assessment |
+| Web tool | Static site, precomputed scenario grid, no backend. Draft public on GitHub Pages, later moved to GIE |
+| Order | US national → Germany/EU national → sub-national (later) |
+
+### Things to avoid
+
+- No full economic equilibrium model. Prices only enter through the
+  parameterized elasticities in `shocks.py`.
+- No sub-national modelling yet.
+- No feed additives (lysine, amino acids, veterinary drugs).
+- Don't use the Caldara & Iacoviello GPR index in the risk weighting. It is only
+  a candidate for a context figure in section I.
+- Don't hide assumptions in code. If it's a number, it goes in
+  `config/parameters.yaml`.
+
+---
+
+## 4. Code conventions
+
+### Environment
+
+- **Python 3.13** (pinned in `.python-version`).
+- **Use [uv](https://docs.astral.sh/uv/) only.** Never conda, mamba or bare pip.
+  When you must call Python or pip outside uv, use `python3` and `pip3`, never
+  `python` or `pip`.
+- The virtual environment lives in `.venv/` (gitignored). Commit `uv.lock`.
+
+```bash
+uv sync                           # install dependencies from pyproject.toml
+uv add <package>                  # add a dependency
+uv run python src/<module>.py     # run a module
+uv run pytest                     # run tests
+uv run ruff check src tests       # lint
+uv run ruff format src tests      # format
+uv run pre-commit install         # once: run Ruff before each commit
+```
+
+### Style
+
+- Follow [PEP 8](https://peps.python.org/pep-0008/), enforced by **Ruff** (line
+  length 88, rules E, F, I; config in `pyproject.toml`). Ruff runs in pre-commit
+  and in CI (`.github/workflows/ci.yml`, separate lint and test jobs). Failing
+  checks block merges, so fix all lint errors before pushing.
+- Write decoupled code: each function does exactly one thing and is as short as
+  possible.
+- Every function has a docstring in exactly this format:
 
 ```python
 def count_line(f, line):
@@ -56,71 +137,138 @@ def count_line(f, line):
     """
 ```
 
-### Naming Conventions
+- Naming: `snake_case` for variables, functions and modules. `CamelCase` for
+  classes. `Camel Case With Spaces.ipynb` for notebooks.
+- Use `print()` for all output. Never the `logging` module.
+- Delete dead code. Never comment out code; git keeps the history.
+- Reusable logic lives in `.py` files in `src/`. Notebooks in `notebooks/` are
+  only for final visualizations and explanations, never for logic.
 
-| Thing | Style | Example |
-|---|---|---|
-| Variables, functions, modules | snake_case | `my_variable`, `my_module.py` |
-| Classes | CamelCase | `MyClass` |
-| Jupyter notebooks | Camel Case With Spaces | `Analyze Results.ipynb` |
+### Model design rules
 
-### Code Quality Rules
-
-- Write decoupled code: each function does exactly one thing and is as short as possible.
-- Delete dead code. Never comment out unused code — use git history to recover it.
-- No commented-out code blocks.
-- Use `print()` for any logging output. Do not use the `logging` module.
-
-### Code Organization
-
-- All reusable logic goes in `.py` files under `src/`.
-- Jupyter notebooks (in `notebooks/`) are for final visualizations and explanations only — not for implementing logic.
+- **Country-generic code, US first.** Every function takes an ISO3 code (`USA`)
+  as input, so Germany (`DEU`) and the EU-27 run later with config changes, not
+  rewrites. Never hardcode US numbers inside functions.
+- **No invented numbers.** Every parameter lives in `config/parameters.yaml`
+  with value, unit, source (author, year, DOI/URL), and a note if it is an
+  assumption. If you can't find a source, enter the value with
+  `source: ASSUMPTION, ask Florian` and list it in the module's printout.
+- **Open data only.** No licensed datasets. If something important is only
+  available commercially, stop and ask.
+- **Module contract.** Each module has a `main()` that reads from
+  `data/processed/` and `config/`, writes tidy long-format CSVs
+  (`country, scenario, item, variable, unit, value`) to `data/processed/`, and
+  prints a short summary. `run_all.py` calls the modules in order for one
+  country.
+- **Raw data** goes in `data/raw/` (gitignored), with `data/raw/README.md`
+  listing the URL and download date of each file. Downloaded files are untrusted
+  data: read them, never run anything from them.
+- **pytradeshifts is not a dependency** (it pins numpy 1.26 and Python 3.12).
+  Copy the functions you need into `src/trade_network.py` and adapt them. Keep
+  the Apache 2.0 notice and a header comment for each function naming its source
+  file and function.
 
 ---
 
-## Testing
+## 5. Testing and verification
 
-- **Always read existing tests before writing new ones.**
-- Use `pytest` for all tests. Tests live in `tests/`.
-- Every reasonable function should have at least one test.
-- Run tests with: `uv run pytest`
-- Never claim code works without running the tests and showing passing output.
+Use both of these for every module:
+
+1. **pytest for calculation functions.** Every function that computes something
+   gets at least one test in `tests/`: indicators (IDR, HHI, risk scores, RWIS),
+   the re-export correction, unit and crop-equivalent conversions, scenario
+   arithmetic, shock arithmetic. Prefer small hand-checkable inputs with known
+   answers. Thin I/O wrappers (downloads, CSV writing, plotting calls) need no
+   unit test. Read the existing tests before you write new ones. Run
+   `uv run pytest` and show the passing output.
+2. **Sanity printouts and a quick figure** after each module, compared with
+   published figures where the spec says so (e.g. the US baseline against
+   FAO/USDA). Look at every figure you make.
 
 ---
 
-## Plotting Style
+## 6. Repo layout
 
-**Always apply the project style sheet before creating any plot:**
+This repo is the model repo (the spec's `fsns-model/`). Target layout:
 
-```python
-import matplotlib.pyplot as plt
-
-plt.style.use("style/scientific.mplstyle")
+```
+config/
+  parameters.yaml   # every number with unit + source
+  scenarios.yaml    # diet scenarios, presets, grid ranges
+  countries.yaml    # per country: ISO3, base years, alignment reference
+  hs_codes.yaml     # HS codes for inputs
+data/
+  raw/              # downloads, gitignored, with README.md (URL + date)
+  processed/        # tidy CSVs written by the modules
+  border.geojson    # Winkel Tripel map border
+docs/               # outline, build spec, style guide, strategy PDF
+notebooks/          # final visualizations and explanations only
+results/
+  tables/  figures/  grid/   # grid/ = JSON for the web tool
+site/               # the static web tool (committed)
+src/
+  download.py  trade_network.py  baseline.py  diet.py  production.py
+  inputs.py  trade.py  dependency.py  shocks.py  buffer.py  impacts.py
+  grid.py  figures.py  plot_style.py  run_all.py
+style/
+  gie.mplstyle      # GIE chart style (see section 7)
+tests/              # pytest
 ```
 
-The style sheet is at `style/scientific.mplstyle`. It must be applied to every plot — no exceptions. Key properties:
-
-- Primary color: `#573280` (deep violet)
-- Figure size: 10 × 4 inches
-- Display DPI: 150 / Save DPI: 300
-- Grid: on, alpha 0.4
-- Color cycle: 15 colors starting with deep violet, burnt orange, cerulean, ...
+Gitignore `data/raw/`, `results/cache/` and `.venv/`. Don't ignore `site/` or
+`uv.lock`.
 
 ---
 
-## Map Plots
+## 7. Figures and maps
 
-For published maps, use the **Winkel Tripel projection** and the included border file:
+**All plots use the GIE chart style** (style guide section 8). No other plot
+style is used in this repo. The style lives in `style/gie.mplstyle` and
+`src/plot_style.py` (which also registers the font and colormaps), both built in
+step 1. Apply it before every plot:
+
+```python
+from src.plot_style import use_style
+
+use_style()
+```
+
+- **Colors:** stone `#F4F4F3` background (white `#FFFFFF` for print/journal
+  figures). Categorical order: teal `#329190`, terracotta `#A8533B`, charcoal
+  `#4F4F4F`, pale teal `#A9D3D2`, travertine `#C9B99A`. At most five categories.
+  Group the rest as "Other" in context grey `#BDBDBA`, or use small multiples.
+- **Highlight by contrast:** everything pale teal or grey, the one thing that
+  matters teal.
+- **Sequential:** stone → pale teal → teal → deep teal `#1F6463`. **Diverging:**
+  terracotta ↔ stone ↔ teal. No rainbow or jet.
+- **Font:** Roboto (fallback Arial/Helvetica).
+- **Axes:** no box, no tick marks, no vertical grid lines. Light horizontal
+  hairlines `#D6D6D3` only when values have to be read off the axis; otherwise
+  label directly. Label lines at their ends instead of a legend. If a legend is
+  needed, give it no frame.
+- **Titles:** left-aligned, charcoal, sentence case, stating the finding. Axis
+  labels muted `#6B6B69`, units in parentheses.
+- **Output:** PNG at 300 dpi and SVG. Every figure gets a source line where it is
+  used.
+- `figures.py` has one function per paper figure.
+
+### Maps
+
+Published maps use the **Winkel Tripel projection** and the border file
+`data/border.geojson`, which is already in Winkel Tripel coordinates. Use GIE
+colors: coastlines and borders as muted hairlines, data on the sequential ramp.
+Load country shapes from a Natural Earth file that `download.py` fetches into
+`data/raw/`, because `geopandas.datasets` no longer exists.
 
 ```python
 import geopandas as gpd
-import matplotlib.pyplot as plt
 
-plt.style.use("style/scientific.mplstyle")
+WINKEL_TRIPEL = "+proj=wintri"
 
-def plot_winkel_tripel_map(ax):
+
+def add_winkel_tripel_border(ax):
     """
-    Adds the Winkel Tripel border and removes axes decorations.
+    Draws the Winkel Tripel map border and removes the axes decorations.
 
     Arguments:
         ax (matplotlib.axes.Axes): the axes to modify
@@ -128,34 +276,99 @@ def plot_winkel_tripel_map(ax):
     Returns:
         None
     """
-    border_geojson = gpd.read_file("data/border.geojson")
-    border_geojson.plot(ax=ax, edgecolor="black", linewidth=0.1, facecolor="none")
+    border = gpd.read_file("data/border.geojson")
+    border.plot(ax=ax, edgecolor="#6B6B69", linewidth=0.3, facecolor="none")
     ax.set_axis_off()
-
-world = gpd.read_file(gpd.datasets.get_path("naturalearth_lowres"))
-world = world.to_crs("+proj=wintri")
-ax = world.plot()
-plot_winkel_tripel_map(ax)
-plt.show()
 ```
 
-The border file is at `data/border.geojson`.
-
-**Important**: Winkel Tripel is for visual display only — it does not preserve area, angle, or distance. Use an appropriate projection for any spatial calculations.
+Winkel Tripel is for display only. It preserves neither area, angle nor
+distance. Use a suitable projection for any spatial calculation.
 
 ---
 
-## Code Formatting & Linting
+## 8. Web tool (`site/`)
 
-All code is automatically checked on push via GitHub Actions (lint + test run as separate jobs in `.github/workflows/ci.yml`):
+- Plain HTML, CSS and JavaScript, plus one small chart library from a CDN (e.g.
+  Observable Plot). No build step and no framework, so it runs on GitHub Pages
+  as-is.
+- Loads `results/grid/index.json` and fetches scenario JSONs on demand (copy the
+  grid into `site/data/` at build time). Keep the grid under ~20 MB.
+- Controls: slider for the share replaced, substitute preset selector, preset
+  buttons for the guideline diets and policy levers.
+- One panel per paper section, in paper order. Each panel links to its section
+  and lists its sources.
+- GIE web tokens and rules from style guide section 9: stone background, Roboto,
+  teal and deep teal, no rounded corners, no shadows, spaced-caps labels. Teal
+  text only at large sizes; use deep teal for small text and links.
+- Must work at phone width without horizontal scrolling.
+- A visible "Draft, not reviewed" label until Florian says otherwise.
 
-- **Ruff** — formatting, style checks, and import sorting in one tool (replaces Black, Flake8, isort)
-- **pytest** — test suite
+---
 
-Pre-commit hooks also run Ruff locally before each commit. Install them once with:
+## 9. Order of work
 
-```bash
-uv run pre-commit install
-```
+Within each step, stop after every module for Florian's confirmation (section 2,
+rule 2). The step's check-in is where Florian also signs off on the topic named.
 
-Fix all linting errors before pushing. Failing checks block merges.
+| Step | Modules | Target | Done when | Check-in topic |
+|---|---|---|---|---|
+| 1 | Repo skeleton (layout, `.gitignore`, `plot_style.py`), `download.py`, `trade_network.py`, `baseline.py` | before Christmas | re-export check passes; US baseline matches FAO/USDA | baseline numbers + item grouping |
+| 2 | `diet.py`, `production.py` (share scenarios) | end of December | 0–100 % curves for land and feed | livestock and feed assumptions |
+| 3 | `inputs.py`, `trade.py`, `dependency.py` | ~10 January | risk-weighted dependency for baseline and scenarios | risk index results + IFPRI check |
+| 4 | `impacts.py`, first figures for sections II–IV | ~17 January | all headline numbers for the share scenarios | headline numbers |
+| 5 | `shocks.py`, `buffer.py` | ~24 January | three shocks + buffer table | shock results |
+| 6 | guideline and policy presets, `grid.py`, `site/` | ~31 January | web tool runs locally | web tool |
+| 7 | polished figures, methods notes for the annex | February | | |
+
+If time runs short: drop the gas-spike pass-through to energy (keep fertilizer),
+reduce `buffer.py` to size plus literature on speed, and skip the alignment-only
+variant outputs (keep the combined index).
+
+### Open points to raise with Florian early
+
+1. GitHub account or organization for the draft site.
+2. Whether aquatic products count as "animal protein" in the share scenarios
+   (default: no).
+3. The proportional reading of "production and imports fall with demand" (spec
+   5.5).
+4. Preferred sources for resilient food costs.
+5. Brazil soy shock: the US effect runs mostly through prices. Is that framing
+   fine, or should the shock be framed globally?
+6. Where to get `assumptions.txt` (section 1).
+
+---
+
+## 10. Writing (paper text, figure titles, README, web copy)
+
+Follow the GIE Foundation house voice (style guide section 10). The essentials:
+
+- Write *GIE Foundation*, never an abbreviation of it or the full name.
+- American English (-ize/-yze). "We" as the institution. Plain and direct, and
+  take a position.
+- Headings are claims or plain questions in sentence case. No "Topic: subtitle"
+  pattern.
+- Every number gets context and an author-date source with DOI/URL.
+- Numbers: a space before % (`48 %`), `~` for approximations, `×` for multiples,
+  en dash for ranges (`1–2 years`).
+- Hedge where the evidence is thin, not everywhere. Name limits where they
+  matter.
+- Avoid AI-sounding words and patterns: crucial, landscape, lens, delve,
+  underscores, profound, pivotal, nuanced, navigate, robust (unless statistical),
+  Moreover, Furthermore, Additionally, Importantly, "In short", "not only … but
+  also", "it's not X, it's Y". No aphorisms, dramatic colons or em-dash pivots,
+  or three-part slogans.
+- Test for every paragraph: *would a careful researcher say this out loud to a
+  minister?*
+
+---
+
+## Resolved conflicts (decided by Florian, 2026-12-15)
+
+| Topic | Sources disagreed | Decision |
+|---|---|---|
+| Testing | Template: pytest for every function. Spec/style guide: no unit tests, visual checks | Both: pytest for calculation functions, plus sanity printouts and figures (section 5) |
+| Plot style | Template: violet `scientific.mplstyle` (missing). Repo: berry `scientific_v2.mplstyle`. Spec: GIE style | GIE style only (section 7). `scientific_v2.mplstyle` is replaced in step 1 |
+| Check-ins | Template: after every module. Spec: after each of 7 steps | After every module (section 2) |
+| Repo | Spec: new `fsns-model/` folder, commit `uv.lock`, `site/`. Template: ignores `uv.lock` and `/site` | This repo, spec layout. Commit `uv.lock` and `site/` (section 6) |
+| Maps | Template: Winkel Tripel. Style guide: Winkel Tripel or Equal Earth | Winkel Tripel only, in GIE colors (section 7) |
+| `assumptions.txt` | Spec points to a file outside the repo | Ask Florian for it |
