@@ -54,11 +54,11 @@ get end-to-end numbers early, then refine.
    report contains no critique, commit that module before you start the next
    one. If he critiques it, fix it and present it again. Committing is local;
    pushing still needs his OK (rule 7).
-4. **Keep the flow chart current.** `docs/pipeline.md` shows how the whole model
-   fits together and the status of every module (built, in progress, to do).
-   Update it in the same change as the code: new modules, new data flows and
-   status changes. `tests/test_pipeline_chart.py` fails if the chart and `src/`
-   disagree.
+4. **Keep the flow chart current.** The Mermaid chart in `README.md` shows how
+   the whole model fits together and the status of every module (built, in
+   progress, to do), and GitHub shows it on the repo's front page. Update it in
+   the same change as the code: new modules, new data flows and status changes.
+   `tests/test_pipeline_chart.py` fails if the chart and `src/` disagree.
 5. **Fix errors yourself.** Run the code, read the output and fix problems before
    you present results. Don't rely on Florian to report errors.
 6. **Be explicit about unknowns.** If you're unsure, say so. Don't guess.
@@ -201,6 +201,7 @@ Use both of these for every module:
 This repo is the model repo (the spec's `fsns-model/`). Target layout:
 
 ```
+README.md           # includes the flow chart with module status
 config/
   parameters.yaml   # every number with unit + source
   scenarios.yaml    # diet scenarios, presets, grid ranges
@@ -210,8 +211,7 @@ data/
   raw/              # downloads, gitignored, with README.md (URL + date)
   processed/        # tidy CSVs written by the modules
   border.geojson    # Winkel Tripel map border
-docs/               # pipeline.md (flow chart + status), outline, build spec,
-                    # style guide, strategy PDF
+docs/               # outline, build spec, style guide, strategy PDF
 notebooks/          # final visualizations and explanations only
 results/
   tables/  figures/  grid/   # grid/ = JSON for the web tool

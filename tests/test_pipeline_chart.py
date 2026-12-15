@@ -1,24 +1,24 @@
-"""Keeps the flow chart in docs/pipeline.md in step with the code."""
+"""Keeps the flow chart in README.md in step with the code."""
 
 import re
 
 from src.config import REPO_ROOT
 
-CHART = REPO_ROOT / "docs" / "pipeline.md"
+CHART = REPO_ROOT / "README.md"
 STATUSES = {"built", "progress", "todo"}
 NON_MODULE_PATHS = {"site": REPO_ROOT / "site" / "index.html"}
 
 
 def read_mermaid_block():
     """
-    Reads the Mermaid code block from docs/pipeline.md.
+    Reads the Mermaid code block from README.md.
 
     Returns:
         str: the chart source between the mermaid fences.
     """
     text = CHART.read_text(encoding="utf-8")
     match = re.search(r"```mermaid\n(.*?)```", text, re.DOTALL)
-    assert match, "docs/pipeline.md has no mermaid block"
+    assert match, "README.md has no mermaid block"
     return match.group(1)
 
 
@@ -90,7 +90,7 @@ def test_every_module_is_in_the_chart():
     """
     status = read_status_classes(read_mermaid_block())
     missing = source_modules() - set(status)
-    assert not missing, f"add these modules to docs/pipeline.md: {sorted(missing)}"
+    assert not missing, f"add these modules to the README chart: {sorted(missing)}"
 
 
 def test_status_matches_files():
@@ -102,4 +102,4 @@ def test_status_matches_files():
         exists = module_path(node).exists()
         if exists != (status != "todo"):
             wrong.append(f"{node} is '{status}' but exists={exists}")
-    assert not wrong, "update docs/pipeline.md:\n" + "\n".join(wrong)
+    assert not wrong, "update the README chart:\n" + "\n".join(wrong)
