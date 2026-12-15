@@ -1,0 +1,180 @@
+"""Tests for src/scenarios.py and the CSVs in config/scenarios/."""
+
+import pytest
+
+from src import scenarios
+
+VALID = {
+    "scenarios": [
+        "id,name,type,share,reference,include_aquatic,description,source",
+        "half,Half replaced,share,0.5,,false,Half of land-animal protein,Test",
+        "eat,EAT-Lancet,guideline_diet,,eat_lancet,false,Reference diet,Test",
+        "meals,Federal meals,policy_lever,,federal,TRUE,Federal meals lever,Test",
+    ],
+    "policy_levers": [
+        "id,name,meals_per_year,animal_protein_g_per_meal,shift_share,source,note",
+        "federal,Federal meals,1000000,20,0.05,Test,",
+    ],
+    "guideline_diets": [
+        "diet,food_group,g_per_day,source",
+        "eat_lancet,Legumes,75,Willett et al. 2019",
+        "eat_lancet,Red meat,14,Willett et al. 2019",
+    ],
+    "share_sweep": ["share", "0", "0.5", "1"],
+}
+
+
+def write_tables(folder, **changes):
+    """
+    Writes the valid example tables, with some tables replaced.
+
+    Arguments:
+        folder (pathlib.Path): where to write the CSVs
+        **changes (list[str]): table name to replacement lines
+
+    Returns:
+        pathlib.Path: the folder.
+    """
+    for name, lines in {**VALID, **changes}.items():
+        (folder / f"{name}.csv").write_text("\n".join(lines) + "\n")
+    return folder
+
+
+def problems_for(folder, **changes):
+    """
+    Lists the problems the checks find after changing some tables.
+
+    Arguments:
+        folder (pathlib.Path): a temporary folder
+        **changes (list[str]): table name to replacement lines
+
+    Returns:
+        list[str]: the problems found.
+    """
+    write_tables(folder, **changes)
+    tables = {name: scenarios.read_table(name, folder) for name in scenarios.COLUMNS}
+    return scenarios.find_scenario_problems(tables)
+
+
+def test_valid_tables_load_with_types(tmp_path):
+    """
+    Tests that valid tables load, with numbers and booleans converted.
+    """
+    tables = scenarios.load_scenarios(write_tables(tmp_path))
+    rows = tables["scenarios"].set_index("id")
+    assert rows.loc["half", "share"] == 0.5
+    assert rows["share"].isna().sum() == 2
+    assert list(rows["include_aquatic"]) == [False, False, True]
+    assert tables["share_sweep"]["share"].tolist() == [0.0, 0.5, 1.0]
+    assert tables["policy_levers"]["shift_share"].iloc[0] == 0.05
+
+
+def test_header_only_tables_are_valid(tmp_path):
+    """
+    Tests that tables with only a header row are allowed.
+    """
+    empty = {name: lines[:1] for name, lines in VALID.items()}
+    assert problems_for(tmp_path, **empty) == []
+
+
+def test_spaces_around_cells_are_ignored(tmp_path):
+    """
+    Tests that stray spaces from spreadsheet editing don't cause errors.
+    """
+    sweep = ["share ", " 0.25 "]
+    assert problems_for(tmp_path, share_sweep=sweep) == []
+
+
+def test_missing_column_is_reported(tmp_path):
+    """
+    Tests that a deleted column is named in the message.
+    """
+    sweep = ["value", "0.5"]
+    assert problems_for(tmp_path, share_sweep=sweep) == [
+        "share_sweep.csv: missing column share"
+    ]
+
+
+def test_bad_share_reports_spreadsheet_row(tmp_path):
+    """
+    Tests that an out-of-range share is located by spreadsheet row number.
+    """
+    rows = VALID["scenarios"][:1] + [
+        "big,Too big,share,1.5,,false,Wrong,Test",
+    ]
+    assert problems_for(tmp_path, scenarios=rows) == [
+        "scenarios.csv row 2, column share: needs a number 0 to 1"
+    ]
+
+
+def test_unknown_reference_and_type_are_reported(tmp_path):
+    """
+    Tests that references to missing diets and unknown types are caught.
+    """
+    rows = VALID["scenarios"][:1] + [
+        "a,A,guideline_diet,,keto,false,Missing diet,Test",
+        "b,B,magic,,,false,Unknown type,Test",
+    ]
+    problems = problems_for(tmp_path, scenarios=rows)
+    assert "scenarios.csv row 2, column reference: 'keto' not found" in problems[0]
+    assert "scenarios.csv row 3, column type: 'magic' not in" in problems[1]
+
+
+def test_all_problems_are_reported_together(tmp_path):
+    """
+    Tests that several problems in one file come back in one list.
+    """
+    rows = VALID["scenarios"][:1] + [
+        "Bad Id,,share,2,,maybe,No name,",
+        "half,Half,share,0.5,,false,Dup,Test",
+        "half,Half,share,0.5,,false,Dup,Test",
+    ]
+    problems = problems_for(tmp_path, scenarios=rows)
+    assert "scenarios.csv row 2, column name: empty" in problems
+    assert "scenarios.csv row 2, column source: empty" in problems
+    assert any("'Bad Id' must be lowercase" in p for p in problems)
+    assert "scenarios.csv row 4: duplicate id" in problems
+    assert "scenarios.csv row 2, column include_aquatic: use true or false" in problems
+    assert "scenarios.csv row 2, column share: needs a number 0 to 1" in problems
+
+
+def test_policy_lever_numbers_are_checked(tmp_path):
+    """
+    Tests that lever numbers must be non-negative and the shift share a fraction.
+    """
+    levers = VALID["policy_levers"][:1] + [
+        "federal,Federal meals,-5,abc,1.2,Test,",
+    ]
+    problems = problems_for(tmp_path, policy_levers=levers)
+    assert len(problems) == 3
+    assert all(p.startswith("policy_levers.csv row 2") for p in problems)
+
+
+def test_duplicate_diet_food_group_and_sweep_share(tmp_path):
+    """
+    Tests the uniqueness checks of diets and the sweep.
+    """
+    diets = VALID["guideline_diets"] + ["eat_lancet,Legumes,80,Test"]
+    problems = problems_for(
+        tmp_path, guideline_diets=diets, share_sweep=["share", "0.5", "0.5"]
+    )
+    assert "guideline_diets.csv row 4: duplicate diet, food_group" in problems
+    assert "share_sweep.csv row 3: duplicate share" in problems
+
+
+def test_load_scenarios_raises_with_all_problems(tmp_path):
+    """
+    Tests that load_scenarios stops and lists the problems.
+    """
+    write_tables(tmp_path, share_sweep=["share", "2"])
+    with pytest.raises(ValueError, match="share_sweep.csv row 2, column share"):
+        scenarios.load_scenarios(tmp_path)
+
+
+def test_repo_scenarios_are_valid():
+    """
+    Tests that the real scenario CSVs pass all checks.
+    """
+    tables = scenarios.load_scenarios()
+    sweep = tables["share_sweep"]["share"]
+    assert sweep.min() == 0 and sweep.max() == 1 and len(sweep) == 21

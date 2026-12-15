@@ -118,12 +118,3 @@ def test_hs_codes_are_four_digit_strings():
         for code, description in group.items():
             assert isinstance(code, str) and re.fullmatch(r"\d{4}", code)
             assert description
-
-
-def test_share_grid_spans_zero_to_one():
-    """
-    Tests that the share grid covers 0 to 1 with 21 steps of 0.05.
-    """
-    grid = config.load_config("scenarios")["share_grid"]
-    n_steps = round((grid["stop"] - grid["start"]) / grid["step"]) + 1
-    assert (grid["start"], grid["stop"], n_steps) == (0.0, 1.0, 21)

@@ -12,11 +12,13 @@ in six steps, for any country (US first, then Germany and the EU).
 1. **Baseline.** What the country eats, produces, imports and exports, from
    FAOSTAT food balances averaged over three recent years, including how much
    of each crop goes to animal feed.
-2. **Diet scenarios.** Replace a share of land-animal protein (0–100 %) with
-   domestically grown pulses, soy foods, nuts and some processed plant protein,
-   on a protein basis. Guideline diets (EAT-Lancet, the US healthy vegetarian
+2. **Diet scenarios.** Replace a share of land-animal protein (0–100 %), on a
+   protein basis, with the protein-rich plant foods the country already eats
+   (pulses, soy foods, nuts and seeds), in their current proportions and grown
+   domestically. Guideline diets (EAT-Lancet, the US healthy vegetarian
    pattern) and concrete policy levers (school meals, federal purchasing) are
-   presets on the same scale.
+   named scenarios on the same scale. All scenarios are defined in plain CSV
+   files in `config/scenarios/` that anyone can edit.
 3. **Production and inputs.** Livestock production falls with demand. Feed
    that is no longer needed frees cropland, which grows the substitutes. From
    the new crop and livestock mix we compute the fertilizer (N, P, K and the
@@ -38,8 +40,9 @@ in six steps, for any country (US first, then Germany and the EU).
    costs, emissions and climate damages, and health effects scaled from
    published studies.
 
-The results feed the white paper's figures and a static web tool where readers
-can move the diet slider themselves. Every number the model uses sits in
+The results feed the white paper's figures, one notebook per named scenario
+that explores it in detail, and a static web tool where readers can move the
+diet slider themselves. Every number the model uses sits in
 `config/parameters.yaml` with its unit and source.
 
 ## Flow chart
@@ -61,9 +64,11 @@ flowchart TD
     end
 
     subgraph SHARED["Shared code and config"]
-        cfg[/"config/*.yaml<br/>parameters · scenarios · countries · HS codes"/]
+        cfg[/"config/*.yaml<br/>parameters · countries · HS codes · sources"/]
+        scen[/"config/scenarios/*.csv<br/>named scenarios · policy levers ·<br/>guideline diets · slider shares"/]
         config["config.py<br/>paths, config loading, parameter checks"]
         plot_style["plot_style.py<br/>GIE chart style"]
+        scenarios["scenarios.py<br/>load and check scenario CSVs"]
     end
 
     subgraph PIPE["Model pipeline: src/, writes data/processed/"]
@@ -84,6 +89,7 @@ flowchart TD
 
     subgraph OUT["Outputs"]
         figures["figures.py<br/>one function per paper figure"]
+        notebooks["notebooks.py<br/>one notebook per named scenario<br/>+ slider sweep, from a template"]
         site["site/<br/>static web tool"]
         paper[["White paper<br/>sections II–V"]]
     end
@@ -91,6 +97,9 @@ flowchart TD
     fao & usda & baci & risk & ne --> download
     lit --> cfg
     cfg --> config
+    scen --> scenarios
+    scenarios --> diet
+    scenarios --> grid
     config --> PIPE
     run_all -.-> download
 
@@ -116,6 +125,8 @@ flowchart TD
     grid --> site
     PIPE --> figures
     plot_style --> figures
+    PIPE --> notebooks
+    plot_style --> notebooks
     figures --> paper
 
     classDef built fill:#329190,color:#FFFFFF,stroke:#1F6463
@@ -123,9 +134,9 @@ flowchart TD
     classDef todo fill:#F4F4F3,color:#4F4F4F,stroke:#6B6B69,stroke-dasharray:4 3
     classDef data fill:#FFFFFF,color:#4F4F4F,stroke:#D6D6D3
 
-    class fao,usda,baci,risk,ne,lit,cfg,paper data
-    class config,plot_style,download built
-    class run_all,trade_network,baseline,diet,production,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,site todo
+    class fao,usda,baci,risk,ne,lit,cfg,scen,paper data
+    class config,plot_style,download,scenarios built
+    class run_all,trade_network,baseline,diet,production,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,notebooks,site todo
 ```
 
 The modules and steps are specified in `docs/repo_build_spec.md`.
