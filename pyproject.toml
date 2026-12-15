@@ -7,6 +7,9 @@ dependencies = [
     "pandas>=2.0",
     "numpy>=1.26",
     "matplotlib>=3.8",
+    "pyyaml>=6.0.5",
+    "requests>=2.34.2",
+    "geopandas>=1.2.1",
 ]
 
 [dependency-groups]
@@ -22,6 +25,7 @@ build-backend = "hatchling.build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 88

@@ -1,0 +1,20 @@
+# HS codes (4-digit) for farm inputs traded in CEPII BACI, from
+# repo_build_spec.md 5.6. To be checked against the BACI product list in
+# inputs.py (step 3). 2710 covers all petroleum oils, not only diesel.
+
+nitrogen:
+  "2814": Ammonia, anhydrous or in aqueous solution
+  "3102": Mineral or chemical nitrogenous fertilizers
+phosphorus:
+  "2510": Natural calcium phosphates (phosphate rock)
+  "3103": Mineral or chemical phosphatic fertilizers
+potassium:
+  "3104": Mineral or chemical potassic fertilizers
+mixed_fertilizer:
+  "3105": Fertilizers with two or three of nitrogen, phosphorus and potassium
+pesticides:
+  "3808": Insecticides, herbicides, fungicides and similar
+natural_gas:
+  "2711": Petroleum gases, including natural gas
+petroleum_oils:
+  "2710": Petroleum oils, including diesel

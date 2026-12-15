@@ -1,0 +1,23 @@
+# Diet scenarios, presets and the web tool grid (repo_build_spec.md 5.4, 5.12).
+# Numbers that need a source (substitute shares, policy lever sizes) get one
+# here when diet.py is built in step 2.
+
+share_grid:
+  start: 0.0
+  stop: 1.0
+  step: 0.05
+
+include_aquatic_products: false
+
+default_substitute_preset: balanced
+
+substitute_presets:
+  pulse_heavy: {}
+  balanced: {}
+  soy_heavy: {}
+
+guideline_diets:
+  eat_lancet: {}
+  dga_healthy_vegetarian: {}
+
+policy_levers: {}

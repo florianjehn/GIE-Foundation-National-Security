@@ -1,0 +1,75 @@
+# GIE Foundation chart style (docs/style_guide.md section 8).
+# Apply through src/plot_style.py: use_style() also registers the colormaps.
+
+# FONT: Roboto, fallback Arial/Helvetica
+font.family : sans-serif
+font.sans-serif : Roboto, Arial, Helvetica, DejaVu Sans
+font.size : 11
+mathtext.fontset : dejavusans
+
+# COLOURS: black text, charcoal titles, muted labels, stone background
+text.color : 000000
+axes.titlecolor : 4F4F4F
+axes.labelcolor : 6B6B69
+figure.facecolor : F4F4F3
+axes.facecolor : F4F4F3
+savefig.facecolor : auto
+
+# Categorical order: teal, terracotta, charcoal, pale teal, travertine.
+# "Other" in context grey BDBDBA, never a category of its own.
+axes.prop_cycle : cycler('color', ['329190', 'A8533B', '4F4F4F', 'A9D3D2', 'C9B99A'])
+
+# TITLES: left-aligned, sentence case, stating the finding
+axes.titlelocation : left
+axes.titlesize : 13
+axes.titleweight : normal
+axes.titlepad : 12
+axes.labelsize : 11
+
+# AXES: no box, only a bottom hairline
+axes.spines.top : False
+axes.spines.right : False
+axes.spines.left : False
+axes.spines.bottom : True
+axes.edgecolor : D6D6D3
+axes.linewidth : 0.8
+axes.axisbelow : True
+
+# GRID: horizontal hairlines only, never vertical lines through bars
+axes.grid : True
+axes.grid.axis : y
+grid.color : D6D6D3
+grid.linestyle : -
+grid.linewidth : 0.6
+grid.alpha : 1.0
+
+# TICKS: no tick marks, muted labels
+xtick.major.size : 0
+xtick.minor.size : 0
+ytick.major.size : 0
+ytick.minor.size : 0
+xtick.major.pad : 6
+ytick.major.pad : 6
+xtick.color : 6B6B69
+ytick.color : 6B6B69
+xtick.labelsize : 10
+ytick.labelsize : 10
+
+# LINES AND PATCHES: flat, no outlines
+lines.linewidth : 1.8
+lines.solid_capstyle : butt
+lines.markersize : 5
+lines.markeredgewidth : 0.0
+patch.linewidth : 0.0
+scatter.edgecolors : none
+
+# LEGEND: no frame; prefer direct labels
+legend.frameon : False
+legend.fontsize : 10
+
+# FIGURE OUTPUT
+figure.figsize : 10, 4
+figure.dpi : 150
+figure.constrained_layout.use : True
+savefig.dpi : 300
+savefig.bbox : tight

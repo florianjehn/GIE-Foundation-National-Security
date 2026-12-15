@@ -15,5 +15,6 @@ dist/
 .ipynb_checkpoints/
 
 # Data and results that are rebuilt or downloaded
-data/raw/
+data/raw/*
+!data/raw/README.md
 results/cache/

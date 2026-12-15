@@ -12,6 +12,7 @@ uv run pytest
 
 ## Documentation
 
+- `docs/pipeline.md`: flow chart of the model and what is built so far
 - `CLAUDE.md`: rules and conventions for this repo
 - `docs/white_paper_outline.md`: the paper this model feeds
 - `docs/repo_build_spec.md`: module and data specification

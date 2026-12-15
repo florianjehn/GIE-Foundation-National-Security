@@ -1,0 +1,27 @@
+# Every number the model uses. No number may live inside a function.
+#
+# Each entry needs:
+#   value:  the number (or list of numbers)
+#   unit:   its unit ("dimensionless" if it has none)
+#   source: author year and DOI/URL, or "ASSUMPTION, ask Florian"
+#   note:   optional; required for assumptions (why this value)
+#
+# src/config.py checks this format; modules print every ASSUMPTION they use.
+
+risk_weight_governance:
+  value: 0.5
+  unit: dimensionless
+  source: ASSUMPTION, ask Florian
+  note: Equal weighting of governance and alignment risk, as set in repo_build_spec.md 5.8.
+
+risk_weight_alignment:
+  value: 0.5
+  unit: dimensionless
+  source: ASSUMPTION, ask Florian
+  note: Equal weighting of governance and alignment risk, as set in repo_build_spec.md 5.8.
+
+high_risk_quantile:
+  value: 0.667
+  unit: dimensionless
+  source: ASSUMPTION, ask Florian
+  note: Partners in the top third of the combined risk score count as high risk (repo_build_spec.md 5.8).

@@ -50,10 +50,19 @@ get end-to-end numbers early, then refine.
 2. **Work one module at a time.** After each module, report what you built and
    show the test results, the sanity printout and the figure. **Then wait for
    Florian's confirmation before you start the next module.**
-3. **Fix errors yourself.** Run the code, read the output and fix problems before
+3. **Commit work Florian doesn't critique.** If Florian's reply to a module
+   report contains no critique, commit that module before you start the next
+   one. If he critiques it, fix it and present it again. Committing is local;
+   pushing still needs his OK (rule 7).
+4. **Keep the flow chart current.** `docs/pipeline.md` shows how the whole model
+   fits together and the status of every module (built, in progress, to do).
+   Update it in the same change as the code: new modules, new data flows and
+   status changes. `tests/test_pipeline_chart.py` fails if the chart and `src/`
+   disagree.
+5. **Fix errors yourself.** Run the code, read the output and fix problems before
    you present results. Don't rely on Florian to report errors.
-4. **Be explicit about unknowns.** If you're unsure, say so. Don't guess.
-5. **Ask Florian before you:**
+6. **Be explicit about unknowns.** If you're unsure, say so. Don't guess.
+7. **Ask Florian before you:**
    - push to GitHub or create a GitHub repo
    - turn on GitHub Pages
    - change any scoping decision in section 3
@@ -201,7 +210,8 @@ data/
   raw/              # downloads, gitignored, with README.md (URL + date)
   processed/        # tidy CSVs written by the modules
   border.geojson    # Winkel Tripel map border
-docs/               # outline, build spec, style guide, strategy PDF
+docs/               # pipeline.md (flow chart + status), outline, build spec,
+                    # style guide, strategy PDF
 notebooks/          # final visualizations and explanations only
 results/
   tables/  figures/  grid/   # grid/ = JSON for the web tool
@@ -209,7 +219,7 @@ site/               # the static web tool (committed)
 src/
   download.py  trade_network.py  baseline.py  diet.py  production.py
   inputs.py  trade.py  dependency.py  shocks.py  buffer.py  impacts.py
-  grid.py  figures.py  plot_style.py  run_all.py
+  grid.py  figures.py  config.py  plot_style.py  run_all.py
 style/
   gie.mplstyle      # GIE chart style (see section 7)
 tests/              # pytest
@@ -308,7 +318,8 @@ distance. Use a suitable projection for any spatial calculation.
 ## 9. Order of work
 
 Within each step, stop after every module for Florian's confirmation (section 2,
-rule 2). The step's check-in is where Florian also signs off on the topic named.
+rule 2), and commit it if he doesn't critique it (rule 3). The step's check-in
+is where Florian also signs off on the topic named.
 
 | Step | Modules | Target | Done when | Check-in topic |
 |---|---|---|---|---|
