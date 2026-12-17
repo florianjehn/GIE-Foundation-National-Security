@@ -7,7 +7,7 @@ behind them.
 
 Status:
 - **Decided:** confirmed by Florian (date given).
-- **Build spec:** fixed in `docs/repo_build_spec.md`, section 2, and not
+- **Build spec:** fixed in `context/repo_build_spec.md`, section 2, and not
   re-opened.
 - **Proposed:** in use or planned, awaiting Florian's confirmation.
 - **Open:** not yet decided; the model uses the default shown.

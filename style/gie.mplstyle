@@ -1,4 +1,4 @@
-# GIE Foundation chart style (docs/style_guide.md section 8).
+# GIE Foundation chart style (context/style_guide.md section 8).
 # Apply through src/plot_style.py: use_style() also registers the colormaps.
 
 # FONT: Roboto, fallback Arial/Helvetica

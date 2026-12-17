@@ -1,8 +1,8 @@
 # CLAUDE.md
 
 Rules for working in this repo. All rules here are mandatory. This file merges
-the template `CLAUDE.md`, `README.md`, `docs/index.md`, `docs/repo_build_spec.md`
-and `docs/style_guide.md`. **If any of those disagree with this file, this file
+the template `CLAUDE.md`, `README.md`, `context/index.md`, `context/repo_build_spec.md`
+and `context/style_guide.md`. **If any of those disagree with this file, this file
 wins.** Florian decided the conflicts on 2026-12-15 (see the end of this file).
 
 You obsessively plan, audit and implement using the totality of your skills and
@@ -25,20 +25,20 @@ get end-to-end numbers early, then refine.
 
 ### Read first
 
-1. `docs/white_paper_outline.md`: the paper this repo feeds. Every module exists
+1. `context/white_paper_outline.md`: the paper this repo feeds. Every module exists
    to produce a section's numbers or figures.
-2. `docs/repo_build_spec.md`: the detailed spec for every module, data source and
+2. `context/repo_build_spec.md`: the detailed spec for every module, data source and
    step. This file has the rules. The spec has the module contents (its sections
    4–6). Where the two disagree, this file wins.
-3. `docs/style_guide.md`: GIE Foundation style. Sections 8 (charts), 9 (web) and
+3. `context/style_guide.md`: GIE Foundation style. Sections 8 (charts), 9 (web) and
    10 (writing) are binding. Section 12 is replaced by section 4 of this file.
-4. `docs/GIE Foundation - Food Security is National Security - Strategy (December 2026).pdf`:
+4. `context/GIE Foundation - Food Security is National Security - Strategy (December 2026).pdf`:
    the policy mechanisms and the numbers the program already uses.
 5. pytradeshifts: https://github.com/allfed/pytradeshifts (its `CLAUDE.md`,
    `src/model.py`, `src/preprocessing.py`, `src/utils.py`).
-6. `docs/model_assumptions.md`: every significant assumption the model makes,
+6. `context/model_assumptions.md`: every significant assumption the model makes,
    why, and whether Florian has decided it. Read it before changing a method.
-7. `docs/assumptions.txt`, section M1: the resilience claims the model has to
+7. `context/assumptions.txt`, section M1: the resilience claims the model has to
    test, including "livestock is a buffer".
 
 ---
@@ -74,7 +74,7 @@ get end-to-end numbers early, then refine.
      Choices that cannot change results meaningfully (formats, naming,
      numerical tolerances far below the data's precision) may be made alone,
      and the module report still names them. If unsure, ask. Record every
-     such assumption in `docs/model_assumptions.md` (what, why, status,
+     such assumption in `context/model_assumptions.md` (what, why, status,
      where) in the same change that introduces it, and update its status
      when Florian decides.
    - change any scoping decision in section 3
@@ -249,13 +249,13 @@ data/
   raw/              # downloads, gitignored, with README.md (URL + date)
   processed/        # tidy CSVs written by the modules
   border.geojson    # Winkel Tripel map border
-docs/               # outline, build spec, style guide, strategy PDF
+context/            # outline, build spec, style guide, strategy PDF, assumptions register
 notebooks/          # final visualizations and explanations only
   templates/        # the scenario notebook template
   scenarios/        # generated: one notebook per named scenario + sweep
 results/
   tables/  figures/  grid/   # grid/ = JSON for the web tool
-site/               # the static web tool (committed)
+docs/               # the static web tool (committed; GitHub Pages serves this folder)
 src/
   download.py  trade_network.py  baseline.py  diet.py  production.py
   inputs.py  trade.py  dependency.py  shocks.py  buffer.py  impacts.py
@@ -267,7 +267,7 @@ style/
 tests/              # pytest
 ```
 
-Gitignore `data/raw/`, `results/cache/` and `.venv/`. Don't ignore `site/` or
+Gitignore `data/raw/`, `results/cache/` and `.venv/`. Don't ignore `docs/` or
 `uv.lock`.
 
 ---
@@ -338,13 +338,13 @@ distance. Use a suitable projection for any spatial calculation.
 
 ---
 
-## 8. Web tool (`site/`)
+## 8. Web tool (`docs/`)
 
 - Plain HTML, CSS and JavaScript, plus one small chart library from a CDN (e.g.
   Observable Plot). No build step and no framework, so it runs on GitHub Pages
   as-is.
 - Loads `results/grid/index.json` and fetches scenario JSONs on demand (copy the
-  grid into `site/data/` at build time). Keep the grid under ~20 MB.
+  grid into `docs/data/` at build time). Keep the grid under ~20 MB.
 - Controls: slider for the share replaced (positions from `share_sweep.csv`)
   and buttons for the named scenarios in `scenarios.csv`. There is one
   two substitute mixes (current, EAT-Lancet), so add a mix switch, and a
@@ -372,7 +372,7 @@ is where Florian also signs off on the topic named.
 | 3 | `inputs.py`, `trade.py`, `dependency.py` | ~10 January | risk-weighted dependency for baseline and scenarios | risk index results + IFPRI check |
 | 4 | `impacts.py`, first figures for sections II–IV | ~17 January | all headline numbers for the share scenarios | headline numbers |
 | 5 | `shocks.py`, `buffer.py` | ~24 January | three shocks + buffer table | shock results |
-| 6 | guideline diet and policy lever rows in the CSVs, `grid.py`, `site/` | ~31 January | web tool runs locally; every named scenario has a notebook | web tool |
+| 6 | guideline diet and policy lever rows in the CSVs, `grid.py`, `docs/` | ~31 January | web tool runs locally; every named scenario has a notebook | web tool |
 | 7 | polished figures, methods notes for the annex | February | | |
 
 If time runs short: drop the gas-spike pass-through to energy (keep fertilizer),
@@ -383,7 +383,7 @@ variant outputs (keep the combined index).
 
 1. GitHub account or organization for the draft site.
 2. ~~Whether aquatic products count as "animal protein"~~ Decided 2026-12-17:
-   yes, fish counts (`docs/model_assumptions.md` D6).
+   yes, fish counts (`context/model_assumptions.md` D6).
 3. ~~The proportional reading of "production and imports fall with demand"~~
    Decided 2026-12-17: proportional (D4).
 4. Preferred sources for resilient food costs.
@@ -433,9 +433,10 @@ Follow the GIE Foundation house voice (style guide section 10). The essentials:
 | Testing | Template: pytest for every function. Spec/style guide: no unit tests, visual checks | Both: pytest for calculation functions, plus sanity printouts and figures (section 5) |
 | Plot style | Template: violet `scientific.mplstyle` (missing). Repo: berry `scientific_v2.mplstyle`. Spec: GIE style | GIE style only (section 7). `scientific_v2.mplstyle` is replaced in step 1 |
 | Check-ins | Template: after every module. Spec: after each of 7 steps | After every module (section 2) |
-| Repo | Spec: new `fsns-model/` folder, commit `uv.lock`, `site/`. Template: ignores `uv.lock` and `/site` | This repo, spec layout. Commit `uv.lock` and `site/` (section 6) |
+| Repo | Spec: new `fsns-model/` folder, commit `uv.lock`, `site/`. Template: ignores `uv.lock` and `/site` | This repo, spec layout. Commit `uv.lock` and `docs/` (section 6) |
 | Maps | Template: Winkel Tripel. Style guide: Winkel Tripel or Equal Earth | Winkel Tripel only, in GIE colors (section 7) |
-| `assumptions.txt` | Spec points to a file outside the repo | Now in `docs/` |
+| `assumptions.txt` | Spec points to a file outside the repo | Now in `context/` |
+| Folder names | Spec: `docs/` for context documents, `site/` for the web tool | Florian, 2026-12-17: context documents live in `context/`, the web tool in `docs/`, so GitHub Pages can serve it from the main branch. Older paths in `context/repo_build_spec.md` mean these folders |
 | Substitute mix | Spec: three presets (pulse-heavy, balanced, soy-heavy) | Current proportions of protein-rich plant foods in the country; EAT-Lancet proportions added 2026-12-17 (section 3) |
 | Scenario format | Spec: `scenarios.yaml` | Editable CSVs in `config/scenarios/` |
 | Scenario notebooks | Not in the spec | One generated notebook per named scenario, plus a sweep notebook (section 4) |

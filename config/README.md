@@ -26,7 +26,7 @@ table of this, so we keep one by hand. `src/commodity_tree.py` checks it
 before every run and reports problems with the spreadsheet row.
 
 A product's farm origins in a processing country are taken to be those of
-the parent crop available there (docs/model_assumptions.md, T8). Items
+the parent crop available there (context/model_assumptions.md, T8). Items
 without a row are roots: crops, and meat, offal, slaughter fats and hides,
 which count at the country of slaughter (T11).
 

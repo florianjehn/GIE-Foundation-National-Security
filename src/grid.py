@@ -1,7 +1,7 @@
 """
 Precomputes the web tool's data: one small JSON per slider position and an
 index with the controls, the baseline and the headline curves. Writes to
-results/grid/ and copies the grid into site/data/.
+results/grid/ and copies the grid into docs/data/.
 
 Usage:
     uv run python src/grid.py [ISO3]
@@ -20,7 +20,7 @@ from src.scenarios import load_scenarios
 from src.trade_network import country_name
 
 GRID = RESULTS / "grid"
-SITE_DATA = REPO_ROOT / "site" / "data"
+SITE_DATA = REPO_ROOT / "docs" / "data"
 MIX_LABELS = {
     "current": "Plant protein foods eaten today",
     "eat_lancet": "EAT-Lancet mix",
@@ -249,7 +249,7 @@ def build_index(iso3, diets, production, sweep):
 def write_grid(iso3):
     """
     Writes the index and every scenario JSON, then copies the grid into
-    site/data/.
+    docs/data/.
 
     Arguments:
         iso3 (str): the country

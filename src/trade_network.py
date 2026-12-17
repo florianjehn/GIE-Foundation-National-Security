@@ -714,7 +714,7 @@ def country_imports(iso3, exports, production, years, parameters):
     """
     Builds the tidy import table of one country for all items that are traded
     and produced. Traded items without any production data are left out
-    (docs/model_assumptions.md T13).
+    (context/model_assumptions.md T13).
 
     Arguments:
         iso3 (str): the importing country

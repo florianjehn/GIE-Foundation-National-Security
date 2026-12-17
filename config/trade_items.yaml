@@ -1,11 +1,11 @@
 # FAOSTAT trade items that are totals of other items. They are dropped before
 # the re-export correction, so nothing is counted twice
-# (docs/model_assumptions.md T16). Key: FAOSTAT item code; value: why.
+# (context/model_assumptions.md T16). Key: FAOSTAT item code; value: why.
 aggregates:
   30: "Rice, paddy (rice milled equivalent): total of rice items 27, 28, 29, 31 and 32"
 
 # Crops and animal products that are not eaten. Dropped from trade, so
-# dependency covers food and feed only (docs/model_assumptions.md T19,
+# dependency covers food and feed only (context/model_assumptions.md T19,
 # decided by Florian 2026-12-17). Key: FAOSTAT item code; value: item.
 non_food:
   754: "Pyrethrum, dried flowers"

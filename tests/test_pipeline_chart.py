@@ -6,7 +6,7 @@ from src.config import REPO_ROOT
 
 CHART = REPO_ROOT / "README.md"
 STATUSES = {"built", "progress", "todo"}
-NON_MODULE_PATHS = {"site": REPO_ROOT / "site" / "index.html"}
+NON_MODULE_PATHS = {"site": REPO_ROOT / "docs" / "index.html"}
 
 
 def read_mermaid_block():

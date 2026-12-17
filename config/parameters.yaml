@@ -11,7 +11,7 @@
 high_risk_quantile:
   value: 0.75
   unit: dimensionless
-  source: ASSUMPTION, decided by Florian 2026-12-17 (docs/model_assumptions.md R3)
+  source: ASSUMPTION, decided by Florian 2026-12-17 (context/model_assumptions.md R3)
   note: >-
     Countries in the top quarter of all countries by risk score (the worse of governance and
     alignment risk, R2) count as high risk. The build spec's default was the top third.
@@ -83,7 +83,7 @@ min_protein_for_item_density:
 capped_substitute_groups:
   value: [tree_nuts, groundnuts]
   unit: substitute groups
-  source: ASSUMPTION, decided by Florian 2026-12-17 (docs/model_assumptions.md D11)
+  source: ASSUMPTION, decided by Florian 2026-12-17 (context/model_assumptions.md D11)
   note: >-
     These groups grow only on land suited to them (orchards in California, peanuts in the
     Southeast), not on freed Midwest feed land. Their harvested area may grow at most to the

@@ -64,7 +64,7 @@ diet slider themselves. The web tool is built step by step as the model
 grows: it shows the diet, livestock and land results now, with a slider for
 the share replaced, a switch between the two substitute mixes and a switch
 that stops livestock exports. Run `uv run python src/grid.py USA`, then
-`uv run python -m http.server -d site` and open http://localhost:8000.
+`uv run python -m http.server -d docs` and open http://localhost:8000.
 Every number the model uses sits in
 `config/parameters.yaml` with its unit and source.
 
@@ -115,7 +115,7 @@ flowchart TD
     subgraph OUT["Outputs"]
         figures["figures.py<br/>one function per paper figure"]
         notebooks["notebooks.py<br/>one notebook per named scenario<br/>+ slider sweep, from a template"]
-        site["site/<br/>static web tool"]
+        site["docs/<br/>static web tool"]
         paper[["White paper<br/>sections II–V"]]
     end
 
@@ -171,7 +171,7 @@ flowchart TD
     class run_all,inputs,trade,dependency,shocks,buffer,impacts,figures,notebooks todo
 ```
 
-The modules and steps are specified in `docs/repo_build_spec.md`.
+The modules and steps are specified in `context/repo_build_spec.md`.
 
 ## Installation
 
@@ -183,10 +183,10 @@ uv run pytest
 ## Documentation
 
 - `CLAUDE.md`: rules and conventions for this repo
-- `docs/model_assumptions.md`: every significant assumption the model makes, and why
-- `docs/white_paper_outline.md`: the paper this model feeds
-- `docs/repo_build_spec.md`: module and data specification
-- `docs/style_guide.md`: GIE Foundation style for figures, web and text
+- `context/model_assumptions.md`: every significant assumption the model makes, and why
+- `context/white_paper_outline.md`: the paper this model feeds
+- `context/repo_build_spec.md`: module and data specification
+- `context/style_guide.md`: GIE Foundation style for figures, web and text
 
 ## License
 
