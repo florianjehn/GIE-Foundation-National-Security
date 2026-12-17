@@ -1,0 +1,5 @@
+# FAOSTAT trade items that are totals of other items. They are dropped before
+# the re-export correction, so nothing is counted twice
+# (docs/model_assumptions.md T16). Key: FAOSTAT item code; value: why.
+aggregates:
+  30: "Rice, paddy (rice milled equivalent): total of rice items 27, 28, 29, 31 and 32"

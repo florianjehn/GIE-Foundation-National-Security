@@ -1,7 +1,9 @@
 """
 Builds bilateral food trade matrices from FAOSTAT and corrects them for
 re-exports, so each flow points from the country that produced the food to the
-country that consumed it.
+country that consumed it. Processed products are then traced one step further,
+to the countries where their crops were grown (farm origin), through the
+commodity tree in config/commodity_tree.csv.
 
 Portions adapted from pytradeshifts (https://github.com/allfed/pytradeshifts,
 ALLFED), licensed under the Apache License 2.0
@@ -21,6 +23,7 @@ Usage:
 
 import sys
 import zipfile
+from functools import reduce
 
 import numpy as np
 import pandas as pd
@@ -28,21 +31,26 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.csv as pacsv
 import pycountry
+from matplotlib import pyplot as plt
 
+from src.commodity_tree import load_tree, parents_of, with_ancestors
 from src.config import (
     DATA_PROCESSED,
     DATA_RAW,
+    FIGURES,
     RESULTS,
     get_value,
     load_config,
     load_parameters,
     print_assumptions,
 )
+from src.plot_style import CONTEXT_GREY, TEAL, save_figure, use_style
 
 CACHE = RESULTS / "cache"
 BLOCK_BYTES = 64 * 1024 * 1024
 MAX_PREBALANCE_ROUNDS = 1000
 PARAMETERS_USED = ["prebalance_precision", "reexport_min_flow"]
+UNTRACED = "untraced"
 TRADE_COLUMNS = {
     "Reporter Country Code (M49)": "exporter_m49",
     "Partner Country Code (M49)": "importer_m49",
@@ -139,6 +147,27 @@ def to_iso3(frame, m49_columns):
     return frame.drop(columns=list(m49_columns))
 
 
+def merge_countries(frame, columns, merges):
+    """
+    Merges areas into the country they belong to (e.g. Hong Kong into China),
+    summing their values. Flows between merged areas become domestic and are
+    dropped.
+
+    Arguments:
+        frame (pandas.DataFrame): data with ISO3 columns and a value column
+        columns (list[str]): the ISO3 columns, e.g. ["exporter", "importer"]
+        merges (dict[str, str]): ISO3 code to the ISO3 code it merges into
+
+    Returns:
+        pandas.DataFrame: the merged data.
+    """
+    frame = frame.assign(**{c: frame[c].replace(merges) for c in columns})
+    if len(columns) == 2:
+        frame = frame[frame[columns[0]] != frame[columns[1]]]
+    keys = [c for c in frame.columns if c != "value"]
+    return frame.groupby(keys, as_index=False, sort=False)["value"].sum()
+
+
 def load_cached(name, build):
     """
     Returns a cached table, building and saving it on first use.
@@ -192,6 +221,39 @@ def load_production():
         return to_iso3(frame, {"m49": "country"})
 
     return load_cached("faostat_qcl_production", build)
+
+
+def load_scl_production():
+    """
+    Loads production (t) from FAOSTAT's supply utilization accounts, which
+    also cover processed products such as flour, cake and juice.
+
+    Returns:
+        pandas.DataFrame: columns country, item_code, item, year, value.
+    """
+    path = DATA_RAW / load_config("sources")["fao_scl"]["file"]
+
+    def build():
+        frame = read_faostat_bulk(path, PRODUCTION_COLUMNS, "Production")
+        return to_iso3(frame, {"m49": "country"})
+
+    return load_cached("faostat_scl_production", build)
+
+
+def combine_production(qcl, scl):
+    """
+    Takes production from QCL for the items it covers and from the supply
+    utilization accounts for all other items.
+
+    Arguments:
+        qcl (pandas.DataFrame): output of load_production
+        scl (pandas.DataFrame): output of load_scl_production
+
+    Returns:
+        pandas.DataFrame: production of every item with data.
+    """
+    extra = scl[~scl["item_code"].isin(set(qcl["item_code"]))]
+    return pd.concat([qcl, extra], ignore_index=True)
 
 
 def trade_matrix(exports, item_code, year):
@@ -359,6 +421,84 @@ def correct_reexports(production, matrix, min_flow):
     return pd.DataFrame(corrected, index=matrix.index, columns=matrix.columns)
 
 
+def processor_mix(supplies, processors):
+    """
+    Gives, for each processing country, the farm origins of the parent crop
+    available there, as shares. Several parents (e.g. cane and beet for sugar)
+    are pooled by tonnes. Countries without any parent supply get the share 1
+    for UNTRACED.
+
+    Arguments:
+        supplies (list[pandas.DataFrame]): farm origin x consumer tonnes of
+            each parent item
+        processors (pandas.Index): the processing countries
+
+    Returns:
+        pandas.DataFrame: farm origin x processor shares; columns sum to 1.
+    """
+    empty = pd.DataFrame(0.0, index=[UNTRACED], columns=processors)
+    supply = reduce(lambda a, b: a.add(b, fill_value=0.0), supplies, empty)
+    supply = supply.reindex(columns=processors, fill_value=0.0).fillna(0.0)
+    totals = supply.sum(axis=0)
+    mix = supply.div(totals.where(totals > 0), axis=1).fillna(0.0)
+    mix.loc[UNTRACED, totals <= 0] = 1.0
+    return mix
+
+
+def farm_origin(item, corrected, parents, memo):
+    """
+    Traces where one item's supply was grown, for every consuming country.
+    Primary items keep their producers; processed items take the farm origins
+    of their parents in each processing country (recursively, e.g. beer from
+    malt from barley).
+
+    Arguments:
+        item (int): FAOSTAT item code
+        corrected (dict[int, pandas.DataFrame]): item to re-export-corrected
+            producer x consumer tonnes
+        parents (dict[int, list[int]]): item code to parent codes
+        memo (dict[int, pandas.DataFrame]): results already computed
+
+    Returns:
+        pandas.DataFrame: farm origin x consumer tonnes.
+    """
+    if item not in memo:
+        matrix = corrected.get(item, pd.DataFrame(dtype=float))
+        if item in parents:
+            supplies = [farm_origin(p, corrected, parents, memo) for p in parents[item]]
+            matrix = processor_mix(supplies, matrix.index) @ matrix
+        memo[item] = matrix
+    return memo[item]
+
+
+def farm_origin_imports(item, corrected, parents, memo, iso3):
+    """
+    Traces one country's imports of an item to where the crop was grown. Only
+    imported product is traced: the country's own processing of imported crops
+    is already counted as imports of those crops.
+
+    Arguments:
+        item (int): FAOSTAT item code
+        corrected (dict[int, pandas.DataFrame]): item to re-export-corrected
+            producer x consumer tonnes
+        parents (dict[int, list[int]]): item code to parent codes
+        memo (dict[int, pandas.DataFrame]): farm_origin results already computed
+        iso3 (str): the importing country
+
+    Returns:
+        pandas.Series: tonnes by farm origin; may include iso3 (own crops
+            processed abroad) and UNTRACED.
+    """
+    matrix = corrected.get(item)
+    if matrix is None or iso3 not in matrix.columns:
+        return pd.Series(dtype=float)
+    inflow = matrix[iso3].drop(iso3, errors="ignore")
+    if item not in parents:
+        return inflow
+    supplies = [farm_origin(p, corrected, parents, memo) for p in parents[item]]
+    return processor_mix(supplies, inflow.index) @ inflow
+
+
 def scale_exports(matrix, factors):
     """
     Multiplies the exports of some countries by a factor, e.g. 0 when a
@@ -423,6 +563,23 @@ def tradable_items(exports, production, years):
     return names[names["item_code"].isin(complete)].sort_values("item")
 
 
+def partner_rows(values, variable):
+    """
+    Turns tonnes by partner into tidy rows, keeping non-zero values.
+
+    Arguments:
+        values (pandas.Series): tonnes by partner
+        variable (str): label for the variable column
+
+    Returns:
+        pandas.DataFrame: columns partner, variable, value.
+    """
+    values = values[values > 0]
+    return pd.DataFrame(
+        {"partner": values.index, "variable": variable, "value": values.values}
+    )
+
+
 def imports_by_partner(matrix, iso3, variable):
     """
     Extracts one country's imports by partner from a trade matrix, excluding
@@ -438,44 +595,116 @@ def imports_by_partner(matrix, iso3, variable):
     """
     if iso3 not in matrix.columns:
         return pd.DataFrame(columns=["partner", "variable", "value"])
-    column = matrix[iso3].drop(iso3, errors="ignore")
-    column = column[column > 0]
-    return pd.DataFrame(
-        {"partner": column.index, "variable": variable, "value": column.values}
-    )
+    return partner_rows(matrix[iso3].drop(iso3, errors="ignore"), variable)
 
 
-def item_year_imports(exports, production, item_code, year, iso3, parameters):
+def corrected_matrices(exports, production, items, year, parameters):
     """
-    Computes reported and re-export-corrected imports by partner for one item
-    and year.
+    Runs the re-export correction for several items in one year.
 
     Arguments:
-        exports (pandas.DataFrame): output of load_exports
-        production (pandas.DataFrame): output of load_production
-        item_code (int): FAOSTAT item code
+        exports (dict[tuple[int, int], pandas.DataFrame]): (item, year) to
+            export rows
+        production (dict[tuple[int, int], pandas.DataFrame]): (item, year) to
+            production rows
+        items (iterable[int]): item codes with production in this year
+        year (int): the year
+        parameters (dict): model parameters from load_parameters
+
+    Returns:
+        dict[int, pandas.DataFrame]: item to producer x consumer tonnes.
+    """
+    empty = pd.DataFrame(columns=["exporter", "importer", "item_code", "year", "value"])
+    corrected = {}
+    for item in items:
+        matrix = trade_matrix(exports.get((item, year), empty), item, year)
+        supply = production_vector(production[(item, year)], item, year)
+        corrected[item] = corrected_trade(supply, matrix, parameters)
+    return corrected
+
+
+def year_imports(exports, production, items, parents, year, iso3, parameters):
+    """
+    Computes reported, re-export-corrected and farm-origin imports by partner
+    for every item in one year.
+
+    Arguments:
+        exports (dict[tuple[int, int], pandas.DataFrame]): (item, year) to
+            export rows
+        production (dict[tuple[int, int], pandas.DataFrame]): (item, year) to
+            production rows
+        items (list[int]): the imported items to report
+        parents (dict[int, list[int]]): item code to parent codes
         year (int): the year
         iso3 (str): the importing country
         parameters (dict): model parameters from load_parameters
 
     Returns:
-        pandas.DataFrame: partner, variable, value for this item and year.
+        pandas.DataFrame: item_code, partner, variable, value for this year.
     """
-    matrix = trade_matrix(exports, item_code, year)
-    supply = production_vector(production, item_code, year)
-    reported = imports_by_partner(matrix, iso3, "imports_reported")
-    corrected = corrected_trade(supply, matrix, parameters)
-    return pd.concat(
-        [reported, imports_by_partner(corrected, iso3, "imports_by_producer")]
-    )
+    needed = [i for i in with_ancestors(items, parents) if (i, year) in production]
+    corrected = corrected_matrices(exports, production, needed, year, parameters)
+    memo, frames = {}, []
+    for item in items:
+        reported = exports[(item, year)]
+        reported = reported[reported["importer"] == iso3]
+        origin = farm_origin_imports(item, corrected, parents, memo, iso3)
+        rows = pd.concat(
+            [
+                partner_rows(
+                    reported.groupby("exporter")["value"].sum(), "imports_reported"
+                ),
+                imports_by_partner(corrected[item], iso3, "imports_by_producer"),
+                partner_rows(origin, "imports_by_farm_origin"),
+            ]
+        )
+        frames.append(rows.assign(item_code=item))
+    return pd.concat(frames, ignore_index=True)
 
 
-def country_imports(iso3, years, parameters):
+def production_items():
     """
-    Builds the tidy import table of one country for all tradable items.
+    Lists every item with FAOSTAT production data in any year (QCL or SCL),
+    the items the commodity tree may refer to.
+
+    Returns:
+        set[int]: item codes.
+    """
+    return set(load_production()["item_code"]) | set(load_scl_production()["item_code"])
+
+
+def load_inputs(years):
+    """
+    Loads exports and production for the given years, with areas merged into
+    the countries they belong to (config/country_merges.yaml) and aggregate
+    trade items dropped (config/trade_items.yaml).
+
+    Arguments:
+        years (list[int]): the years to keep
+
+    Returns:
+        tuple[pandas.DataFrame, pandas.DataFrame]: exports and production.
+    """
+    merges = load_config("country_merges")
+    aggregates = set(load_config("trade_items")["aggregates"])
+    exports = load_exports().query("year in @years")
+    exports = exports[~exports["item_code"].isin(aggregates)]
+    exports = merge_countries(exports, ["exporter", "importer"], merges)
+    production = combine_production(load_production(), load_scl_production())
+    production = production.query("year in @years")
+    return exports, merge_countries(production, ["country"], merges)
+
+
+def country_imports(iso3, exports, production, years, parameters):
+    """
+    Builds the tidy import table of one country for all items that are traded
+    and produced. Traded items without any production data are left out
+    (docs/model_assumptions.md T13).
 
     Arguments:
         iso3 (str): the importing country
+        exports (pandas.DataFrame): export rows, from load_inputs
+        production (pandas.DataFrame): production rows, from load_inputs
         years (list[int]): the years to cover
         parameters (dict): model parameters from load_parameters
 
@@ -483,21 +712,159 @@ def country_imports(iso3, years, parameters):
         pandas.DataFrame: tidy rows country, scenario, item, item_code, year,
             partner, variable, unit, value.
     """
-    exports = load_exports().query("year in @years")
-    production = load_production().query("year in @years")
+    parents = parents_of(load_tree(production_items()))
     items = tradable_items(exports, production, years)
     print(f"{len(items)} items traded and produced in {years}")
-    frames = []
-    for item_code, item in items.itertuples(index=False):
-        for year in years:
-            rows = item_year_imports(
-                exports, production, item_code, year, iso3, parameters
-            )
-            frames.append(rows.assign(item=item, item_code=item_code, year=year))
-    table = pd.concat(frames, ignore_index=True)
+    by_exports = dict(tuple(exports.groupby(["item_code", "year"])))
+    by_production = dict(tuple(production.groupby(["item_code", "year"])))
+    codes = list(items["item_code"])
+    frames = [
+        year_imports(
+            by_exports, by_production, codes, parents, year, iso3, parameters
+        ).assign(year=year)
+        for year in years
+    ]
+    table = pd.concat(frames, ignore_index=True).merge(items, on="item_code")
+    table["value"] = table["value"].astype(float)
     table = table.assign(country=iso3, scenario="baseline", unit="t")
     columns = ["country", "scenario", "item", "item_code", "year", "partner"]
     return table[[*columns, "variable", "unit", "value"]]
+
+
+def per_year(table, years):
+    """
+    Averages tidy import rows over the years, by variable and partner.
+
+    Arguments:
+        table (pandas.DataFrame): output of country_imports
+        years (list[int]): the years in the table
+
+    Returns:
+        pandas.DataFrame: partners as rows, variables as columns (t/yr).
+    """
+    sums = table.pivot_table(
+        index="partner", columns="variable", values="value", aggfunc="sum"
+    )
+    return sums.fillna(0.0) / len(years)
+
+
+def left_out_imports(exports, items, iso3):
+    """
+    Totals the reported imports of items that are left out because no
+    country reports production for them.
+
+    Arguments:
+        exports (pandas.DataFrame): export rows for the base years
+        items (pandas.DataFrame): the items kept, from tradable_items
+        iso3 (str): the importing country
+
+    Returns:
+        pandas.Series: tonnes by item name over all years, largest first.
+    """
+    rows = exports[(exports["importer"] == iso3)]
+    rows = rows[~rows["item_code"].isin(set(items["item_code"]))]
+    return rows.groupby("item")["value"].sum().sort_values(ascending=False)
+
+
+def print_summary(table, left_out, judgments, years):
+    """
+    Prints the sanity summary: totals, untraced and own-origin tonnage,
+    partners before and after tracing to the farm, left-out items and the
+    main-ingredient judgments to check.
+
+    Arguments:
+        table (pandas.DataFrame): output of country_imports
+        left_out (pandas.Series): output of left_out_imports
+        judgments (pandas.DataFrame): commodity tree rows with link
+            main_ingredient
+        years (list[int]): the base years
+
+    Returns:
+        None
+    """
+    iso3, mt = table["country"].iat[0], 1e6 * len(years)
+    partners = per_year(table, years) / 1e6
+    print("\nImports, Mt/yr:", partners.sum().round(2).to_dict())
+    origin = partners["imports_by_farm_origin"]
+    print(f"  farm origin untraced: {origin.get(UNTRACED, 0):.2f} Mt/yr")
+    print(
+        f"  farm origin {iso3} (own crops processed abroad): {origin.get(iso3, 0):.2f}"
+    )
+    top = partners.sort_values("imports_by_producer", ascending=False).head(10)
+    print("\nTop partners, Mt/yr (by producer -> by farm origin):")
+    print(top[["imports_by_producer", "imports_by_farm_origin"]].round(2).to_string())
+    print(f"\nLeft out, no production data: {left_out.sum() / mt:.2f} Mt/yr; largest:")
+    print((left_out.head(8) / mt).round(3).to_string())
+    by_item = table[table["variable"] == "imports_by_producer"].groupby("item_code")
+    tonnes = by_item["value"].sum() / mt
+    judged = judgments.assign(
+        mt_per_year=judgments["item_code"].map(tonnes).fillna(0.0),
+        item=judgments["item"].str[:45],
+        parent=judgments["parent"].str[:30],
+    )
+    print("\nMain-ingredient judgments (T10) to check, Mt/yr:")
+    columns = ["item", "parent", "mt_per_year"]
+    judged = judged.sort_values("mt_per_year", ascending=False)[columns]
+    print(judged.round(3).to_string(index=False))
+
+
+def country_name(code):
+    """
+    Gives a short readable name for an ISO3 code, or the code itself if it is
+    not a country (e.g. "untraced").
+
+    Arguments:
+        code (str): ISO3 code or label
+
+    Returns:
+        str: the name, e.g. "Mexico".
+    """
+    country = pycountry.countries.get(alpha_3=code)
+    return getattr(country, "common_name", None) or getattr(country, "name", code)
+
+
+def plot_farm_origin_shift(table, years):
+    """
+    Draws the check figure: imports by partner before and after tracing
+    processed products to the farm, for the partners that change most.
+
+    Arguments:
+        table (pandas.DataFrame): output of country_imports
+        years (list[int]): the base years
+
+    Returns:
+        list[pathlib.Path]: the PNG and SVG written to results/figures/checks/.
+    """
+    iso3 = table["country"].iat[0]
+    partners = per_year(table, years) / 1e6
+    shift = partners["imports_by_farm_origin"] - partners["imports_by_producer"]
+    order = shift.abs().sort_values(ascending=False).head(12).index[::-1]
+    use_style()
+    fig, ax = plt.subplots(figsize=(7, 5))
+    y = np.arange(len(order))
+    ax.barh(
+        y + 0.2,
+        partners.loc[order, "imports_by_producer"],
+        0.4,
+        color=CONTEXT_GREY,
+        label="by producing or processing country",
+    )
+    ax.barh(
+        y - 0.2,
+        partners.loc[order, "imports_by_farm_origin"],
+        0.4,
+        color=TEAL,
+        label="by farm origin",
+    )
+    ax.set_yticks(y, [country_name(code) for code in order])
+    ax.set_xlabel("Imports consumed in the country (Mt per year)")
+    ax.legend(frameon=False, loc="lower right")
+    ax.set_title(
+        f"Traced to the farm, {country_name(shift.idxmin())} supplies "
+        f"{-shift.min():.1f} Mt less of {country_name(iso3)} food imports",
+        loc="left",
+    )
+    return save_figure(fig, f"trade_farm_origin_{iso3}", FIGURES / "checks")
 
 
 def main(iso3="USA"):
@@ -515,10 +882,16 @@ def main(iso3="USA"):
     years = load_config("countries")[iso3]["base_years"]
     if not years:
         raise ValueError(f"Set base_years for {iso3} in config/countries.yaml")
-    table = country_imports(iso3, years, parameters)
+    exports, production = load_inputs(years)
+    table = country_imports(iso3, exports, production, years, parameters)
     path = DATA_PROCESSED / f"trade_imports_{iso3}.csv"
     table.to_csv(path, index=False)
     print(f"Wrote {len(table)} rows to {path}")
+    items = tradable_items(exports, production, years)
+    tree = load_tree(production_items())
+    judgments = tree[tree["link"] == "main_ingredient"]
+    print_summary(table, left_out_imports(exports, items, iso3), judgments, years)
+    print("Figure:", plot_farm_origin_shift(table, years)[0])
     return path
 
 

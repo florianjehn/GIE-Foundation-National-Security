@@ -1,0 +1,6 @@
+# Areas that FAOSTAT reports separately but the model counts as one country
+# (docs/model_assumptions.md A2, decided 2026-12-17). Key: ISO3 code as
+# FAOSTAT reports it; value: the ISO3 code it is merged into. Trade between
+# merged areas becomes domestic and drops out; production is summed.
+HKG: CHN
+MAC: CHN

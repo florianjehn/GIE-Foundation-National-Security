@@ -81,3 +81,10 @@ natural_earth_countries:
   description: Natural Earth 1:110m country polygons, for maps
   license: Public domain
   used_in: [figures]
+
+fao_tcf:
+  url: https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf
+  file: fao_technical_conversion_factors.pdf
+  description: FAO Technical Conversion Factors for Agricultural Commodities; the product-to-crop links in config/commodity_tree.csv are read from it
+  license: FAO publication, free to download; cited as a reference, not redistributed
+  used_in: [trade_network]

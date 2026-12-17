@@ -18,3 +18,6 @@ dist/
 data/raw/*
 !data/raw/README.md
 results/cache/
+
+# Check figures written by module runs
+results/figures/checks/

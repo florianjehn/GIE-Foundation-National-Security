@@ -241,3 +241,149 @@ def test_drop_unsupplied_flows_keeps_supplied_ones():
     trade.loc["A", "X"] = 0
     cleaned = tn.drop_unsupplied_flows(production, trade)
     assert cleaned.to_numpy().sum() == 0
+
+
+def crushing_world():
+    """
+    Turkey-style crushing: Brazil grows 100 t soybeans and ships 95 t to
+    Turkey, which grows 5 t itself. Turkey makes 80 t soy cake and ships 40 t
+    to Germany.
+
+    Returns:
+        tuple[dict, dict]: corrected matrices by item (1 = beans, 2 = cake)
+            and parents (cake made from beans).
+    """
+    countries = ["BRA", "DEU", "TUR"]
+    beans = tn.corrected_trade(
+        pd.Series({"BRA": 100.0, "DEU": 0.0, "TUR": 5.0}),
+        matrix({("BRA", "TUR"): 95}, countries),
+        PARAMETERS,
+    )
+    cake = tn.corrected_trade(
+        pd.Series({"BRA": 0.0, "DEU": 0.0, "TUR": 80.0}),
+        matrix({("TUR", "DEU"): 40}, countries),
+        PARAMETERS,
+    )
+    return {1: beans, 2: cake}, {2: [1]}
+
+
+def test_farm_origin_traces_processed_imports_to_crop_growers():
+    """
+    Tests that German imports of Turkish soy cake are credited 95 % to Brazil
+    and 5 % to Turkey, the origins of Turkey's soybeans.
+    """
+    corrected, parents = crushing_world()
+    origin = tn.farm_origin_imports(2, corrected, parents, {}, "DEU")
+    assert origin["BRA"] == pytest.approx(38)
+    assert origin["TUR"] == pytest.approx(2)
+    assert origin.sum() == pytest.approx(corrected[2].loc["TUR", "DEU"])
+
+
+def test_farm_origin_follows_chain_beer_malt_barley():
+    """
+    Tests a two-step chain: A grows barley and ships half to B, which also
+    grows as much itself; B malts and ships malt to C; C brews and ships beer
+    to D. D's beer is credited half to A and half to B.
+    """
+    countries = list("ABCD")
+    barley = tn.corrected_trade(
+        pd.Series({"A": 100.0, "B": 50.0, "C": 0.0, "D": 0.0}),
+        matrix({("A", "B"): 50}, countries),
+        PARAMETERS,
+    )
+    malt = tn.corrected_trade(
+        pd.Series({"A": 0.0, "B": 80.0, "C": 0.0, "D": 0.0}),
+        matrix({("B", "C"): 80}, countries),
+        PARAMETERS,
+    )
+    beer = tn.corrected_trade(
+        pd.Series({"A": 0.0, "B": 0.0, "C": 500.0, "D": 0.0}),
+        matrix({("C", "D"): 200}, countries),
+        PARAMETERS,
+    )
+    corrected = {44: barley, 49: malt, 51: beer}
+    parents = {49: [44], 51: [49]}
+    origin = tn.farm_origin_imports(51, corrected, parents, {}, "D")
+    assert origin[["A", "B"]].tolist() == pytest.approx([100, 100])
+    assert origin.drop(["A", "B"]).sum() == pytest.approx(0)
+
+
+def test_farm_origin_marks_processors_without_parent_supply_untraced():
+    """
+    Tests that product from a processor with no parent crop counts as
+    untraced, and that the untraced share passes on down the chain: P (no
+    crop) and Q (own crop) each ship 10 t of product to R, which turns it
+    into a second product and ships 8 t to S.
+    """
+    countries = ["P", "Q", "R", "S"]
+    crop = pd.DataFrame(0.0, index=countries, columns=countries)
+    crop.loc["Q", "Q"] = 30.0
+    product = tn.corrected_trade(
+        pd.Series({"P": 10.0, "Q": 10.0}),
+        matrix({("P", "R"): 10, ("Q", "R"): 10}, countries),
+        PARAMETERS,
+    )
+    second = tn.corrected_trade(
+        pd.Series({"R": 8.0}), matrix({("R", "S"): 8}, countries), PARAMETERS
+    )
+    corrected, parents = {1: crop, 2: product, 3: second}, {2: [1], 3: [2]}
+    direct = tn.farm_origin_imports(2, corrected, parents, {}, "R")
+    assert direct[direct > 0].to_dict() == pytest.approx({"Q": 10, tn.UNTRACED: 10})
+    chained = tn.farm_origin_imports(3, corrected, parents, {}, "S")
+    assert chained[chained > 0].to_dict() == pytest.approx({"Q": 4, tn.UNTRACED: 4})
+
+
+def test_processor_mix_pools_alternative_parents_by_tonnes():
+    """
+    Tests that cane (30 t, all domestic) and beet (10 t, all from F) available
+    in X give X's sugar 75 % X and 25 % F.
+    """
+    cane = pd.DataFrame({"X": [30.0]}, index=["X"])
+    beet = pd.DataFrame({"X": [10.0]}, index=["F"])
+    mix = tn.processor_mix([cane, beet], pd.Index(["X", "Y"]))
+    assert mix.loc["X", "X"] == pytest.approx(0.75)
+    assert mix.loc["F", "X"] == pytest.approx(0.25)
+    assert mix.loc[tn.UNTRACED, "Y"] == 1.0
+    assert mix.sum().tolist() == pytest.approx([1.0, 1.0])
+
+
+def test_farm_origin_imports_skips_own_processing():
+    """
+    Tests that cake crushed in Germany from Brazilian beans and eaten in
+    Germany is not an import of cake (the beans are already counted).
+    """
+    corrected, parents = crushing_world()
+    corrected[2].loc["DEU", "DEU"] = 25.0
+    origin = tn.farm_origin_imports(2, corrected, parents, {}, "DEU")
+    assert origin.sum() == pytest.approx(40)
+
+
+def test_merge_countries_sums_areas_and_drops_internal_flows():
+    """
+    Tests that Hong Kong merges into China: its exports add to China's and
+    trade between Hong Kong and China disappears.
+    """
+    exports = pd.DataFrame(
+        {
+            "exporter": ["CHN", "HKG", "HKG", "USA"],
+            "importer": ["HKG", "USA", "JPN", "HKG"],
+            "item_code": [1, 1, 1, 1],
+            "value": [5.0, 2.0, 3.0, 4.0],
+        }
+    )
+    merged = tn.merge_countries(exports, ["exporter", "importer"], {"HKG": "CHN"})
+    flows = merged.set_index(["exporter", "importer"])["value"].to_dict()
+    assert flows == {("CHN", "USA"): 2.0, ("CHN", "JPN"): 3.0, ("USA", "CHN"): 4.0}
+    production = pd.DataFrame({"country": ["CHN", "HKG"], "value": [7.0, 1.0]})
+    summed = tn.merge_countries(production, ["country"], {"HKG": "CHN"})
+    assert summed["value"].tolist() == [8.0]
+
+
+def test_combine_production_prefers_qcl():
+    """
+    Tests that SCL rows are used only for items QCL lacks.
+    """
+    qcl = pd.DataFrame({"item_code": [1], "value": [10.0]})
+    scl = pd.DataFrame({"item_code": [1, 2], "value": [99.0, 5.0]})
+    combined = tn.combine_production(qcl, scl)
+    assert combined.set_index("item_code")["value"].to_dict() == {1: 10.0, 2: 5.0}

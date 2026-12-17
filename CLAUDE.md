@@ -239,6 +239,9 @@ config/
   scenarios/        # editable scenario CSVs + README (see section 4)
   countries.yaml    # per country: ISO3, base years, alignment reference
   hs_codes.yaml     # HS codes for inputs
+  commodity_tree.csv  # which crop each processed food is made from
+  country_merges.yaml trade_items.yaml   # area merges, aggregate items
+  README.md         # documents the hand-edited config files
   sources.yaml      # every raw download: URL, file, license, used in
 data/
   raw/              # downloads, gitignored, with README.md (URL + date)
@@ -255,6 +258,7 @@ src/
   download.py  trade_network.py  baseline.py  diet.py  production.py
   inputs.py  trade.py  dependency.py  shocks.py  buffer.py  impacts.py
   grid.py  figures.py  notebooks.py  config.py  scenarios.py  plot_style.py
+  commodity_tree.py
   run_all.py
 style/
   gie.mplstyle      # GIE chart style (see section 7)

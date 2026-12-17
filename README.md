@@ -25,7 +25,10 @@ in six steps, for any country (US first, then Germany and the EU).
    natural gas behind N), pesticides and energy the food system needs.
 4. **Trade and dependency.** Imports of food and inputs by partner country,
    corrected for re-exports so they point to the country that actually
-   produced them. We then measure how dependent the country is: import share,
+   produced them. Processed foods are traced one step further, to the
+   countries where their crops were grown: Mexican beer brewed from Australian
+   barley counts partly as Australian. A commodity tree in
+   `config/commodity_tree.csv` says which crop each product is made from. We then measure how dependent the country is: import share,
    how concentrated the suppliers are, and how risky they are (political
    stability from the World Bank governance indicators, plus distance from the
    home country in UN General Assembly voting).
@@ -55,26 +58,28 @@ and outputs.
 ```mermaid
 flowchart TD
     subgraph SRC["Open data"]
-        fao[("FAOSTAT<br/>FBS · QCL · TM · RFN · RP")]
+        fao[("FAOSTAT<br/>FBS · QCL · SCL · TM · RFN · RP")]
         usda[("USDA ERS · NASS")]
         baci[("CEPII BACI<br/>bilateral trade")]
         risk[("WGI · UN voting · IFPRI")]
         ne[("Natural Earth<br/>country shapes")]
-        lit[("Published studies<br/>emissions, prices, health,<br/>diets, yield response")]
+        lit[("Published studies<br/>emissions, prices, health,<br/>diets, yield response,<br/>FAO conversion factors")]
     end
 
     subgraph SHARED["Shared code and config"]
         cfg[/"config/*.yaml<br/>parameters · countries · HS codes · sources"/]
         scen[/"config/scenarios/*.csv<br/>named scenarios · policy levers ·<br/>guideline diets · slider shares"/]
+        tree_csv[/"config/commodity_tree.csv<br/>which crop each product is made from"/]
         config["config.py<br/>paths, config loading, parameter checks"]
         plot_style["plot_style.py<br/>GIE chart style"]
         scenarios["scenarios.py<br/>load and check scenario CSVs"]
+        commodity_tree["commodity_tree.py<br/>load and check the commodity tree"]
     end
 
     subgraph PIPE["Model pipeline: src/, writes data/processed/"]
         run_all["run_all.py<br/>runs every module for one country"]
         download["download.py<br/>fetch raw data to data/raw/"]
-        trade_network["trade_network.py<br/>trade matrix + re-export correction"]
+        trade_network["trade_network.py<br/>trade matrix + re-export correction<br/>+ farm origin of processed food"]
         baseline["baseline.py<br/>what the country eats, produces, imports"]
         diet["diet.py<br/>scenario demand per food item"]
         production["production.py<br/>livestock, feed, freed land, substitutes"]
@@ -98,6 +103,9 @@ flowchart TD
     lit --> cfg
     cfg --> config
     scen --> scenarios
+    lit --> tree_csv
+    tree_csv --> commodity_tree
+    commodity_tree --> trade_network
     scenarios --> diet
     scenarios --> grid
     config --> PIPE
@@ -134,8 +142,8 @@ flowchart TD
     classDef todo fill:#F4F4F3,color:#4F4F4F,stroke:#6B6B69,stroke-dasharray:4 3
     classDef data fill:#FFFFFF,color:#4F4F4F,stroke:#D6D6D3
 
-    class fao,usda,baci,risk,ne,lit,cfg,scen,paper data
-    class config,plot_style,download,scenarios,trade_network built
+    class fao,usda,baci,risk,ne,lit,cfg,scen,tree_csv,paper data
+    class config,plot_style,download,scenarios,commodity_tree,trade_network built
     class run_all,baseline,diet,production,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,notebooks,site todo
 ```
 

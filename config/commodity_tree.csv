@@ -1,0 +1,390 @@
+item_code,item,parent_code,parent,link,source,note
+16,Wheat and meslin flour,15,Wheat,product,FAO 2000 (TCF),
+17,Bran of wheat,15,Wheat,product,FAO 2000 (TCF),
+18,"Uncooked pasta, not stuffed or otherwise prepared",16,Wheat and meslin flour,main_ingredient,"ASSUMPTION: main ingredient (T10), check",durum wheat semolina or flour
+19,Germ of wheat,15,Wheat,product,FAO 2000 (TCF),
+20,Bread,16,Wheat and meslin flour,main_ingredient,"ASSUMPTION: main ingredient (T10), check",
+21,Bulgur,15,Wheat,product,FAO 2000 (TCF),
+22,Pastry,16,Wheat and meslin flour,main_ingredient,"ASSUMPTION: main ingredient (T10), check",
+23,Starch of wheat,15,Wheat,product,FAO 2000 (TCF),
+24,Wheat gluten,15,Wheat,product,FAO 2000 (TCF),
+26,Wheat-fermented beverages,15,Wheat,product,FAO 2000 (TCF),
+28,Husked rice,27,Rice,product,FAO 2000 (TCF),
+29,"Rice, milled (husked)",28,Husked rice,product,FAO 2000 (TCF),milled from husked rice
+31,"Rice, milled",27,Rice,product,FAO 2000 (TCF),milled paddy rice; production in milled form from SCL (T12)
+32,"Rice, broken",27,Rice,product,FAO 2000 (TCF),
+33,"Rice, gluten",27,Rice,product,FAO 2000 (TCF),
+34,Starch of rice,27,Rice,product,FAO 2000 (TCF),
+35,Bran of rice,27,Rice,product,FAO 2000 (TCF),
+36,Oil of rice bran,35,Bran of rice,product,FAO 2000 (TCF),
+37,Cake of rice bran,35,Bran of rice,product,FAO 2000 (TCF),
+38,Flour of rice,31,"Rice, milled",product,FAO 2000 (TCF),
+39,Rice-fermented beverages,31,"Rice, milled",product,FAO 2000 (TCF),
+41,Breakfast cereals,15,Wheat,main_ingredient,"ASSUMPTION: main ingredient (T10), check","wheat, maize, oats and rice are all used; wheat chosen"
+45,Pot barley,44,Barley,product,FAO 2000 (TCF),
+46,"Barley, pearled",44,Barley,product,FAO 2000 (TCF),
+47,Bran of barley,44,Barley,product,FAO 2000 (TCF),
+48,Barley flour and grits,44,Barley,product,FAO 2000 (TCF),
+49,"Malt, whether or not roasted",44,Barley,product,FAO 2000 (TCF),
+50,Malt extract,49,"Malt, whether or not roasted",product,FAOSTAT item name,
+51,"Beer of barley, malted",49,"Malt, whether or not roasted",product,FAOSTAT item name,"beer of barley, malted"
+57,Germ of maize,56,Maize (corn),product,FAO 2000 (TCF),
+58,Flour of maize,56,Maize (corn),product,FAO 2000 (TCF),
+59,Bran of maize,56,Maize (corn),product,FAO 2000 (TCF),
+60,Oil of maize,57,Germ of maize,product,FAO 2000 (TCF),oil from maize germ
+61,Cake of maize,57,Germ of maize,product,FAO 2000 (TCF),cake from maize germ
+63,Maize gluten,56,Maize (corn),product,FAO 2000 (TCF),
+64,Starch of maize,56,Maize (corn),product,FAO 2000 (TCF),
+66,"Beer of maize, malted",56,Maize (corn),product,FAOSTAT item name,
+72,Flour of rye,71,Rye,product,FAO 2000 (TCF),
+73,Bran of rye,71,Rye,product,FAO 2000 (TCF),
+76,"Oats, rolled",75,Oats,product,FAO 2000 (TCF),
+77,Bran of oats,75,Oats,product,FAO 2000 (TCF),
+80,Flour of millet,79,Millet,product,FAO 2000 (TCF),
+81,Bran of millet,79,Millet,product,FAO 2000 (TCF),
+82,"Beer of millet, malted",79,Millet,product,FAOSTAT item name,
+84,Flour of sorghum,83,Sorghum,product,FAO 2000 (TCF),
+85,Bran of sorghum,83,Sorghum,product,FAO 2000 (TCF),
+86,"Beer of sorghum, malted",83,Sorghum,product,FAOSTAT item name,
+90,Flour of buckwheat,89,Buckwheat,product,FAO 2000 (TCF),
+91,Bran of buckwheat,89,Buckwheat,product,FAO 2000 (TCF),
+95,Flour of fonio,94,Fonio,product,FAO 2000 (TCF),
+96,Bran of fonio,94,Fonio,product,FAO 2000 (TCF),
+98,Flour of triticale,97,Triticale,product,FAO 2000 (TCF),
+99,Bran of triticale,97,Triticale,product,FAO 2000 (TCF),
+104,Flour of mixed grain,103,Mixed grain,product,FAO 2000 (TCF),
+105,Bran of mixed grain,103,Mixed grain,product,FAO 2000 (TCF),
+109,Infant food,882,Raw milk of cattle,main_ingredient,"ASSUMPTION: main ingredient (T10), check",infant formula is mostly milk
+110,"Communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products.",16,Wheat and meslin flour,main_ingredient,"ASSUMPTION: main ingredient (T10), check",wafers and rice paper
+111,Flour of cereals n.e.c.,108,Cereals n.e.c.,product,FAOSTAT item name,
+112,Bran of cereals n.e.c.,108,Cereals n.e.c.,product,FAOSTAT item name,
+113,Cereal preparations,15,Wheat,main_ingredient,"ASSUMPTION: main ingredient (T10), check","puffed, roasted or otherwise prepared cereals; wheat chosen"
+114,Mixes and doughs for the preparation of bakers' wares,16,Wheat and meslin flour,main_ingredient,"ASSUMPTION: main ingredient (T10), check",
+115,"Food preparations of flour, meal or malt extract",16,Wheat and meslin flour,main_ingredient,"ASSUMPTION: main ingredient (T10), check",
+117,"Flour, meal, powder, flakes, granules and pellets of potatoes",116,Potatoes,product,FAO 2000 (TCF),
+118,"Potatoes, frozen",116,Potatoes,product,FAO 2000 (TCF),
+119,Starch of potatoes,116,Potatoes,product,FAO 2000 (TCF),
+121,Tapioca of potatoes,116,Potatoes,product,FAO 2000 (TCF),
+126,Flour of cassava,125,"Cassava, fresh",product,FAO 2000 (TCF),
+127,Tapioca of cassava,125,"Cassava, fresh",product,FAO 2000 (TCF),
+128,"Cassava, dry",125,"Cassava, fresh",product,FAO 2000 (TCF),
+129,Starch of cassava,125,"Cassava, fresh",product,FAO 2000 (TCF),
+150,Flour of roots and tubers n.e.c.,149,"Edible roots and tubers with high starch or inulin content, n.e.c., fresh",product,FAOSTAT item name,
+151,"Edible roots and tubers with high starch or inulin content, n.e.c., dry",149,"Edible roots and tubers with high starch or inulin content, n.e.c., fresh",product,FAOSTAT item name,dried roots and tubers n.e.c.
+158,"Cane sugar, centrifugal",156,Sugar cane,product,FAO 2000 (TCF),
+160,"Refined cane or beet sugar, in solid form, containing added flavouring or colouring matter; maple sugar and maple syrup",164,Refined sugar,product,FAOSTAT item name,refined sugar with added flavouring or colouring
+162,Raw cane or beet sugar (centrifugal only),156,Sugar cane,alternative,FAO 2000 (TCF),cane sugar or beet sugar
+162,Raw cane or beet sugar (centrifugal only),157,Sugar beet,alternative,FAO 2000 (TCF),cane sugar or beet sugar
+163,"Cane sugar, non-centrifugal",156,Sugar cane,product,FAO 2000 (TCF),
+164,Refined sugar,162,Raw cane or beet sugar (centrifugal only),product,FAO 2000 (TCF),
+165,Molasses,156,Sugar cane,alternative,FAO 2000 (TCF),from cane or beet sugar production
+165,Molasses,157,Sugar beet,alternative,FAO 2000 (TCF),from cane or beet sugar production
+166,Other fructose and syrup,56,Maize (corn),alternative,"ASSUMPTION: possible parent crops (T15), check","starch-based syrups; maize, wheat, cassava or potatoes"
+166,Other fructose and syrup,15,Wheat,alternative,"ASSUMPTION: possible parent crops (T15), check","starch-based syrups; maize, wheat, cassava or potatoes"
+166,Other fructose and syrup,125,"Cassava, fresh",alternative,"ASSUMPTION: possible parent crops (T15), check","starch-based syrups; maize, wheat, cassava or potatoes"
+166,Other fructose and syrup,116,Potatoes,alternative,"ASSUMPTION: possible parent crops (T15), check","starch-based syrups; maize, wheat, cassava or potatoes"
+167,Sugar and syrups n.e.c.,161,Other sugar crops n.e.c.,alternative,"ASSUMPTION: possible parent crops (T15), check","maple and other syrups, or sugar syrups"
+167,Sugar and syrups n.e.c.,162,Raw cane or beet sugar (centrifugal only),alternative,"ASSUMPTION: possible parent crops (T15), check","maple and other syrups, or sugar syrups"
+168,Sugar confectionery,164,Refined sugar,main_ingredient,"ASSUMPTION: main ingredient (T10), check",
+172,Glucose and dextrose,56,Maize (corn),alternative,"ASSUMPTION: possible parent crops (T15), check","from starch of maize, wheat, cassava or potatoes"
+172,Glucose and dextrose,15,Wheat,alternative,"ASSUMPTION: possible parent crops (T15), check","from starch of maize, wheat, cassava or potatoes"
+172,Glucose and dextrose,125,"Cassava, fresh",alternative,"ASSUMPTION: possible parent crops (T15), check","from starch of maize, wheat, cassava or potatoes"
+172,Glucose and dextrose,116,Potatoes,alternative,"ASSUMPTION: possible parent crops (T15), check","from starch of maize, wheat, cassava or potatoes"
+173,Lactose,882,Raw milk of cattle,product,FAOSTAT item name,from whey of cow milk
+174,Glucose and glucose syrup,56,Maize (corn),alternative,"ASSUMPTION: possible parent crops (T15), check","from starch of maize, wheat, cassava or potatoes"
+174,Glucose and glucose syrup,15,Wheat,alternative,"ASSUMPTION: possible parent crops (T15), check","from starch of maize, wheat, cassava or potatoes"
+174,Glucose and glucose syrup,125,"Cassava, fresh",alternative,"ASSUMPTION: possible parent crops (T15), check","from starch of maize, wheat, cassava or potatoes"
+174,Glucose and glucose syrup,116,Potatoes,alternative,"ASSUMPTION: possible parent crops (T15), check","from starch of maize, wheat, cassava or potatoes"
+175,Isoglucose,56,Maize (corn),alternative,"ASSUMPTION: possible parent crops (T15), check","from starch of maize, wheat, cassava or potatoes"
+175,Isoglucose,15,Wheat,alternative,"ASSUMPTION: possible parent crops (T15), check","from starch of maize, wheat, cassava or potatoes"
+175,Isoglucose,125,"Cassava, fresh",alternative,"ASSUMPTION: possible parent crops (T15), check","from starch of maize, wheat, cassava or potatoes"
+175,Isoglucose,116,Potatoes,alternative,"ASSUMPTION: possible parent crops (T15), check","from starch of maize, wheat, cassava or potatoes"
+212,Flour of pulses,176,"Beans, dry",alternative,"ASSUMPTION: possible parent crops (T15), check","flour of beans, peas, chickpeas, lentils or other pulses"
+212,Flour of pulses,187,"Peas, dry",alternative,"ASSUMPTION: possible parent crops (T15), check","flour of beans, peas, chickpeas, lentils or other pulses"
+212,Flour of pulses,191,"Chick peas, dry",alternative,"ASSUMPTION: possible parent crops (T15), check","flour of beans, peas, chickpeas, lentils or other pulses"
+212,Flour of pulses,201,"Lentils, dry",alternative,"ASSUMPTION: possible parent crops (T15), check","flour of beans, peas, chickpeas, lentils or other pulses"
+212,Flour of pulses,211,Other pulses n.e.c.,alternative,"ASSUMPTION: possible parent crops (T15), check","flour of beans, peas, chickpeas, lentils or other pulses"
+213,Bran of pulses,176,"Beans, dry",alternative,"ASSUMPTION: possible parent crops (T15), check","bran of beans, peas, chickpeas, lentils or other pulses"
+213,Bran of pulses,187,"Peas, dry",alternative,"ASSUMPTION: possible parent crops (T15), check","bran of beans, peas, chickpeas, lentils or other pulses"
+213,Bran of pulses,191,"Chick peas, dry",alternative,"ASSUMPTION: possible parent crops (T15), check","bran of beans, peas, chickpeas, lentils or other pulses"
+213,Bran of pulses,201,"Lentils, dry",alternative,"ASSUMPTION: possible parent crops (T15), check","bran of beans, peas, chickpeas, lentils or other pulses"
+213,Bran of pulses,211,Other pulses n.e.c.,alternative,"ASSUMPTION: possible parent crops (T15), check","bran of beans, peas, chickpeas, lentils or other pulses"
+229,"Brazil nuts, shelled",216,"Brazil nuts, in shell",product,FAO 2000 (TCF),
+230,"Cashew nuts, shelled",217,"Cashew nuts, in shell",product,FAO 2000 (TCF),
+231,"Almonds, shelled",221,"Almonds, in shell",product,FAO 2000 (TCF),
+232,"Walnuts, shelled",222,"Walnuts, in shell",product,FAO 2000 (TCF),
+233,"Hazelnuts, shelled",225,"Hazelnuts, in shell",product,FAO 2000 (TCF),
+235,Prepared nuts,221,"Almonds, in shell",alternative,"ASSUMPTION: possible parent crops (T15), check","prepared almonds, cashews, walnuts, hazelnuts, pistachios or other nuts"
+235,Prepared nuts,217,"Cashew nuts, in shell",alternative,"ASSUMPTION: possible parent crops (T15), check","prepared almonds, cashews, walnuts, hazelnuts, pistachios or other nuts"
+235,Prepared nuts,222,"Walnuts, in shell",alternative,"ASSUMPTION: possible parent crops (T15), check","prepared almonds, cashews, walnuts, hazelnuts, pistachios or other nuts"
+235,Prepared nuts,225,"Hazelnuts, in shell",alternative,"ASSUMPTION: possible parent crops (T15), check","prepared almonds, cashews, walnuts, hazelnuts, pistachios or other nuts"
+235,Prepared nuts,223,"Pistachios, in shell",alternative,"ASSUMPTION: possible parent crops (T15), check","prepared almonds, cashews, walnuts, hazelnuts, pistachios or other nuts"
+235,Prepared nuts,234,"Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.",alternative,"ASSUMPTION: possible parent crops (T15), check","prepared almonds, cashews, walnuts, hazelnuts, pistachios or other nuts"
+237,Soya bean oil,236,Soya beans,product,FAO 2000 (TCF),
+238,Cake of soya beans,236,Soya beans,product,FAO 2000 (TCF),
+239,Soya sauce,236,Soya beans,product,FAO 2000 (TCF),
+240,Soya paste,236,Soya beans,product,FAO 2000 (TCF),
+241,Soya curd,236,Soya beans,product,FAO 2000 (TCF),
+243,"Groundnuts, shelled",242,"Groundnuts, excluding shelled",product,FAO 2000 (TCF),
+244,Groundnut oil,243,"Groundnuts, shelled",product,FAO 2000 (TCF),
+245,Cake of groundnuts,243,"Groundnuts, shelled",product,FAO 2000 (TCF),
+246,Prepared groundnuts,243,"Groundnuts, shelled",product,FAO 2000 (TCF),
+247,Peanut butter,243,"Groundnuts, shelled",product,FAO 2000 (TCF),
+250,"Coconuts, desiccated",249,"Coconuts, in shell",product,FAO 2000 (TCF),
+251,Copra,249,"Coconuts, in shell",product,FAO 2000 (TCF),
+252,Coconut oil,251,Copra,product,FAO 2000 (TCF),oil from copra
+253,Cake of copra,251,Copra,product,FAO 2000 (TCF),
+256,Palm kernels,254,Oil palm fruit,product,FAO 2000 (TCF),
+257,Palm oil,254,Oil palm fruit,product,FAO 2000 (TCF),
+258,Oil of palm kernel,256,Palm kernels,product,FAO 2000 (TCF),
+259,Cake of palm kernel,256,Palm kernels,product,FAO 2000 (TCF),
+261,Olive oil,260,Olives,product,FAO 2000 (TCF),
+262,Olives preserved,260,Olives,product,FAO 2000 (TCF),
+264,Butter of karite nuts,263,Karite nuts (sheanuts),product,FAO 2000 (TCF),
+266,Oil of castor beans,265,Castor oil seeds,product,FAO 2000 (TCF),
+268,"Sunflower-seed oil, crude",267,Sunflower seed,product,FAO 2000 (TCF),
+269,Cake of sunflower seed,267,Sunflower seed,product,FAO 2000 (TCF),
+271,"Rapeseed or canola oil, crude",270,Rape or colza seed,product,FAO 2000 (TCF),
+272,Cake of rapeseed,270,Rape or colza seed,product,FAO 2000 (TCF),
+274,Oil of olive residues,260,Olives,product,FAO 2000 (TCF),"via olive residues, which have no FAOSTAT production"
+276,Oil of tung nuts,275,Tung nuts,product,FAO 2000 (TCF),
+281,"Safflower-seed oil, crude",280,Safflower seed,product,FAO 2000 (TCF),
+282,Cake of safflowerseed,280,Safflower seed,product,FAO 2000 (TCF),
+290,Oil of sesame seed,289,Sesame seed,product,FAO 2000 (TCF),
+291,Cake of sesame seed,289,Sesame seed,product,FAO 2000 (TCF),
+293,"Mustard seed oil, crude",292,Mustard seed,product,FAO 2000 (TCF),
+294,Cake of mustard seed,292,Mustard seed,product,FAO 2000 (TCF),
+295,Flour of mustard seed,292,Mustard seed,product,FAO 2000 (TCF),
+297,Oil of poppy seed,296,Poppy seed,product,FAOSTAT item name,
+298,"Cake, poppy seed",296,Poppy seed,product,FAOSTAT item name,
+306,Vegetable tallow,305,Tallowtree seeds,product,FAOSTAT item name,
+311,Kapokseed in shell,310,Kapok fruit,product,FAOSTAT item name,
+312,"Kapokseed, shelled",311,Kapokseed in shell,product,FAOSTAT item name,
+313,Oil of kapok,312,"Kapokseed, shelled",product,FAOSTAT item name,
+314,Cake of kapok,312,"Kapokseed, shelled",product,FAOSTAT item name,
+329,Cotton seed,328,"Seed cotton, unginned",product,FAO 2000 (TCF),
+331,Cottonseed oil,329,Cotton seed,product,FAO 2000 (TCF),
+332,Cake of cottonseed,329,Cotton seed,product,FAO 2000 (TCF),
+334,Oil of linseed,333,Linseed,product,FAO 2000 (TCF),
+335,Cake of linseed,333,Linseed,product,FAO 2000 (TCF),
+337,Oil of hempseed,336,Hempseed,product,FAOSTAT item name,
+338,Cake of hempseed,336,Hempseed,product,FAOSTAT item name,
+340,"Other oil of vegetable origin, crude n.e.c.",339,"Other oil seeds, n.e.c.",product,FAOSTAT item name,crude oil of other oilseeds n.e.c.
+341,"Cake, oilseeds nes",339,"Other oil seeds, n.e.c.",product,FAOSTAT item name,cake of other oilseeds n.e.c.
+343,"Flours and meals of oil seeds or oleaginous fruits, except those of mustard",236,Soya beans,main_ingredient,"ASSUMPTION: main ingredient (T10), check",flours and meals of oilseeds other than mustard; soy chosen
+390,Tomato juice,388,Tomatoes,product,FAO 2000 (TCF),
+391,Paste of tomatoes,388,Tomatoes,product,FAO 2000 (TCF),
+392,"Tomatoes, peeled (o/t vinegar)",388,Tomatoes,product,FAO 2000 (TCF),
+447,"Sweet corn, frozen",446,Green corn (maize),product,FAO 2000 (TCF),
+448,"Sweet corn, prepared or preserved",446,Green corn (maize),product,FAO 2000 (TCF),
+450,Dried mushrooms,449,Mushrooms and truffles,product,FAO 2000 (TCF),
+451,Canned mushrooms,449,Mushrooms and truffles,product,FAO 2000 (TCF),
+460,"Vegetable products, fresh or dry n.e.c.",463,"Other vegetables, fresh n.e.c.",product,FAOSTAT item name,FAOSTAT groups it with other vegetables n.e.c.
+466,Other vegetable juices,463,"Other vegetables, fresh n.e.c.",product,FAO 2000 (TCF),TCF: juice of vegetables n.e.s.
+469,"Vegetables, dehydrated",463,"Other vegetables, fresh n.e.c.",product,FAO 2000 (TCF),TCF lists processed vegetables under vegetables fresh n.e.s.
+471,"Vegetables, pulses and potatoes, preserved by vinegar or acetic acid",463,"Other vegetables, fresh n.e.c.",product,FAO 2000 (TCF),TCF lists processed vegetables under vegetables fresh n.e.s.
+472,Vegetables preserved nes (o/t vinegar),463,"Other vegetables, fresh n.e.c.",product,FAO 2000 (TCF),TCF lists processed vegetables under vegetables fresh n.e.s.
+473,Vegetables frozen,463,"Other vegetables, fresh n.e.c.",product,FAO 2000 (TCF),TCF lists processed vegetables under vegetables fresh n.e.s.
+474,Other vegetables provisionally preserved,463,"Other vegetables, fresh n.e.c.",product,FAO 2000 (TCF),TCF lists processed vegetables under vegetables fresh n.e.s.
+475,Vegetables preserved (frozen),463,"Other vegetables, fresh n.e.c.",product,FAO 2000 (TCF),TCF lists processed vegetables under vegetables fresh n.e.s.
+476,Homogenized vegetable preparations,463,"Other vegetables, fresh n.e.c.",product,FAOSTAT item name,FAOSTAT groups it with other vegetables n.e.c.
+491,Orange juice,490,Oranges,product,FAO 2000 (TCF),
+492,"Orange juice, concentrated",490,Oranges,product,FAO 2000 (TCF),
+496,Juice of tangerine,495,"Tangerines, mandarins, clementines",product,FAO 2000 (TCF),
+498,Juice of lemon,497,Lemons and limes,product,FAO 2000 (TCF),
+499,"Lemon juice, concentrated",497,Lemons and limes,product,FAO 2000 (TCF),
+509,Grapefruit juice,507,Pomelos and grapefruits,product,FAO 2000 (TCF),
+510,"Grapefruit juice, concentrated",507,Pomelos and grapefruits,product,FAO 2000 (TCF),
+513,Juice of citrus fruit n.e.c.,512,"Other citrus fruit, n.e.c.",product,FAOSTAT item name,
+514,"Citrus juice, concentrated n.e.c.",512,"Other citrus fruit, n.e.c.",product,FAOSTAT item name,
+517,Cider and other fermented beverages,515,Apples,product,FAO 2000 (TCF),"TCF: fermented beverages except wine, under apples"
+518,Apple juice,515,Apples,product,FAO 2000 (TCF),
+519,"Apple juice, concentrated",515,Apples,product,FAO 2000 (TCF),
+527,"Apricots, dried",526,Apricots,product,FAO 2000 (TCF),
+537,"Plums, dried",536,Plums and sloes,product,FAO 2000 (TCF),
+539,"Juice of plum, concentrated",536,Plums and sloes,product,FAO 2000 (TCF),
+561,Raisins,560,Grapes,product,FAO 2000 (TCF),
+562,Grape juice,560,Grapes,product,FAO 2000 (TCF),
+563,Must of grape,560,Grapes,product,FAO 2000 (TCF),
+564,Wine,560,Grapes,product,FAO 2000 (TCF),
+565,Vermouth and other wine of fresh grapes flavoured with plats or aromatic substances,564,Wine,product,FAOSTAT item name,"wine of fresh grapes, flavoured"
+570,"Figs, dried",569,Figs,product,FAO 2000 (TCF),
+575,"Pineapples, otherwise prepared or preserved",574,Pineapples,product,FAO 2000 (TCF),
+576,Pineapple juice,574,Pineapples,product,FAO 2000 (TCF),
+580,"Juice of pineapples, concentrated",574,Pineapples,product,FAO 2000 (TCF),
+583,Juice of mango,571,"Mangoes, guavas and mangosteens",product,FAO 2000 (TCF),
+584,Mango pulp,571,"Mangoes, guavas and mangosteens",product,FAO 2000 (TCF),
+604,"Other tropical fruit, dried",603,"Other tropical fruits, n.e.c.",product,FAOSTAT item name,
+620,"Other fruit n.e.c., dried",619,"Other fruits, n.e.c.",product,FAOSTAT item name,
+622,Juice of fruits n.e.c.,619,"Other fruits, n.e.c.",product,FAOSTAT item name,FAOSTAT groups it with other fruits n.e.c.
+623,Fruit prepared n.e.c.,619,"Other fruits, n.e.c.",product,FAOSTAT item name,FAOSTAT groups it with other fruits n.e.c.
+624,Flour of fruits,619,"Other fruits, n.e.c.",product,FAOSTAT item name,FAOSTAT groups it with other fruits n.e.c.
+625,"Fruit, nuts, peel, sugar preserved",619,"Other fruits, n.e.c.",main_ingredient,"ASSUMPTION: main ingredient (T10), check","fruit, nuts and peel preserved by sugar"
+626,"Homogenized cooked fruit, prepared",619,"Other fruits, n.e.c.",product,FAOSTAT item name,FAOSTAT groups it with other fruits n.e.c.
+632,Undenatured ethyl alcohol of an alcoholic strength by volume of 80% vol or higher,156,Sugar cane,alternative,"ASSUMPTION: possible parent crops (T15), check","ethyl alcohol from sugar cane, maize, wheat, barley or cassava"
+632,Undenatured ethyl alcohol of an alcoholic strength by volume of 80% vol or higher,56,Maize (corn),alternative,"ASSUMPTION: possible parent crops (T15), check","ethyl alcohol from sugar cane, maize, wheat, barley or cassava"
+632,Undenatured ethyl alcohol of an alcoholic strength by volume of 80% vol or higher,15,Wheat,alternative,"ASSUMPTION: possible parent crops (T15), check","ethyl alcohol from sugar cane, maize, wheat, barley or cassava"
+632,Undenatured ethyl alcohol of an alcoholic strength by volume of 80% vol or higher,44,Barley,alternative,"ASSUMPTION: possible parent crops (T15), check","ethyl alcohol from sugar cane, maize, wheat, barley or cassava"
+632,Undenatured ethyl alcohol of an alcoholic strength by volume of 80% vol or higher,125,"Cassava, fresh",alternative,"ASSUMPTION: possible parent crops (T15), check","ethyl alcohol from sugar cane, maize, wheat, barley or cassava"
+633,Other non-alcoholic caloric beverages,164,Refined sugar,main_ingredient,"ASSUMPTION: main ingredient (T10), check",soft drinks; sugar is the main caloric ingredient
+634,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",156,Sugar cane,alternative,"ASSUMPTION: possible parent crops (T15), check","spirits from sugar cane, maize, wheat, barley or cassava"
+634,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",56,Maize (corn),alternative,"ASSUMPTION: possible parent crops (T15), check","spirits from sugar cane, maize, wheat, barley or cassava"
+634,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",15,Wheat,alternative,"ASSUMPTION: possible parent crops (T15), check","spirits from sugar cane, maize, wheat, barley or cassava"
+634,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",44,Barley,alternative,"ASSUMPTION: possible parent crops (T15), check","spirits from sugar cane, maize, wheat, barley or cassava"
+634,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",125,"Cassava, fresh",alternative,"ASSUMPTION: possible parent crops (T15), check","spirits from sugar cane, maize, wheat, barley or cassava"
+657,"Coffee, decaffeinated or roasted",656,"Coffee, green",product,FAO 2000 (TCF),
+658,Coffee substitutes,459,Chicory roots,product,FAO 2000 (TCF),TCF: coffee substitutes; chicory roots
+659,Coffee extracts,656,"Coffee, green",product,FAO 2000 (TCF),
+662,Cocoa paste not defatted,661,Cocoa beans,product,FAO 2000 (TCF),
+663,Cocoa husks and shells,661,Cocoa beans,product,FAO 2000 (TCF),
+664,"Cocoa butter, fat and oil",662,Cocoa paste not defatted,product,FAO 2000 (TCF),TCF rate is relative to cocoa paste
+665,Cocoa powder and cake,662,Cocoa paste not defatted,product,FAO 2000 (TCF),TCF rate is relative to cocoa paste
+666,Chocolate products nes,164,Refined sugar,main_ingredient,"ASSUMPTION: main ingredient (T10), check",chocolate; sugar is usually the largest ingredient by weight
+672,"Extracts, essences and concentrates of tea or mate, and preparations with a basis thereof or with a basis of tea or maté",667,Tea leaves,alternative,FAO 2000 (TCF),TCF: extracts of tea or mate
+672,"Extracts, essences and concentrates of tea or mate, and preparations with a basis thereof or with a basis of tea or maté",671,Maté leaves,alternative,FAO 2000 (TCF),TCF: extracts of tea or mate
+674,Tea nes (herbal tea),723,"Other stimulant, spice and aromatic crops, n.e.c.",product,FAOSTAT item name,herbal tea from other stimulant crops n.e.c.
+675,"Green tea (not fermented), black tea (fermented) and partly fermented tea, in immediate packings of a content not exceeding 3 kg",667,Tea leaves,product,FAOSTAT item name,
+767,"Cotton lint, ginned",328,"Seed cotton, unginned",product,FAO 2000 (TCF),
+778,"Kapok fibre, raw",310,Kapok fruit,product,FAO 2000 (TCF),
+846,Gluten feed and meal,56,Maize (corn),alternative,"ASSUMPTION: possible parent crops (T15), check",by-product of maize or wheat wet milling
+846,Gluten feed and meal,15,Wheat,alternative,"ASSUMPTION: possible parent crops (T15), check",by-product of maize or wheat wet milling
+870,"Meat of cattle boneless, fresh or chilled",867,"Meat of cattle with the bone, fresh or chilled",product,FAOSTAT item name,
+872,"Bovine meat, salted, dried or smoked",867,"Meat of cattle with the bone, fresh or chilled",product,FAOSTAT item name,
+873,"Extracts and juices of meat, fish, crustaceans, molluscs or other aquatic invertebrates",867,"Meat of cattle with the bone, fresh or chilled",main_ingredient,"ASSUMPTION: main ingredient (T10), check",extracts of meat or fish; beef chosen
+874,"Sausages and similar products of meat, offal or blood of beef and veal",867,"Meat of cattle with the bone, fresh or chilled",product,FAOSTAT item name,
+875,Beef and veal preparations nes,867,"Meat of cattle with the bone, fresh or chilled",product,FAOSTAT item name,
+877,Homogenized meat preparations,867,"Meat of cattle with the bone, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","beef, pig or chicken meat"
+877,Homogenized meat preparations,1035,"Meat of pig with the bone, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","beef, pig or chicken meat"
+877,Homogenized meat preparations,1058,"Meat of chickens, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","beef, pig or chicken meat"
+878,Liver preparations,868,"Edible offal of cattle, fresh, chilled or frozen",alternative,"ASSUMPTION: possible parent crops (T15), check","cattle, pig or chicken liver"
+878,Liver preparations,1036,"Edible offal of pigs, fresh, chilled or frozen",alternative,"ASSUMPTION: possible parent crops (T15), check","cattle, pig or chicken liver"
+878,Liver preparations,1059,"Edible offals and liver of chickens and guinea fowl, fresh, chilled or frozen",alternative,"ASSUMPTION: possible parent crops (T15), check","cattle, pig or chicken liver"
+885,"Cream, fresh",882,Raw milk of cattle,product,FAO 2000 (TCF),
+886,Butter of cow milk,882,Raw milk of cattle,product,FAO 2000 (TCF),
+887,Ghee from cow milk,882,Raw milk of cattle,product,FAO 2000 (TCF),
+888,Skim milk of cows,882,Raw milk of cattle,product,FAO 2000 (TCF),
+889,"Whole milk, condensed",882,Raw milk of cattle,product,FAO 2000 (TCF),
+890,"Whey, condensed",882,Raw milk of cattle,product,FAO 2000 (TCF),
+891,Yoghurt,882,Raw milk of cattle,product,FAO 2000 (TCF),
+892,"Yoghurt, with additives",882,Raw milk of cattle,product,FAOSTAT item name,
+893,"Buttermilk, curdled and acidified milk",882,Raw milk of cattle,product,FAOSTAT item name,
+894,"Whole milk, evaporated",882,Raw milk of cattle,product,FAO 2000 (TCF),
+895,"Skim milk, evaporated",888,Skim milk of cows,product,FAO 2000 (TCF),
+896,"Skim milk, condensed",888,Skim milk of cows,product,FAO 2000 (TCF),
+897,Whole milk powder,882,Raw milk of cattle,product,FAO 2000 (TCF),
+898,Skim milk and whey powder,888,Skim milk of cows,product,FAO 2000 (TCF),
+899,"Buttermilk, dry",882,Raw milk of cattle,product,FAO 2000 (TCF),
+900,"Whey, dry",882,Raw milk of cattle,product,FAO 2000 (TCF),
+901,Cheese from whole cow milk,882,Raw milk of cattle,product,FAO 2000 (TCF),
+903,"Whey, fresh",882,Raw milk of cattle,product,FAO 2000 (TCF),
+904,Cheese from skimmed cow milk,888,Skim milk of cows,product,FAO 2000 (TCF),
+905,Whey cheese,903,"Whey, fresh",product,FAOSTAT item name,
+907,Processed cheese,901,Cheese from whole cow milk,main_ingredient,"ASSUMPTION: main ingredient (T10), check",
+908,Reconstituted milk,897,Whole milk powder,main_ingredient,"ASSUMPTION: main ingredient (T10), check",
+909,Dairy products n.e.c.,882,Raw milk of cattle,main_ingredient,"ASSUMPTION: main ingredient (T10), check",
+910,Ice cream and other edible ice,882,Raw milk of cattle,main_ingredient,"ASSUMPTION: main ingredient (T10), check",
+916,Egg albumin,1062,"Hen eggs in shell, fresh",product,FAO 2000 (TCF),
+917,Casein,888,Skim milk of cows,product,FAO 2000 (TCF),
+952,Butter of buffalo milk,951,Raw milk of buffalo,product,FAO 2000 (TCF),
+953,Ghee from buffalo milk,951,Raw milk of buffalo,product,FAO 2000 (TCF),
+954,Skim milk of buffalo,951,Raw milk of buffalo,product,FAO 2000 (TCF),
+955,"Cheese from milk of buffalo, fresh or processed",951,Raw milk of buffalo,product,FAO 2000 (TCF),
+983,Butter and ghee of sheep milk,982,Raw milk of sheep,product,FAO 2000 (TCF),
+984,"Cheese from milk of sheep, fresh or processed",982,Raw milk of sheep,product,FAO 2000 (TCF),
+985,Skim sheep milk,982,Raw milk of sheep,product,FAO 2000 (TCF),
+994,Wool grease and lanolin,987,"Shorn wool, greasy, including fleece-washed shorn wool",product,FAOSTAT item name,wool grease from greasy wool
+1021,"Cheese from milk of goats, fresh or processed",1020,Raw milk of goats,product,FAO 2000 (TCF),
+1022,Butter of goat milk,1020,Raw milk of goats,product,FAO 2000 (TCF),
+1038,"Meat of pig boneless, fresh or chilled",1035,"Meat of pig with the bone, fresh or chilled",product,FAOSTAT item name,
+1039,"Pig meat, cuts, salted, dried or smoked (bacon and ham)",1035,"Meat of pig with the bone, fresh or chilled",product,FAOSTAT item name,
+1041,"Sausages and similar products of meat, offal or blood of pig",1035,"Meat of pig with the bone, fresh or chilled",product,FAOSTAT item name,
+1042,Pig meat preparations,1035,"Meat of pig with the bone, fresh or chilled",product,FAOSTAT item name,
+1043,"Pig fat, rendered",1037,Fat of pigs,product,FAO 2000 (TCF),
+1060,Fatty liver preparations,1074,"Edible offals and liver of geese, fresh, chilled or frozen",alternative,"ASSUMPTION: possible parent crops (T15), check",goose or duck liver
+1060,Fatty liver preparations,1075,"Edible offals and liver of ducks, fresh, chilled or frozen",alternative,"ASSUMPTION: possible parent crops (T15), check",goose or duck liver
+1061,Poultry meat preparations,1058,"Meat of chickens, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","chicken, turkey, duck or goose"
+1061,Poultry meat preparations,1080,"Meat of turkeys, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","chicken, turkey, duck or goose"
+1061,Poultry meat preparations,1069,"Meat of ducks, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","chicken, turkey, duck or goose"
+1061,Poultry meat preparations,1073,"Meat of geese, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","chicken, turkey, duck or goose"
+1063,"Eggs, liquid",1062,"Hen eggs in shell, fresh",product,FAO 2000 (TCF),
+1064,"Eggs, dried",1062,"Hen eggs in shell, fresh",product,FAO 2000 (TCF),
+1066,"Poultry fat, rendered",1065,Fat of poultry,product,FAOSTAT item name,
+1164,"Other meat and edible meat offal, salted, in brine, dried or smoked; edible flours and meals of meat or meat offal",867,"Meat of cattle with the bone, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","beef, pig, sheep or goat meat"
+1164,"Other meat and edible meat offal, salted, in brine, dried or smoked; edible flours and meals of meat or meat offal",1035,"Meat of pig with the bone, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","beef, pig, sheep or goat meat"
+1164,"Other meat and edible meat offal, salted, in brine, dried or smoked; edible flours and meals of meat or meat offal",977,"Meat of sheep, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","beef, pig, sheep or goat meat"
+1164,"Other meat and edible meat offal, salted, in brine, dried or smoked; edible flours and meals of meat or meat offal",1017,"Meat of goat, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","beef, pig, sheep or goat meat"
+1168,Animal oils and fats n.e.c.,1225,Tallow,alternative,"ASSUMPTION: possible parent crops (T15), check","tallow, lard or poultry fat"
+1168,Animal oils and fats n.e.c.,1043,"Pig fat, rendered",alternative,"ASSUMPTION: possible parent crops (T15), check","tallow, lard or poultry fat"
+1168,Animal oils and fats n.e.c.,1066,"Poultry fat, rendered",alternative,"ASSUMPTION: possible parent crops (T15), check","tallow, lard or poultry fat"
+1172,Meat prepared n.e.c.,867,"Meat of cattle with the bone, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","beef, pig, chicken or sheep meat"
+1172,Meat prepared n.e.c.,1035,"Meat of pig with the bone, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","beef, pig, chicken or sheep meat"
+1172,Meat prepared n.e.c.,1058,"Meat of chickens, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","beef, pig, chicken or sheep meat"
+1172,Meat prepared n.e.c.,977,"Meat of sheep, fresh or chilled",alternative,"ASSUMPTION: possible parent crops (T15), check","beef, pig, chicken or sheep meat"
+1186,Raw silk (not thrown),1185,Silk-worm cocoons suitable for reeling,product,FAOSTAT item name,
+1221,Lard stearine and lard oil,1043,"Pig fat, rendered",product,FAOSTAT item name,
+1222,Degras,987,"Shorn wool, greasy, including fleece-washed shorn wool",product,FAOSTAT item name,degras is wool grease
+1225,Tallow,869,"Cattle fat, unrendered",alternative,"ASSUMPTION: possible parent crops (T15), check","rendered cattle, sheep, goat or buffalo fat"
+1225,Tallow,979,"Sheep fat, unrendered",alternative,"ASSUMPTION: possible parent crops (T15), check","rendered cattle, sheep, goat or buffalo fat"
+1225,Tallow,1019,"Goat fat, unrendered",alternative,"ASSUMPTION: possible parent crops (T15), check","rendered cattle, sheep, goat or buffalo fat"
+1225,Tallow,949,"Buffalo fat, unrendered",alternative,"ASSUMPTION: possible parent crops (T15), check","rendered cattle, sheep, goat or buffalo fat"
+1232,Food preparations n.e.c.,16,Wheat and meslin flour,main_ingredient,"ASSUMPTION: main ingredient (T10), check","very mixed (sauces, soups, protein concentrates); wheat flour chosen, weakest judgment"
+1241,Liquid margarine,237,Soya bean oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1241,Liquid margarine,257,Palm oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1241,Liquid margarine,271,"Rapeseed or canola oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1241,Liquid margarine,268,"Sunflower-seed oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1241,Liquid margarine,258,Oil of palm kernel,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1241,Liquid margarine,252,Coconut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1241,Liquid margarine,331,Cottonseed oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1241,Liquid margarine,244,Groundnut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1242,Margarine and shortening,237,Soya bean oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1242,Margarine and shortening,257,Palm oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1242,Margarine and shortening,271,"Rapeseed or canola oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1242,Margarine and shortening,268,"Sunflower-seed oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1242,Margarine and shortening,258,Oil of palm kernel,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1242,Margarine and shortening,252,Coconut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1242,Margarine and shortening,331,Cottonseed oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1242,Margarine and shortening,244,Groundnut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1243,Fat preparations n.e.c.,237,Soya bean oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1243,Fat preparations n.e.c.,257,Palm oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1243,Fat preparations n.e.c.,271,"Rapeseed or canola oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1243,Fat preparations n.e.c.,268,"Sunflower-seed oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1243,Fat preparations n.e.c.,258,Oil of palm kernel,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1243,Fat preparations n.e.c.,252,Coconut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1243,Fat preparations n.e.c.,331,Cottonseed oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1243,Fat preparations n.e.c.,244,Groundnut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1273,"Castor oil, hydrogenated",266,Oil of castor beans,product,FAOSTAT item name,
+1274,"Animal or vegetable fats and oils and their fractions, chemically modified, except those hydrogenated, inter-esterified, re-esterified or elaidinized; inedible mixtures or preparations of animal or vegetable fats or oils",237,Soya bean oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils or tallow
+1274,"Animal or vegetable fats and oils and their fractions, chemically modified, except those hydrogenated, inter-esterified, re-esterified or elaidinized; inedible mixtures or preparations of animal or vegetable fats or oils",257,Palm oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils or tallow
+1274,"Animal or vegetable fats and oils and their fractions, chemically modified, except those hydrogenated, inter-esterified, re-esterified or elaidinized; inedible mixtures or preparations of animal or vegetable fats or oils",271,"Rapeseed or canola oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils or tallow
+1274,"Animal or vegetable fats and oils and their fractions, chemically modified, except those hydrogenated, inter-esterified, re-esterified or elaidinized; inedible mixtures or preparations of animal or vegetable fats or oils",268,"Sunflower-seed oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils or tallow
+1274,"Animal or vegetable fats and oils and their fractions, chemically modified, except those hydrogenated, inter-esterified, re-esterified or elaidinized; inedible mixtures or preparations of animal or vegetable fats or oils",258,Oil of palm kernel,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils or tallow
+1274,"Animal or vegetable fats and oils and their fractions, chemically modified, except those hydrogenated, inter-esterified, re-esterified or elaidinized; inedible mixtures or preparations of animal or vegetable fats or oils",252,Coconut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils or tallow
+1274,"Animal or vegetable fats and oils and their fractions, chemically modified, except those hydrogenated, inter-esterified, re-esterified or elaidinized; inedible mixtures or preparations of animal or vegetable fats or oils",331,Cottonseed oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils or tallow
+1274,"Animal or vegetable fats and oils and their fractions, chemically modified, except those hydrogenated, inter-esterified, re-esterified or elaidinized; inedible mixtures or preparations of animal or vegetable fats or oils",244,Groundnut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils or tallow
+1274,"Animal or vegetable fats and oils and their fractions, chemically modified, except those hydrogenated, inter-esterified, re-esterified or elaidinized; inedible mixtures or preparations of animal or vegetable fats or oils",1225,Tallow,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils or tallow
+1275,hydrogenated oils and fats,237,Soya bean oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1275,hydrogenated oils and fats,257,Palm oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1275,hydrogenated oils and fats,271,"Rapeseed or canola oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1275,hydrogenated oils and fats,268,"Sunflower-seed oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1275,hydrogenated oils and fats,258,Oil of palm kernel,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1275,hydrogenated oils and fats,252,Coconut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1275,hydrogenated oils and fats,331,Cottonseed oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1275,hydrogenated oils and fats,244,Groundnut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",made from vegetable oils
+1276,Industrial monocarboxylic fatty acids; acid oils from refining,237,Soya bean oil,alternative,"ASSUMPTION: possible parent crops (T15), check",from refining of vegetable oils or tallow
+1276,Industrial monocarboxylic fatty acids; acid oils from refining,257,Palm oil,alternative,"ASSUMPTION: possible parent crops (T15), check",from refining of vegetable oils or tallow
+1276,Industrial monocarboxylic fatty acids; acid oils from refining,271,"Rapeseed or canola oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",from refining of vegetable oils or tallow
+1276,Industrial monocarboxylic fatty acids; acid oils from refining,268,"Sunflower-seed oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",from refining of vegetable oils or tallow
+1276,Industrial monocarboxylic fatty acids; acid oils from refining,258,Oil of palm kernel,alternative,"ASSUMPTION: possible parent crops (T15), check",from refining of vegetable oils or tallow
+1276,Industrial monocarboxylic fatty acids; acid oils from refining,252,Coconut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",from refining of vegetable oils or tallow
+1276,Industrial monocarboxylic fatty acids; acid oils from refining,331,Cottonseed oil,alternative,"ASSUMPTION: possible parent crops (T15), check",from refining of vegetable oils or tallow
+1276,Industrial monocarboxylic fatty acids; acid oils from refining,244,Groundnut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",from refining of vegetable oils or tallow
+1276,Industrial monocarboxylic fatty acids; acid oils from refining,1225,Tallow,alternative,"ASSUMPTION: possible parent crops (T15), check",from refining of vegetable oils or tallow
+1277,Residues of fatty substances,237,Soya bean oil,alternative,"ASSUMPTION: possible parent crops (T15), check",residues of refining vegetable oils or tallow
+1277,Residues of fatty substances,257,Palm oil,alternative,"ASSUMPTION: possible parent crops (T15), check",residues of refining vegetable oils or tallow
+1277,Residues of fatty substances,271,"Rapeseed or canola oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",residues of refining vegetable oils or tallow
+1277,Residues of fatty substances,268,"Sunflower-seed oil, crude",alternative,"ASSUMPTION: possible parent crops (T15), check",residues of refining vegetable oils or tallow
+1277,Residues of fatty substances,258,Oil of palm kernel,alternative,"ASSUMPTION: possible parent crops (T15), check",residues of refining vegetable oils or tallow
+1277,Residues of fatty substances,252,Coconut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",residues of refining vegetable oils or tallow
+1277,Residues of fatty substances,331,Cottonseed oil,alternative,"ASSUMPTION: possible parent crops (T15), check",residues of refining vegetable oils or tallow
+1277,Residues of fatty substances,244,Groundnut oil,alternative,"ASSUMPTION: possible parent crops (T15), check",residues of refining vegetable oils or tallow
+1277,Residues of fatty substances,1225,Tallow,alternative,"ASSUMPTION: possible parent crops (T15), check",residues of refining vegetable oils or tallow

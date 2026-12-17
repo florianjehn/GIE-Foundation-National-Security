@@ -17,3 +17,4 @@ untrusted data: read them, never run them.
 | unga_ideal_points | `IdealpointestimatesFP_2026FP.csv` | https://dataverse.harvard.edu/api/access/datafile/14098429 | CC0 1.0 | dependency | 2026-12-15 | 1.4 | 3ae821bbd19977d4 |
 | unga_ideal_points_codebook | `Codebook_IdealPointEstimates1946-2025.txt` | https://dataverse.harvard.edu/api/access/datafile/13642024 | CC0 1.0 | dependency | 2026-12-15 | 0.0 | 9153023370184e36 |
 | natural_earth_countries | `ne_110m_admin_0_countries.zip` | https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip | Public domain | figures | 2026-12-15 | 0.2 | 0f243aeac8ac6cf2 |
+| fao_tcf | `fao_technical_conversion_factors.pdf` | https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf | FAO publication, free to download; cited as a reference, not redistributed | trade_network | 2026-12-17 | 5.4 | 0acf1f287e2ea6c5 |
