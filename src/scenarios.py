@@ -23,6 +23,7 @@ COLUMNS = {
         "reference",
         "include_aquatic",
         "mix",
+        "stop_livestock_exports",
         "description",
         "source",
     ],
@@ -36,12 +37,14 @@ COLUMNS = {
         "note",
     ],
     "guideline_diets": ["diet", "food_group", "g_per_day", "source"],
-    "share_sweep": ["share", "include_aquatic", "mix"],
+    "share_sweep": ["share", "include_aquatic", "mix", "stop_livestock_exports"],
     "substitute_mixes": ["mix", "group", "g_per_day", "source", "note"],
 }
 CURRENT_MIX = "current"
 FBS_GROUPS = CONFIG_DIR / "fbs_groups.csv"
-BOOLEAN_COLUMNS = {"scenarios": ["include_aquatic"], "share_sweep": ["include_aquatic"]}
+FLAGS = ["include_aquatic", "stop_livestock_exports"]
+BOOLEAN_COLUMNS = {"scenarios": FLAGS, "share_sweep": FLAGS}
+SWEEP_KEY = ["share", "include_aquatic", "mix", "stop_livestock_exports"]
 REFERENCE_TABLES = {"guideline_diet": ("guideline_diets", "diet")}
 REFERENCE_TABLES["policy_lever"] = ("policy_levers", "id")
 SCENARIO_TYPES = {"share", *REFERENCE_TABLES}
@@ -351,7 +354,7 @@ def find_scenario_problems(tables):
     problems += check_unique(tables, "guideline_diets", ["diet", "food_group"])
     problems += check_numbers(tables, "guideline_diets", "g_per_day", 0)
     problems += check_numbers(tables, "share_sweep", "share", 0, 1)
-    problems += check_unique(tables, "share_sweep", ["share", "include_aquatic", "mix"])
+    problems += check_unique(tables, "share_sweep", SWEEP_KEY)
     problems += check_mixes(tables)
     return problems
 

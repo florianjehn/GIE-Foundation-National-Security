@@ -347,7 +347,8 @@ distance. Use a suitable projection for any spatial calculation.
   grid into `site/data/` at build time). Keep the grid under ~20 MB.
 - Controls: slider for the share replaced (positions from `share_sweep.csv`)
   and buttons for the named scenarios in `scenarios.csv`. There is one
-  two substitute mixes (current, EAT-Lancet), so add a mix switch.
+  two substitute mixes (current, EAT-Lancet), so add a mix switch, and a
+  switch to stop livestock exports.
 - One panel per paper section, in paper order. Each panel links to its section
   and lists its sources.
 - GIE web tokens and rules from style guide section 9: stone background, Roboto,

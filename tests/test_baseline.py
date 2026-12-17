@@ -148,3 +148,14 @@ def test_current_mix_adds_soy_outside_fao_and_sums_to_one():
     )
     mix = bl.current_mix(table, 0.5).set_index("group")["value"]
     assert mix.to_dict() == pytest.approx({"pulses": 0.75, "soybeans": 0.25})
+
+
+def test_fao_totals_are_aggregates():
+    """
+    Tests that every FAOSTAT food balance code 2900-2999 (FAO's totals, CPC
+    codes starting with S) is marked as an aggregate, so nothing is counted
+    twice.
+    """
+    table = bl.load_groups()
+    totals = table[table["item_code"].between(2900, 2999)]
+    assert set(totals["category"]) == {"aggregate"}

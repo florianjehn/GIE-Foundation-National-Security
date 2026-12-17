@@ -1051,16 +1051,6 @@ USA,baseline,Miscellaneous,2899,rest,rest,imports,t,1562333.3333333333
 USA,baseline,Miscellaneous,2899,rest,rest,protein_per_capita_day,g/cap/d,0.04666666666666667
 USA,baseline,Miscellaneous,2899,rest,rest,residuals,t,0.0
 USA,baseline,Miscellaneous,2899,rest,rest,stock_variation,t,0.0
-USA,baseline,Sugar Crops,2908,rest,rest,domestic_supply,t,62742333.333333336
-USA,baseline,Sugar Crops,2908,rest,rest,exports,t,1333.3333333333333
-USA,baseline,Sugar Crops,2908,rest,rest,feed,t,3266333.3333333335
-USA,baseline,Sugar Crops,2908,rest,rest,imports,t,9333.333333333334
-USA,baseline,Sugar Crops,2908,rest,rest,losses,t,1832333.3333333333
-USA,baseline,Sugar Crops,2908,rest,rest,processing,t,56182333.333333336
-USA,baseline,Sugar Crops,2908,rest,rest,production,t,62022333.333333336
-USA,baseline,Sugar Crops,2908,rest,rest,residuals,t,0.0
-USA,baseline,Sugar Crops,2908,rest,rest,seed,t,1461000.0
-USA,baseline,Sugar Crops,2908,rest,rest,stock_variation,t,-711666.6666666666
 USA,baseline,pulses,,pulses,plant_protein,mix_share_current,fraction of protein,0.3012711864406779
 USA,baseline,groundnuts,,groundnuts,plant_protein,mix_share_current,fraction of protein,0.2885593220338983
 USA,baseline,tree_nuts,,tree_nuts,plant_protein,mix_share_current,fraction of protein,0.17415254237288136

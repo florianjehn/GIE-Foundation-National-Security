@@ -27,8 +27,15 @@ in six steps, for any country (US first, then Germany and the EU).
    pattern) and concrete policy levers (school meals, federal purchasing) are
    named scenarios on the same scale. All scenarios are defined in plain CSV
    files in `config/scenarios/` that anyone can edit.
-3. **Production and inputs.** Livestock production falls with demand. Feed
-   that is no longer needed frees cropland, which grows the substitutes. From
+3. **Production and inputs.** Livestock production and imports fall with
+   demand, in proportion to their current shares; exports stay. Feed falls by
+   the same protein-weighted share as livestock production. Less feed frees
+   cropland: feed crops at their domestic yield, oilseed meal through its share
+   of the value of the crushed oilseed, and hay land with fewer cattle and
+   sheep. Grazing land is freed too but is not used for crops. The substitutes
+   grow on the freed cropland at domestic yields; what is left over leaves
+   production. A switch also stops all livestock exports, so production falls
+   further. From
    the new crop and livestock mix we compute the fertilizer (N, P, K and the
    natural gas behind N), pesticides and energy the food system needs.
 4. **Trade and dependency.** Imports of food and inputs by partner country,
@@ -66,7 +73,7 @@ and outputs.
 ```mermaid
 flowchart TD
     subgraph SRC["Open data"]
-        fao[("FAOSTAT<br/>FBS · QCL · SCL · TM · RFN · RP")]
+        fao[("FAOSTAT<br/>FBS · QCL · SCL · TM · RL · RFN · RP")]
         usda[("USDA ERS · NASS · FAS PSD")]
         baci[("CEPII BACI<br/>bilateral trade")]
         risk[("WGI · UN voting · IFPRI")]
@@ -153,7 +160,8 @@ flowchart TD
     class fao,usda,baci,risk,ne,lit,cfg,scen,tree_csv,paper data
     class config,plot_style,download,scenarios,commodity_tree,trade_network,baseline built
     class diet progress
-    class run_all,production,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,notebooks,site todo
+    class production built
+    class run_all,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,notebooks,site todo
 ```
 
 The modules and steps are specified in `docs/repo_build_spec.md`.

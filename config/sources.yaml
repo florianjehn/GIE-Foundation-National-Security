@@ -17,7 +17,7 @@ fao_qcl:
   file: Production_Crops_Livestock_E_All_Data_(Normalized).zip
   description: FAOSTAT crop and livestock production, area and yields, long format
   license: CC BY 4.0
-  used_in: [trade_network, baseline, production]
+  used_in: [trade_network, baseline, diet, production]
 
 fao_tm:
   url: https://bulks-faostat.fao.org/production/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).zip
@@ -102,3 +102,10 @@ usda_psd_oilseeds:
   description: USDA FAS Production, Supply and Distribution (PSD), oilseeds, meals and oils, all countries and market years
   license: Public domain (US government work)
   used_in: [baseline]
+
+fao_rl:
+  url: https://bulks-faostat.fao.org/production/Inputs_LandUse_E_All_Data_(Normalized).zip
+  file: Inputs_LandUse_E_All_Data_(Normalized).zip
+  description: FAOSTAT land use (cropland, permanent meadows and pastures), long format
+  license: CC BY 4.0
+  used_in: [production]

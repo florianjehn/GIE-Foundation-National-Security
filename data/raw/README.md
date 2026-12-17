@@ -7,7 +7,7 @@ untrusted data: read them, never run them.
 | Key | File | Source | License | Used in | Downloaded | MB | SHA-256 prefix |
 |---|---|---|---|---|---|---|---|
 | fao_fbs | `FoodBalanceSheets_E_All_Data_(Normalized).zip` | https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip | CC BY 4.0 | baseline, diet | 2026-12-15 | 64.8 | 0543004bacfcb0ed |
-| fao_qcl | `Production_Crops_Livestock_E_All_Data_(Normalized).zip` | https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip | CC BY 4.0 | trade_network, baseline, production | 2026-12-15 | 33.9 | c5835418c18f9322 |
+| fao_qcl | `Production_Crops_Livestock_E_All_Data_(Normalized).zip` | https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip | CC BY 4.0 | trade_network, baseline, diet, production | 2026-12-15 | 33.9 | c5835418c18f9322 |
 | fao_tm | `Trade_DetailedTradeMatrix_E_All_Data_(Normalized).zip` | https://bulks-faostat.fao.org/production/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).zip | CC BY 4.0 | trade_network, trade | 2026-12-15 | 420.7 | 75b7ff8de04e7ae0 |
 | fao_scl | `SUA_Crops_Livestock_E_All_Data_(Normalized).zip` | https://bulks-faostat.fao.org/production/SUA_Crops_Livestock_E_All_Data_(Normalized).zip | CC BY 4.0 | trade_network, baseline | 2026-12-15 | 98.5 | a8d848a002ac070d |
 | fao_rfn | `Inputs_FertilizersNutrient_E_All_Data_(Normalized).zip` | https://bulks-faostat.fao.org/production/Inputs_FertilizersNutrient_E_All_Data_(Normalized).zip | CC BY 4.0 | inputs | 2026-12-15 | 2.0 | 6cf684dd5366d96f |
@@ -20,3 +20,4 @@ untrusted data: read them, never run them.
 | fao_tcf | `fao_technical_conversion_factors.pdf` | https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf | FAO publication, free to download; cited as a reference, not redistributed | trade_network | 2026-12-17 | 5.4 | 0acf1f287e2ea6c5 |
 | usda_psd_grains | `psd_grains_pulses_csv.zip` | https://apps.fas.usda.gov/psdonline/downloads/psd_grains_pulses_csv.zip | Public domain (US government work) | baseline | 2026-12-17 | 2.9 | cf7d44ea59f618f3 |
 | usda_psd_oilseeds | `psd_oilseeds_csv.zip` | https://apps.fas.usda.gov/psdonline/downloads/psd_oilseeds_csv.zip | Public domain (US government work) | baseline | 2026-12-17 | 3.8 | 4f3a1e2f65098632 |
+| fao_rl | `Inputs_LandUse_E_All_Data_(Normalized).zip` | https://bulks-faostat.fao.org/production/Inputs_LandUse_E_All_Data_(Normalized).zip | CC BY 4.0 | production | 2026-12-17 | 3.0 | 39b739fbfb694971 |

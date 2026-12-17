@@ -48,6 +48,7 @@ One row per scenario. Each row gets its own notebook in `notebooks/scenarios/`.
 | `reference` | for `guideline_diet`: a `diet` in `guideline_diets.csv`; for `policy_lever`: an `id` in `policy_levers.csv` |
 | `include_aquatic` | `true` to count fish and seafood as animal protein and replace them too, `false` to replace only land-animal protein |
 | `mix` | the substitute mix: `current` or a mix in `substitute_mixes.csv` |
+| `stop_livestock_exports` | `true` to also stop all exports of land-animal products (domestic production falls by the exports), `false` to keep exports at today's level |
 | `description` | one sentence on what the scenario represents |
 | `source` | where the scenario comes from |
 
@@ -86,3 +87,4 @@ the sweep notebook. Add a row to add a slider position.
 | `share` | fraction of animal protein replaced, 0 to 1 |
 | `include_aquatic` | as in `scenarios.csv`; `true` in every row (fish counts as animal protein, decided 2026-12-17) |
 | `mix` | as in `scenarios.csv`; every share runs with `current` and with `eat_lancet` (decided 2026-12-17) |
+| `stop_livestock_exports` | as in `scenarios.csv`; every share and mix runs with exports kept and stopped (decided 2026-12-17) |

@@ -99,3 +99,15 @@ historic_peak_area_groundnuts_USA:
   note: >-
     Record harvested area before FAOSTAT's series starts in 1961. diet.py uses the larger of
     this and FAOSTAT's record.
+
+hay_area_USA:
+  value: 20494349
+  unit: ha
+  source: >-
+    USDA NASS, Crop Production 2023 Summary (January 2024), All Hay Area Harvested table p. 33,
+    https://esmis.nal.usda.gov/sites/default/release-files/k3569432s/ns065v292/wd377h97d/cropan24.txt
+    (50.396, 48.711, 52.821 million acres in 2021-2023; mean x 0.40468564 ha/acre)
+  note: >-
+    Hay land is cropland feeding ruminants and is missing from FAOSTAT's feed tables (P5). It
+    falls with ruminant production. Some hay feeds horses, which the model does not reduce, so
+    freed hay land is slightly overstated.

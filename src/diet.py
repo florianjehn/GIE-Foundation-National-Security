@@ -362,7 +362,8 @@ def to_long(result, iso3, scenario):
 
 def sweep_diets(iso3, baseline, tables, parameters, food_caps):
     """
-    Runs every slider row of share_sweep.csv.
+    Runs every diet in share_sweep.csv (rows differing only in livestock
+    exports share one diet).
 
     Arguments:
         iso3 (str): the country
@@ -382,7 +383,8 @@ def sweep_diets(iso3, baseline, tables, parameters, food_caps):
     )
     caps = protein_caps(items, density, persons, food_caps)
     frames = []
-    for row in tables["share_sweep"].itertuples():
+    diets = tables["share_sweep"].drop_duplicates(["share", "include_aquatic", "mix"])
+    for row in diets.itertuples():
         shares = mix_shares(row.mix, baseline, tables["substitute_mixes"], content)
         result = scenario_items(
             items, row.share, row.include_aquatic, shares, density, persons, caps
