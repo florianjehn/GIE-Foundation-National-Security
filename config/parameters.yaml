@@ -79,3 +79,23 @@ min_protein_for_item_density:
     Below this protein supply an item's protein per tonne of food (from the food balance)
     is off by more than 2 % from rounding alone, so diet.py uses the group's protein content
     instead. In the US this applies to soybeans (0.02 g/cap/d).
+
+capped_substitute_groups:
+  value: [tree_nuts, groundnuts]
+  unit: substitute groups
+  source: ASSUMPTION, decided by Florian 2026-12-17 (docs/model_assumptions.md D11)
+  note: >-
+    These groups grow only on land suited to them (orchards in California, peanuts in the
+    Southeast), not on freed Midwest feed land. Their harvested area may grow at most to the
+    largest on record; protein above that goes to the other groups by mix shares.
+
+historic_peak_area_groundnuts_USA:
+  value: 1416400
+  unit: ha
+  source: >-
+    USDA ERS, Peanuts: background, https://www.ers.usda.gov/media/9273/ocs-04g01.pdf
+    (plantings peaked in 1943 at 5.2 million acres, ~3.5 million harvested); 3.5 million
+    acres x 0.4047 ha/acre
+  note: >-
+    Record harvested area before FAOSTAT's series starts in 1961. diet.py uses the larger of
+    this and FAOSTAT's record.

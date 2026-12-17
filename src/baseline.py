@@ -32,12 +32,15 @@ from src.config import (
 from src.plot_style import CONTEXT_GREY, PALE_TEAL, TEAL, save_figure, use_style
 from src.trade_network import (
     BLOCK_BYTES,
+    PRODUCTION_COLUMNS,
     country_name,
     load_cached,
+    read_faostat_bulk,
     to_iso3,
 )
 
 GROUPS_PATH = CONFIG_DIR / "fbs_groups.csv"
+CROPS_PATH = CONFIG_DIR / "fbs_crops.csv"
 CATEGORIES = {"land_animal", "aquatic", "plant_protein", "rest", "aggregate"}
 CATEGORIES |= {"population"}
 GRAND_TOTAL = 2901
@@ -208,6 +211,56 @@ def group_balance(balance, groups):
     columns = ["item_code", "item", "group", "category"]
     merged = balance.merge(groups[columns], on="item_code")
     return merged[merged["category"] != "aggregate"]
+
+
+def load_area():
+    """
+    Loads FAOSTAT harvested area (ha) of crops in current countries, all years.
+
+    Returns:
+        pandas.DataFrame: columns country, item_code, item, year, value.
+    """
+    path = DATA_RAW / load_config("sources")["fao_qcl"]["file"]
+
+    def build():
+        frame = read_faostat_bulk(path, PRODUCTION_COLUMNS, "Area harvested", "ha")
+        return to_iso3(frame, {"m49": "country"})
+
+    return load_cached("faostat_qcl_area", build)
+
+
+def load_crops(path=CROPS_PATH):
+    """
+    Reads which FAOSTAT crops make up each food balance item.
+
+    Arguments:
+        path (pathlib.Path): config/fbs_crops.csv
+
+    Returns:
+        pandas.DataFrame: fbs_code, fbs_item, crop_code, crop, source.
+    """
+    return pd.read_csv(path)
+
+
+def group_crop_series(frame, iso3, crops, groups, group):
+    """
+    Sums a FAOSTAT crop series (area or production) over the crops of one
+    food group, per year.
+
+    Arguments:
+        frame (pandas.DataFrame): output of load_area or load_production
+        iso3 (str): the country
+        crops (pandas.DataFrame): output of load_crops
+        groups (pandas.DataFrame): output of load_groups
+        group (str): e.g. "tree_nuts"
+
+    Returns:
+        pandas.Series: value by year.
+    """
+    items = groups.loc[groups["group"] == group, "item_code"]
+    codes = crops.loc[crops["fbs_code"].isin(items), "crop_code"]
+    rows = frame[(frame["country"] == iso3) & frame["item_code"].isin(codes)]
+    return rows.groupby("year")["value"].sum()
 
 
 def country_baseline(iso3, fbs, groups, years):

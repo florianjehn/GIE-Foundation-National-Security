@@ -21,6 +21,8 @@ in six steps, for any country (US first, then Germany and the EU).
    domestically: pulses, soy foods, groundnuts, tree nuts and seeds. Every share
    runs with two mixes of these foods: the proportions the country eats today
    (with soy protein that FAOSTAT misses added) and the EAT-Lancet proportions.
+   Tree nuts and peanuts may grow only up to their largest harvested area on
+   record; protein above that comes from the other foods in the mix.
    Guideline diets (EAT-Lancet, the US healthy vegetarian
    pattern) and concrete policy levers (school meals, federal purchasing) are
    named scenarios on the same scale. All scenarios are defined in plain CSV

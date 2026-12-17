@@ -19,10 +19,18 @@ import sys
 import pandas as pd
 from matplotlib import pyplot as plt
 
-from src.config import DATA_PROCESSED, FIGURES, get_value, load_parameters
+from src.baseline import group_crop_series, load_area, load_crops, load_groups
+from src.config import (
+    DATA_PROCESSED,
+    FIGURES,
+    get_value,
+    load_config,
+    load_parameters,
+    print_assumptions,
+)
 from src.plot_style import TEAL, TERRACOTTA, save_figure, use_style
 from src.scenarios import CURRENT_MIX, load_scenarios
-from src.trade_network import country_name
+from src.trade_network import country_name, load_production
 
 ANIMAL = ["land_animal"]
 AQUATIC = "aquatic"
@@ -34,6 +42,9 @@ DAYS = 365
 GRAMS_PER_TONNE = 1e6
 MIN_PROTEIN = "min_protein_for_item_density"
 PROTEIN_CONTENT = "protein_content_{group}"
+CAPPED_GROUPS = "capped_substitute_groups"
+PEAK_AREA = "historic_peak_area_{group}_{iso3}"
+CAP_TOLERANCE = 1e-12
 
 
 def load_baseline(iso3):
@@ -207,28 +218,78 @@ def replaced_categories(include_aquatic):
     return ANIMAL + [AQUATIC] if include_aquatic else ANIMAL
 
 
-def added_protein(items, share, include_aquatic, shares):
+def allocate(total, shares, caps):
+    """
+    Splits protein over the mix groups by their shares, with no group above
+    its cap; protein above a cap goes to the groups with room, by their
+    shares (D11).
+
+    Arguments:
+        total (float): protein to add (g/cap/d)
+        shares (pandas.Series): protein share by group, summing to 1
+        caps (pandas.Series): most protein a capped group may get (g/cap/d)
+
+    Returns:
+        pandas.Series: protein by group (g/cap/d), summing to total.
+    """
+    limit = caps.reindex(shares.index).fillna(float("inf"))
+    allocation = total * shares
+    while True:
+        excess = (allocation - limit).clip(lower=0)
+        if excess.sum() <= CAP_TOLERANCE * max(total, 1):
+            return allocation
+        allocation = allocation.clip(upper=limit)
+        room = (allocation < limit - CAP_TOLERANCE) & (shares > 0)
+        if not room.any():
+            raise ValueError("Every substitute group is at its cap")
+        weights = shares[room] / shares[room].sum()
+        allocation[room] += excess.sum() * weights
+
+
+def added_protein(items, share, include_aquatic, shares, caps):
     """
     Protein added per substitute item: the protein removed from animal foods,
-    split by mix share and within-group weight.
+    split over the groups by mix share within their caps, then over each
+    group's items by within-group weight.
 
     Arguments:
         items (pandas.DataFrame): output of item_table
         share (float): fraction of animal protein replaced, 0 to 1
         include_aquatic (bool): whether fish and seafood are replaced too
         shares (pandas.Series): protein share by group of the mix
+        caps (pandas.Series): most protein a capped group may get (g/cap/d)
 
     Returns:
         pandas.Series: g/cap/d by item_code, substitute items only.
     """
     animal = items["category"].isin(replaced_categories(include_aquatic))
     removed = share * items.loc[animal, "protein_per_capita_day"].sum()
+    by_group = allocate(removed, shares, caps)
     mix = items[items["category"] == MIX_CATEGORY]
-    by_group = mix["group"].map(shares).fillna(0)
-    return removed * by_group * within_group_weights(items)
+    return mix["group"].map(by_group).fillna(0) * within_group_weights(items)
 
 
-def scenario_items(items, share, include_aquatic, shares, density, persons):
+def protein_caps(items, density, persons, food_caps):
+    """
+    Converts the extra food each capped group may get into protein, with the
+    group's items in their within-group proportions.
+
+    Arguments:
+        items (pandas.DataFrame): output of item_table
+        density (pandas.Series): t protein per t food, substitute items
+        persons (float): population
+        food_caps (pandas.Series): extra food allowed by group (t/yr)
+
+    Returns:
+        pandas.Series: most protein by group (g/cap/d).
+    """
+    mix = items[items["category"] == MIX_CATEGORY]
+    food_per_protein = (within_group_weights(items) / density).groupby(mix["group"])
+    tonnes = food_caps / food_per_protein.sum().reindex(food_caps.index)
+    return tonnes * GRAMS_PER_TONNE / (persons * DAYS)
+
+
+def scenario_items(items, share, include_aquatic, shares, density, persons, caps):
     """
     Computes food, protein and kcal per item under one share scenario.
 
@@ -239,6 +300,7 @@ def scenario_items(items, share, include_aquatic, shares, density, persons):
         shares (pandas.Series): protein share by group of the mix
         density (pandas.Series): t protein per t food, substitute items
         persons (float): population
+        caps (pandas.Series): most protein a capped group may get (g/cap/d)
 
     Returns:
         pandas.DataFrame: items with food, protein and kcal changed.
@@ -246,7 +308,7 @@ def scenario_items(items, share, include_aquatic, shares, density, persons):
     result = items.copy()
     animal = result["category"].isin(replaced_categories(include_aquatic))
     result.loc[animal, QUANTITIES] *= 1 - share
-    extra = added_protein(items, share, include_aquatic, shares)
+    extra = added_protein(items, share, include_aquatic, shares, caps)
     extra_food = (protein_tonnes(extra, persons) / density).where(extra > 0, 0.0)
     old_food = items.loc[extra.index, "food"]
     kcal_per_food = items.loc[extra.index, "kcal_per_capita_day"] / old_food
@@ -298,7 +360,7 @@ def to_long(result, iso3, scenario):
     return long[[*columns, "variable", "unit", "value"]]
 
 
-def sweep_diets(iso3, baseline, tables, parameters):
+def sweep_diets(iso3, baseline, tables, parameters, food_caps):
     """
     Runs every slider row of share_sweep.csv.
 
@@ -307,6 +369,7 @@ def sweep_diets(iso3, baseline, tables, parameters):
         baseline (pandas.DataFrame): output of load_baseline
         tables (dict[str, pandas.DataFrame]): output of load_scenarios
         parameters (dict): output of load_parameters
+        food_caps (pandas.Series): extra food allowed by capped group (t/yr)
 
     Returns:
         pandas.DataFrame: the tidy diet table for all sweep scenarios.
@@ -317,15 +380,78 @@ def sweep_diets(iso3, baseline, tables, parameters):
     density = protein_density(
         items, persons, get_value(parameters, MIN_PROTEIN), content
     )
+    caps = protein_caps(items, density, persons, food_caps)
     frames = []
     for row in tables["share_sweep"].itertuples():
         shares = mix_shares(row.mix, baseline, tables["substitute_mixes"], content)
         result = scenario_items(
-            items, row.share, row.include_aquatic, shares, density, persons
+            items, row.share, row.include_aquatic, shares, density, persons, caps
         )
         scenario = scenario_id(row.share, row.mix, row.include_aquatic)
         frames.append(to_long(result, iso3, scenario))
     return pd.concat(frames, ignore_index=True)
+
+
+def peak_area(area_by_year, iso3, group, parameters):
+    """
+    The largest harvested area on record: FAOSTAT's series, or an earlier
+    record from parameters.yaml if larger.
+
+    Arguments:
+        area_by_year (pandas.Series): the group's area by year (ha)
+        iso3 (str): the country
+        group (str): the substitute group
+        parameters (dict): output of load_parameters
+
+    Returns:
+        float: ha.
+    """
+    name = PEAK_AREA.format(group=group, iso3=iso3)
+    earlier = get_value(parameters, name) if name in parameters else 0.0
+    return max(area_by_year.max(), earlier)
+
+
+def extra_food_cap(area_by_year, production_by_year, peak, years):
+    """
+    Extra food a capped group may supply: the room up to its peak area at
+    base-year yield. Grown domestically (D3), so extra food = extra harvest.
+
+    Arguments:
+        area_by_year (pandas.Series): area by year (ha)
+        production_by_year (pandas.Series): production by year (t)
+        peak (float): peak area (ha)
+        years (list[int]): the base years
+
+    Returns:
+        float: t per year, at least 0.
+    """
+    area = area_by_year.reindex(years, fill_value=0).mean()
+    production = production_by_year.reindex(years, fill_value=0).mean()
+    return max(peak - area, 0.0) * production / area
+
+
+def extra_food_caps(iso3, parameters, years):
+    """
+    Computes the extra food allowed for every capped substitute group.
+
+    Arguments:
+        iso3 (str): the country
+        parameters (dict): output of load_parameters
+        years (list[int]): the base years
+
+    Returns:
+        pandas.Series: t per year by group.
+    """
+    area, production = load_area(), load_production()
+    crops, groups = load_crops(), load_groups()
+    caps = {}
+    for group in get_value(parameters, CAPPED_GROUPS):
+        series = [
+            group_crop_series(f, iso3, crops, groups, group) for f in (area, production)
+        ]
+        peak = peak_area(series[0], iso3, group, parameters)
+        caps[group] = extra_food_cap(series[0], series[1], peak, years)
+    return pd.Series(caps, dtype=float)
 
 
 def group_contents(items, parameters):
@@ -425,10 +551,10 @@ def plot_sweep(diets, items, iso3):
     ax.set_xlabel("Animal protein replaced (%)")
     ax.set_ylabel("Food energy (kcal per person per day)")
     base = items["kcal_per_capita_day"].sum()
-    end = kcal.loc[kcal["share"] == 100, "value"]
+    gap = (kcal["value"] - base).abs().max()
     ax.set_title(
-        f"Replacing all animal protein adds {end.min() - base:.0f}–"
-        f"{end.max() - base:.0f} kcal per person and day ({country_name(iso3)})",
+        f"Food energy stays within {gap:.0f} kcal of today's {base:,.0f} kcal "
+        f"per person and day ({country_name(iso3)})",
         loc="left",
     )
     return save_figure(fig, f"diet_kcal_{iso3}", FIGURES / "checks")
@@ -445,12 +571,19 @@ def main(iso3="USA"):
         pathlib.Path: the CSV written to data/processed/.
     """
     baseline = load_baseline(iso3)
-    diets = sweep_diets(iso3, baseline, load_scenarios(), load_parameters())
+    parameters = load_parameters()
+    years = load_config("countries")[iso3]["base_years"]
+    food_caps = extra_food_caps(iso3, parameters, years)
+    print(
+        "Extra food allowed by peak area (Mt/yr):", (food_caps / 1e6).round(2).to_dict()
+    )
+    diets = sweep_diets(iso3, baseline, load_scenarios(), parameters, food_caps)
     path = DATA_PROCESSED / f"diet_{iso3}.csv"
     diets.to_csv(path, index=False)
     print(f"Wrote {len(diets)} rows to {path}")
     items = item_table(baseline)
     print_summary(diets, items)
+    print_assumptions(parameters, [CAPPED_GROUPS, MIN_PROTEIN])
     print("Figure:", plot_sweep(diets, items, iso3)[0])
     return path
 

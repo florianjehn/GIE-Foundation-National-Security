@@ -241,6 +241,7 @@ config/
   hs_codes.yaml     # HS codes for inputs
   commodity_tree.csv  # which crop each processed food is made from
   fbs_groups.csv    # food group of every FAOSTAT food balance item
+  fbs_crops.csv     # FAOSTAT crops behind each food balance item
   country_merges.yaml trade_items.yaml   # area merges, aggregate items
   README.md         # documents the hand-edited config files
   sources.yaml      # every raw download: URL, file, license, used in

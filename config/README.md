@@ -11,6 +11,7 @@ documents the other hand-edited files.
 | `sources.yaml` | every raw download: URL, file, license, modules that read it |
 | `hs_codes.yaml` | HS codes for fertilizer, pesticide and energy inputs |
 | `fbs_groups.csv` | the group and category of every FAOSTAT food balance item |
+| `fbs_crops.csv` | which FAOSTAT crops make up each food balance item (for areas and yields) |
 | `commodity_tree.csv` | which crop or livestock product each processed food is made from |
 | `country_merges.yaml` | areas FAOSTAT reports separately that count as one country |
 | `trade_items.yaml` | FAOSTAT trade items dropped: totals of other items, and items that are not eaten |
@@ -59,6 +60,18 @@ has an item that is not listed.
 | `group` | finer group for reporting, e.g. `poultry_meat`, `pulses`, `seeds` |
 | `category` | `land_animal` and `aquatic`: animal protein that the scenarios replace (D6); `plant_protein`: the substitute mix (D2, B2, B3); `rest`: everything else; `aggregate`: an FAO total of other items, never summed; `population` |
 | `note` | why an item sits where it does, where that is not obvious |
+
+## `fbs_crops.csv`: crops behind food balance items
+
+One row per food balance item and FAOSTAT crop, e.g. Nuts and products →
+almonds, walnuts, pistachios. Used to sum harvested area and production per
+food group. Built from item names (D12).
+
+| Column | Meaning |
+|---|---|
+| `fbs_code`, `fbs_item` | FAOSTAT food balance item |
+| `crop_code`, `crop` | FAOSTAT crop (Crops and livestock products) |
+| `source` | where the link comes from |
 
 ## `country_merges.yaml`
 
