@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food security is national security: plant protein explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="draft" role="note">Draft, not reviewed</div>
+
+  <header>
+    <div class="label">GIE Foundation · Model explorer</div>
+    <h1>What changes when <span id="country">the country</span> replaces animal protein with plants?</h1>
+    <p class="intro">
+      Move the slider to replace a share of the protein people get from meat,
+      dairy, eggs and fish with protein-rich plant foods grown at home. The
+      numbers come from the model behind our white paper <em>Food security is
+      national security</em>. More panels follow as the model grows: inputs,
+      imports and dependency, stress tests, money and health.
+    </p>
+  </header>
+
+  <main>
+    <section class="card controls" aria-label="Scenario controls">
+      <div class="control">
+        <label class="label" for="share">Animal protein replaced</label>
+        <div class="share-value"><span id="share-value">0</span> %</div>
+        <input id="share" type="range" min="0" max="100" step="5" value="50">
+      </div>
+      <div class="control">
+        <div class="label" id="mix-label">Plant foods that replace it</div>
+        <div class="buttons" id="mix" role="group" aria-labelledby="mix-label"></div>
+      </div>
+      <div class="control">
+        <div class="label" id="exports-label">Livestock exports</div>
+        <div class="buttons" id="exports" role="group" aria-labelledby="exports-label">
+          <button class="button" data-value="false" aria-pressed="true">Keep exports</button>
+          <button class="button" data-value="true" aria-pressed="false">Stop exports</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="headlines" id="headlines" aria-label="Headline numbers"></section>
+
+    <section class="card" id="panel-protein">
+      <div class="label">Paper sections II and IV · Diet</div>
+      <h2 id="protein-title">Where protein comes from</h2>
+      <div class="legend"><span class="swatch" style="background:#BDBDBA"></span>Today<span class="swatch" style="background:#329190"></span>Scenario</div>
+      <div class="chart" id="protein-chart"></div>
+      <p class="note" id="kcal-note"></p>
+      <div class="sources"><span class="label">Sources</span><ul>
+        <li>FAOSTAT Food Balances, 2021–2023 average (FAO, CC BY 4.0)</li>
+        <li>Soy eaten outside FAOSTAT: Soy Nutrition Institute estimate, 1–2 g/day</li>
+        <li>EAT-Lancet mix: Rockström et al. 2025; Willett et al. 2019; protein contents from USDA FoodData Central</li>
+      </ul></div>
+    </section>
+
+    <section class="card" id="panel-substitutes">
+      <div class="label">Paper section IV · Diet</div>
+      <h2 id="substitutes-title">Plant protein foods to grow</h2>
+      <div class="legend"><span class="swatch" style="background:#BDBDBA"></span>Today<span class="swatch" style="background:#329190"></span>Scenario</div>
+      <div class="chart" id="substitutes-chart"></div>
+      <p class="note">Tree nuts and peanuts may grow only up to their largest harvested area on record; the rest of the protein comes from pulses, soy and seeds. Tree nuts are counted in shell.</p>
+      <div class="sources"><span class="label">Sources</span><ul>
+        <li>FAOSTAT Food Balances and Crops and livestock products (FAO, CC BY 4.0)</li>
+        <li>Peanut area in 1943: USDA Economic Research Service</li>
+      </ul></div>
+    </section>
+
+    <section class="card" id="panel-livestock">
+      <div class="label">Paper section III · Livestock and feed</div>
+      <h2 id="livestock-title">Livestock production</h2>
+      <div class="chart" id="livestock-chart"></div>
+      <p class="note" id="feed-note"></p>
+      <div class="sources"><span class="label">Sources</span><ul>
+        <li>FAOSTAT Food Balances and supply-utilization accounts (FAO, CC BY 4.0)</li>
+      </ul></div>
+    </section>
+
+    <section class="card" id="panel-land">
+      <div class="label">Paper section IV · Land</div>
+      <h2 id="land-title">Cropland freed and needed</h2>
+      <div class="chart" id="land-chart"></div>
+      <p class="note">Freed cropland comes from feed crops, the share of oilseed land behind the meal fed to animals (split by the value of meal and oil), and hay land. <em>Needed</em> is the cropland the substitutes take at today's yields; <em>left over</em> leaves production. The dot marks the chosen share.</p>
+      <h3 class="subhead">Where the freed cropland comes from</h3>
+      <div class="chart" id="freed-chart"></div>
+      <div class="sources"><span class="label">Sources</span><ul>
+        <li>FAOSTAT crops, supply-utilization accounts, trade values and land use (FAO, CC BY 4.0)</li>
+        <li>Hay area: USDA NASS Crop Production 2023 Summary</li>
+      </ul></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Draft results from the GIE Foundation model, not reviewed. Every assumption and its reasons are listed in the model's assumptions register (<code>docs/model_assumptions.md</code>).</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

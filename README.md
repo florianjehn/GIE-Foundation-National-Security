@@ -60,7 +60,12 @@ in six steps, for any country (US first, then Germany and the EU).
 
 The results feed the white paper's figures, one notebook per named scenario
 that explores it in detail, and a static web tool where readers can move the
-diet slider themselves. Every number the model uses sits in
+diet slider themselves. The web tool is built step by step as the model
+grows: it shows the diet, livestock and land results now, with a slider for
+the share replaced, a switch between the two substitute mixes and a switch
+that stops livestock exports. Run `uv run python src/grid.py USA`, then
+`uv run python -m http.server -d site` and open http://localhost:8000.
+Every number the model uses sits in
 `config/parameters.yaml` with its unit and source.
 
 ## Flow chart
@@ -143,6 +148,7 @@ flowchart TD
     production --> impacts
     trade --> impacts
     diet -->|health| impacts
+    diet & production --> grid
     dependency & shocks & buffer & impacts --> grid
 
     grid --> site
@@ -161,7 +167,8 @@ flowchart TD
     class config,plot_style,download,scenarios,commodity_tree,trade_network,baseline built
     class diet progress
     class production built
-    class run_all,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,notebooks,site todo
+    class grid,site progress
+    class run_all,inputs,trade,dependency,shocks,buffer,impacts,figures,notebooks todo
 ```
 
 The modules and steps are specified in `docs/repo_build_spec.md`.
