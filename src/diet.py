@@ -1,0 +1,459 @@
+"""
+Turns diet scenarios into new food demand per FAOSTAT food balance item.
+
+A share scenario removes share s of the protein people get from animal foods
+(land animals, and aquatic foods if the row says so) and adds the same protein
+from a substitute mix (D1, D2). Animal items shrink in proportion; the added
+protein is spread over the mix's groups by the mix's protein shares, and
+within a group over its items by their current protein. Protein becomes food
+tonnes with each item's own protein per tonne from the food balance, so the
+tonnes stay in FAOSTAT's units (e.g. tree nuts in shell). Calories follow the
+food tonnes and are reported, not held constant.
+
+Usage:
+    uv run python src/diet.py [ISO3]
+"""
+
+import sys
+
+import pandas as pd
+from matplotlib import pyplot as plt
+
+from src.config import DATA_PROCESSED, FIGURES, get_value, load_parameters
+from src.plot_style import TEAL, TERRACOTTA, save_figure, use_style
+from src.scenarios import CURRENT_MIX, load_scenarios
+from src.trade_network import country_name
+
+ANIMAL = ["land_animal"]
+AQUATIC = "aquatic"
+MIX_CATEGORY = "plant_protein"
+QUANTITIES = ["food", "protein_per_capita_day", "kcal_per_capita_day"]
+UNITS = {"food": "t", "protein_per_capita_day": "g/cap/d"}
+UNITS |= {"kcal_per_capita_day": "kcal/cap/d"}
+DAYS = 365
+GRAMS_PER_TONNE = 1e6
+MIN_PROTEIN = "min_protein_for_item_density"
+PROTEIN_CONTENT = "protein_content_{group}"
+
+
+def load_baseline(iso3):
+    """
+    Reads the baseline food balance written by baseline.py.
+
+    Arguments:
+        iso3 (str): the country
+
+    Returns:
+        pandas.DataFrame: the tidy baseline table.
+    """
+    return pd.read_csv(DATA_PROCESSED / f"baseline_{iso3}.csv")
+
+
+def item_table(baseline):
+    """
+    Puts food, protein and kcal of every item side by side.
+
+    Arguments:
+        baseline (pandas.DataFrame): output of load_baseline
+
+    Returns:
+        pandas.DataFrame: index item_code; columns item, group, category,
+            food, protein_per_capita_day, kcal_per_capita_day (missing = 0).
+    """
+    rows = baseline[baseline["variable"].isin(QUANTITIES)].dropna(subset="item_code")
+    rows = rows.astype({"item_code": int})
+    wide = rows.pivot_table(
+        index=["item_code", "item", "group", "category"],
+        columns="variable",
+        values="value",
+        aggfunc="sum",
+        fill_value=0.0,
+    )
+    wide = wide.reindex(columns=QUANTITIES, fill_value=0.0)
+    return wide.reset_index(["item", "group", "category"]).rename_axis(columns=None)
+
+
+def population(baseline):
+    """
+    Returns the population of the baseline.
+
+    Arguments:
+        baseline (pandas.DataFrame): output of load_baseline
+
+    Returns:
+        float: persons.
+    """
+    return baseline.loc[baseline["variable"] == "population", "value"].iat[0]
+
+
+def protein_tonnes(grams_per_day, persons):
+    """
+    Converts protein per person and day into tonnes per year.
+
+    Arguments:
+        grams_per_day (float | pandas.Series): g per person per day
+        persons (float): population
+
+    Returns:
+        float | pandas.Series: tonnes per year.
+    """
+    return grams_per_day * persons * DAYS / GRAMS_PER_TONNE
+
+
+def protein_density(items, persons, min_protein, group_content):
+    """
+    Protein per tonne of food for every substitute item. Uses the item's own
+    food balance ratio where its protein supply is large enough for FAOSTAT's
+    rounding (0.01 g) not to matter, otherwise the group's protein content if
+    parameters.yaml has one, otherwise the item's own ratio after all.
+
+    Arguments:
+        items (pandas.DataFrame): output of item_table
+        persons (float): population
+        min_protein (float): smallest protein supply that gives a reliable
+            ratio (g/cap/d)
+        group_content (dict[str, float]): group to protein content (g/100 g)
+
+    Returns:
+        pandas.Series: t protein per t food, by item_code, substitute items.
+    """
+    mix = items[items["category"] == MIX_CATEGORY]
+    protein = protein_tonnes(mix["protein_per_capita_day"], persons)
+    own = protein / mix["food"].where(mix["food"] > 0)
+    fallback = (mix["group"].map(group_content) / 100).fillna(own)
+    reliable = mix["protein_per_capita_day"] >= min_protein
+    return own.where(reliable, fallback)
+
+
+def guideline_shares(mixes, mix, group_content):
+    """
+    Converts a guideline mix's grams per day into protein shares.
+
+    Arguments:
+        mixes (pandas.DataFrame): substitute_mixes.csv
+        mix (str): the mix name
+        group_content (dict[str, float]): group to protein content (g/100 g)
+
+    Returns:
+        pandas.Series: share of protein by group, summing to 1.
+    """
+    rows = mixes[mixes["mix"] == mix].set_index("group")["g_per_day"]
+    protein = rows * rows.index.map(group_content) / 100
+    return protein / protein.sum()
+
+
+def current_shares(baseline):
+    """
+    Returns the current mix's protein shares computed by baseline.py.
+
+    Arguments:
+        baseline (pandas.DataFrame): output of load_baseline
+
+    Returns:
+        pandas.Series: share of protein by group, summing to 1.
+    """
+    rows = baseline[baseline["variable"] == "mix_share_current"]
+    return rows.set_index("group")["value"]
+
+
+def mix_shares(mix, baseline, mixes, group_content):
+    """
+    Returns the protein shares of a named mix.
+
+    Arguments:
+        mix (str): "current" or a mix in substitute_mixes.csv
+        baseline (pandas.DataFrame): output of load_baseline
+        mixes (pandas.DataFrame): substitute_mixes.csv
+        group_content (dict[str, float]): group to protein content (g/100 g)
+
+    Returns:
+        pandas.Series: share of protein by group, summing to 1.
+    """
+    if mix == CURRENT_MIX:
+        return current_shares(baseline)
+    return guideline_shares(mixes, mix, group_content)
+
+
+def within_group_weights(items):
+    """
+    Splits each substitute group's protein over its items by their current
+    protein supply.
+
+    Arguments:
+        items (pandas.DataFrame): output of item_table
+
+    Returns:
+        pandas.Series: weight by item_code, summing to 1 within each group.
+    """
+    mix = items[items["category"] == MIX_CATEGORY]
+    protein = mix["protein_per_capita_day"]
+    totals = protein.groupby(mix["group"]).transform("sum")
+    if (totals <= 0).any():
+        empty = sorted(set(mix.loc[totals <= 0, "group"]))
+        raise ValueError(f"No current protein supply to split groups: {empty}")
+    return protein / totals
+
+
+def replaced_categories(include_aquatic):
+    """
+    Lists the categories whose protein the scenario replaces.
+
+    Arguments:
+        include_aquatic (bool): whether fish and seafood are replaced too
+
+    Returns:
+        list[str]: the categories.
+    """
+    return ANIMAL + [AQUATIC] if include_aquatic else ANIMAL
+
+
+def added_protein(items, share, include_aquatic, shares):
+    """
+    Protein added per substitute item: the protein removed from animal foods,
+    split by mix share and within-group weight.
+
+    Arguments:
+        items (pandas.DataFrame): output of item_table
+        share (float): fraction of animal protein replaced, 0 to 1
+        include_aquatic (bool): whether fish and seafood are replaced too
+        shares (pandas.Series): protein share by group of the mix
+
+    Returns:
+        pandas.Series: g/cap/d by item_code, substitute items only.
+    """
+    animal = items["category"].isin(replaced_categories(include_aquatic))
+    removed = share * items.loc[animal, "protein_per_capita_day"].sum()
+    mix = items[items["category"] == MIX_CATEGORY]
+    by_group = mix["group"].map(shares).fillna(0)
+    return removed * by_group * within_group_weights(items)
+
+
+def scenario_items(items, share, include_aquatic, shares, density, persons):
+    """
+    Computes food, protein and kcal per item under one share scenario.
+
+    Arguments:
+        items (pandas.DataFrame): output of item_table
+        share (float): fraction of animal protein replaced, 0 to 1
+        include_aquatic (bool): whether fish and seafood are replaced too
+        shares (pandas.Series): protein share by group of the mix
+        density (pandas.Series): t protein per t food, substitute items
+        persons (float): population
+
+    Returns:
+        pandas.DataFrame: items with food, protein and kcal changed.
+    """
+    result = items.copy()
+    animal = result["category"].isin(replaced_categories(include_aquatic))
+    result.loc[animal, QUANTITIES] *= 1 - share
+    extra = added_protein(items, share, include_aquatic, shares)
+    extra_food = (protein_tonnes(extra, persons) / density).where(extra > 0, 0.0)
+    old_food = items.loc[extra.index, "food"]
+    kcal_per_food = items.loc[extra.index, "kcal_per_capita_day"] / old_food
+    kcal_per_food = kcal_per_food.where(old_food > 0, 0.0)
+    result.loc[extra.index, "food"] += extra_food
+    result.loc[extra.index, "protein_per_capita_day"] += extra
+    result.loc[extra.index, "kcal_per_capita_day"] += kcal_per_food * extra_food
+    return result
+
+
+def scenario_id(share, mix, include_aquatic):
+    """
+    Names a sweep scenario, e.g. "share_050_current".
+
+    Arguments:
+        share (float): fraction replaced
+        mix (str): the mix
+        include_aquatic (bool): whether fish is replaced too
+
+    Returns:
+        str: the scenario id.
+    """
+    land_only = "" if include_aquatic else "_land_only"
+    return f"share_{round(100 * share):03d}_{mix}{land_only}"
+
+
+def to_long(result, iso3, scenario):
+    """
+    Turns one scenario's item table into the tidy output format.
+
+    Arguments:
+        result (pandas.DataFrame): output of scenario_items
+        iso3 (str): the country
+        scenario (str): the scenario id
+
+    Returns:
+        pandas.DataFrame: country, scenario, item, item_code, group, category,
+            variable, unit, value.
+    """
+    long = result.reset_index().melt(
+        id_vars=["item_code", "item", "group", "category"],
+        value_vars=QUANTITIES,
+        var_name="variable",
+    )
+    long = long.assign(
+        country=iso3, scenario=scenario, unit=long["variable"].map(UNITS)
+    )
+    columns = ["country", "scenario", "item", "item_code", "group", "category"]
+    return long[[*columns, "variable", "unit", "value"]]
+
+
+def sweep_diets(iso3, baseline, tables, parameters):
+    """
+    Runs every slider row of share_sweep.csv.
+
+    Arguments:
+        iso3 (str): the country
+        baseline (pandas.DataFrame): output of load_baseline
+        tables (dict[str, pandas.DataFrame]): output of load_scenarios
+        parameters (dict): output of load_parameters
+
+    Returns:
+        pandas.DataFrame: the tidy diet table for all sweep scenarios.
+    """
+    items = item_table(baseline)
+    persons = population(baseline)
+    content = group_contents(items, parameters)
+    density = protein_density(
+        items, persons, get_value(parameters, MIN_PROTEIN), content
+    )
+    frames = []
+    for row in tables["share_sweep"].itertuples():
+        shares = mix_shares(row.mix, baseline, tables["substitute_mixes"], content)
+        result = scenario_items(
+            items, row.share, row.include_aquatic, shares, density, persons
+        )
+        scenario = scenario_id(row.share, row.mix, row.include_aquatic)
+        frames.append(to_long(result, iso3, scenario))
+    return pd.concat(frames, ignore_index=True)
+
+
+def group_contents(items, parameters):
+    """
+    Reads the protein content of every substitute group from parameters.yaml.
+    Groups without an entry (e.g. seeds) get none and must not need one.
+
+    Arguments:
+        items (pandas.DataFrame): output of item_table
+        parameters (dict): output of load_parameters
+
+    Returns:
+        dict[str, float]: group to g protein per 100 g.
+    """
+    groups = set(items.loc[items["category"] == MIX_CATEGORY, "group"])
+    names = {group: PROTEIN_CONTENT.format(group=group) for group in groups}
+    return {g: get_value(parameters, n) for g, n in names.items() if n in parameters}
+
+
+def totals(diets, variable):
+    """
+    Sums one variable over all items per scenario.
+
+    Arguments:
+        diets (pandas.DataFrame): output of sweep_diets
+        variable (str): e.g. "kcal_per_capita_day"
+
+    Returns:
+        pandas.Series: total by scenario.
+    """
+    rows = diets[diets["variable"] == variable]
+    return rows.groupby("scenario", sort=False)["value"].sum()
+
+
+def print_summary(diets, items):
+    """
+    Prints the checks: protein is unchanged in every scenario, the zero
+    scenario equals the baseline, and the calorie and food changes.
+
+    Arguments:
+        diets (pandas.DataFrame): output of sweep_diets
+        items (pandas.DataFrame): output of item_table
+
+    Returns:
+        None
+    """
+    protein = totals(diets, "protein_per_capita_day")
+    base_protein = items["protein_per_capita_day"].sum()
+    print(f"Scenarios: {diets['scenario'].nunique()}")
+    gap = (protein - base_protein).abs().max()
+    print(f"Largest protein change vs baseline: {gap:.2e} g/cap/d")
+    kcal = totals(diets, "kcal_per_capita_day")
+    food = diets[(diets["variable"] == "food") & (diets["category"] == MIX_CATEGORY)]
+    mix_food = food.groupby(["scenario", "group"], sort=False)["value"].sum().unstack()
+    picks = [
+        s for s in kcal.index if s.startswith(("share_000", "share_050", "share_100"))
+    ]
+    print(
+        f"\nBaseline kcal {items['kcal_per_capita_day'].sum():.0f} per person and day"
+    )
+    print("kcal per person and day by scenario:")
+    print(kcal[picks].round(0).to_string())
+    print("\nSubstitute food (Mt/yr):")
+    print((mix_food.loc[picks] / 1e6).round(2).to_string())
+
+
+def plot_sweep(diets, items, iso3):
+    """
+    Draws the check figure: food energy per person and day against the share
+    replaced, one line per mix.
+
+    Arguments:
+        diets (pandas.DataFrame): output of sweep_diets
+        items (pandas.DataFrame): output of item_table
+        iso3 (str): the country
+
+    Returns:
+        list[pathlib.Path]: the PNG and SVG written to results/figures/checks/.
+    """
+    kcal = totals(diets, "kcal_per_capita_day").reset_index()
+    parts = kcal["scenario"].str.extract(r"share_(\d+)_(.+)")
+    kcal = kcal.assign(share=parts[0].astype(int), mix=parts[1])
+    use_style()
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    labels = {"current": "Current plant protein foods", "eat_lancet": "EAT-Lancet mix"}
+    for (mix, rows), color in zip(kcal.groupby("mix"), [TEAL, TERRACOTTA]):
+        ax.plot(rows["share"], rows["value"], color=color)
+        last = rows.iloc[-1]
+        ax.annotate(
+            labels.get(mix, mix),
+            (last["share"], last["value"]),
+            xytext=(4, 0),
+            textcoords="offset points",
+            va="center",
+            color=color,
+        )
+    ax.set_xlabel("Animal protein replaced (%)")
+    ax.set_ylabel("Food energy (kcal per person per day)")
+    base = items["kcal_per_capita_day"].sum()
+    end = kcal.loc[kcal["share"] == 100, "value"]
+    ax.set_title(
+        f"Replacing all animal protein adds {end.min() - base:.0f}–"
+        f"{end.max() - base:.0f} kcal per person and day ({country_name(iso3)})",
+        loc="left",
+    )
+    return save_figure(fig, f"diet_kcal_{iso3}", FIGURES / "checks")
+
+
+def main(iso3="USA"):
+    """
+    Writes the diet of every sweep scenario and prints its checks.
+
+    Arguments:
+        iso3 (str): the country
+
+    Returns:
+        pathlib.Path: the CSV written to data/processed/.
+    """
+    baseline = load_baseline(iso3)
+    diets = sweep_diets(iso3, baseline, load_scenarios(), load_parameters())
+    path = DATA_PROCESSED / f"diet_{iso3}.csv"
+    diets.to_csv(path, index=False)
+    print(f"Wrote {len(diets)} rows to {path}")
+    items = item_table(baseline)
+    print_summary(diets, items)
+    print("Figure:", plot_sweep(diets, items, iso3)[0])
+    return path
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

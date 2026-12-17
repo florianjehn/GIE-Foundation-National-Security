@@ -68,3 +68,14 @@ protein_content_tree_nuts:
     raw (170184) 20.2, cashews raw (170162) 18.2, english walnuts (170187) 15.2, pecans (170182)
     9.17; unweighted mean
   note: Converts guideline mix amounts to protein. Unweighted mean decided by Florian 2026-12-17.
+
+min_protein_for_item_density:
+  value: 0.5
+  unit: g/cap/d
+  source: >-
+    Numerical tolerance from FAOSTAT's rounding of per-capita protein to 0.01 g
+    (FAOSTAT Food Balances, https://www.fao.org/faostat/en/#data/FBS)
+  note: >-
+    Below this protein supply an item's protein per tonne of food (from the food balance)
+    is off by more than 2 % from rounding alone, so diet.py uses the group's protein content
+    instead. In the US this applies to soybeans (0.02 g/cap/d).

@@ -87,7 +87,7 @@ flowchart TD
         download["download.py<br/>fetch raw data to data/raw/"]
         trade_network["trade_network.py<br/>trade matrix + re-export correction<br/>+ farm origin of processed food"]
         baseline["baseline.py<br/>what the country eats, produces, imports<br/>+ food groups, checked against USDA"]
-        diet["diet.py<br/>scenario demand per food item"]
+        diet["diet.py<br/>scenario demand per food item<br/>(share sweep built; guideline diets, levers: step 6)"]
         production["production.py<br/>livestock, feed, freed land, substitutes"]
         inputs["inputs.py<br/>N, P, K, gas, pesticides, energy"]
         trade["trade.py<br/>imports by partner country"]
@@ -150,7 +150,8 @@ flowchart TD
 
     class fao,usda,baci,risk,ne,lit,cfg,scen,tree_csv,paper data
     class config,plot_style,download,scenarios,commodity_tree,trade_network,baseline built
-    class run_all,diet,production,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,notebooks,site todo
+    class diet progress
+    class run_all,production,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,notebooks,site todo
 ```
 
 The modules and steps are specified in `docs/repo_build_spec.md`.
