@@ -20,7 +20,7 @@ VALID = {
         "eat_lancet,Legumes,75,Willett et al. 2019",
         "eat_lancet,Red meat,14,Willett et al. 2019",
     ],
-    "share_sweep": ["share", "0", "0.5", "1"],
+    "share_sweep": ["share,include_aquatic", "0,true", "0.5,true", "1,False"],
 }
 
 
@@ -66,6 +66,7 @@ def test_valid_tables_load_with_types(tmp_path):
     assert rows["share"].isna().sum() == 2
     assert list(rows["include_aquatic"]) == [False, False, True]
     assert tables["share_sweep"]["share"].tolist() == [0.0, 0.5, 1.0]
+    assert tables["share_sweep"]["include_aquatic"].tolist() == [True, True, False]
     assert tables["policy_levers"]["shift_share"].iloc[0] == 0.05
 
 
@@ -81,7 +82,7 @@ def test_spaces_around_cells_are_ignored(tmp_path):
     """
     Tests that stray spaces from spreadsheet editing don't cause errors.
     """
-    sweep = ["share ", " 0.25 "]
+    sweep = ["share , include_aquatic", " 0.25 , true "]
     assert problems_for(tmp_path, share_sweep=sweep) == []
 
 
@@ -89,7 +90,7 @@ def test_missing_column_is_reported(tmp_path):
     """
     Tests that a deleted column is named in the message.
     """
-    sweep = ["value", "0.5"]
+    sweep = ["value,include_aquatic", "0.5,true"]
     assert problems_for(tmp_path, share_sweep=sweep) == [
         "share_sweep.csv: missing column share"
     ]
@@ -155,18 +156,28 @@ def test_duplicate_diet_food_group_and_sweep_share(tmp_path):
     Tests the uniqueness checks of diets and the sweep.
     """
     diets = VALID["guideline_diets"] + ["eat_lancet,Legumes,80,Test"]
-    problems = problems_for(
-        tmp_path, guideline_diets=diets, share_sweep=["share", "0.5", "0.5"]
-    )
+    sweep = ["share,include_aquatic", "0.5,true", "0.5,true", "0.5,false"]
+    problems = problems_for(tmp_path, guideline_diets=diets, share_sweep=sweep)
     assert "guideline_diets.csv row 4: duplicate diet, food_group" in problems
-    assert "share_sweep.csv row 3: duplicate share" in problems
+    assert "share_sweep.csv row 3: duplicate share, include_aquatic" in problems
+    assert not any("share_sweep.csv row 4" in p for p in problems)
+
+
+def test_bad_sweep_aquatic_flag_is_reported(tmp_path):
+    """
+    Tests that the sweep's include_aquatic column only accepts true or false.
+    """
+    sweep = ["share,include_aquatic", "0.5,yes"]
+    assert problems_for(tmp_path, share_sweep=sweep) == [
+        "share_sweep.csv row 2, column include_aquatic: use true or false"
+    ]
 
 
 def test_load_scenarios_raises_with_all_problems(tmp_path):
     """
     Tests that load_scenarios stops and lists the problems.
     """
-    write_tables(tmp_path, share_sweep=["share", "2"])
+    write_tables(tmp_path, share_sweep=["share,include_aquatic", "2,true"])
     with pytest.raises(ValueError, match="share_sweep.csv row 2, column share"):
         scenarios.load_scenarios(tmp_path)
 
@@ -176,5 +187,6 @@ def test_repo_scenarios_are_valid():
     Tests that the real scenario CSVs pass all checks.
     """
     tables = scenarios.load_scenarios()
-    sweep = tables["share_sweep"]["share"]
-    assert sweep.min() == 0 and sweep.max() == 1 and len(sweep) == 21
+    sweep = tables["share_sweep"]
+    assert sweep["share"].min() == 0 and sweep["share"].max() == 1
+    assert len(sweep) == 21

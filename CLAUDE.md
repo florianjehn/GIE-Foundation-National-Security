@@ -375,10 +375,10 @@ variant outputs (keep the combined index).
 ### Open points to raise with Florian early
 
 1. GitHub account or organization for the draft site.
-2. Whether aquatic products count as "animal protein" (the `include_aquatic`
-   column in `scenarios.csv`; default `false`).
-3. The proportional reading of "production and imports fall with demand" (spec
-   5.5).
+2. ~~Whether aquatic products count as "animal protein"~~ Decided 2026-12-17:
+   yes, fish counts (`docs/model_assumptions.md` D6).
+3. ~~The proportional reading of "production and imports fall with demand"~~
+   Decided 2026-12-17: proportional (D4).
 4. Preferred sources for resilient food costs.
 5. Brazil soy shock: the US effect runs mostly through prices. Is that framing
    fine, or should the shock be framed globally?

@@ -8,23 +8,13 @@
 #
 # src/config.py checks this format; modules print every ASSUMPTION they use.
 
-risk_weight_governance:
-  value: 0.5
-  unit: dimensionless
-  source: ASSUMPTION, ask Florian
-  note: Equal weighting of governance and alignment risk, as set in repo_build_spec.md 5.8.
-
-risk_weight_alignment:
-  value: 0.5
-  unit: dimensionless
-  source: ASSUMPTION, ask Florian
-  note: Equal weighting of governance and alignment risk, as set in repo_build_spec.md 5.8.
-
 high_risk_quantile:
-  value: 0.667
+  value: 0.75
   unit: dimensionless
-  source: ASSUMPTION, ask Florian
-  note: Partners in the top third of the combined risk score count as high risk (repo_build_spec.md 5.8).
+  source: ASSUMPTION, decided by Florian 2026-12-17 (docs/model_assumptions.md R3)
+  note: >-
+    Countries in the top quarter of all countries by risk score (the worse of governance and
+    alignment risk, R2) count as high risk. The build spec's default was the top third.
 
 prebalance_precision:
   value: 0.001

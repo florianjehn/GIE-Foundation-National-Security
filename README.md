@@ -12,10 +12,10 @@ in six steps, for any country (US first, then Germany and the EU).
 1. **Baseline.** What the country eats, produces, imports and exports, from
    FAOSTAT food balances averaged over three recent years, including how much
    of each crop goes to animal feed.
-2. **Diet scenarios.** Replace a share of land-animal protein (0–100 %), on a
-   protein basis, with the protein-rich plant foods the country already eats
-   (pulses, soy foods, nuts and seeds), in their current proportions and grown
-   domestically. Guideline diets (EAT-Lancet, the US healthy vegetarian
+2. **Diet scenarios.** Replace a share of animal protein, fish included
+   (0–100 %), on a protein basis, with the protein-rich plant foods the country
+   already eats (pulses, soy foods, nuts and seeds), in their current
+   proportions and grown domestically. Guideline diets (EAT-Lancet, the US healthy vegetarian
    pattern) and concrete policy levers (school meals, federal purchasing) are
    named scenarios on the same scale. All scenarios are defined in plain CSV
    files in `config/scenarios/` that anyone can edit.

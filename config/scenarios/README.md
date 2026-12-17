@@ -12,7 +12,7 @@ Every number needs a source. If you don't have one yet, write
 ## What replaces the animal protein
 
 There is one substitute mix and it is not edited here. The model replaces
-land-animal protein with the protein-rich plant foods the country already eats
+animal protein with the protein-rich plant foods the country already eats
 (pulses, soy foods, nuts and seeds), keeping their current proportions from the
 FAOSTAT food balance. It assumes they are grown domestically.
 
@@ -25,9 +25,9 @@ One row per scenario. Each row gets its own notebook in `notebooks/scenarios/`.
 | `id` | short unique name, lowercase with underscores, e.g. `half_replaced` |
 | `name` | readable name for figures and the web tool |
 | `type` | `share`, `guideline_diet` or `policy_lever` |
-| `share` | for `share` only: fraction of land-animal protein replaced, 0 to 1 |
+| `share` | for `share` only: fraction of animal protein replaced, 0 to 1 |
 | `reference` | for `guideline_diet`: a `diet` in `guideline_diets.csv`; for `policy_lever`: an `id` in `policy_levers.csv` |
-| `include_aquatic` | `true` to also replace fish and seafood, otherwise `false` |
+| `include_aquatic` | `true` to count fish and seafood as animal protein and replace them too, `false` to replace only land-animal protein |
 | `description` | one sentence on what the scenario represents |
 | `source` | where the scenario comes from |
 
@@ -40,7 +40,7 @@ meals per year × animal protein per meal × shift share.
 |---|---|
 | `id`, `name` | unique short name and readable name |
 | `meals_per_year` | meals affected per year (meals) |
-| `animal_protein_g_per_meal` | land-animal protein in one such meal (g) |
+| `animal_protein_g_per_meal` | animal protein in one such meal (g) |
 | `shift_share` | fraction of that protein shifted to plants, 0 to 1 |
 | `source` | where the numbers come from |
 | `note` | optional |
@@ -58,5 +58,10 @@ One row per diet and food group, e.g. the EAT-Lancet reference diet.
 
 ## `share_sweep.csv`: the web tool slider
 
-One `share` per row (0 to 1). The model runs every one of them for the web tool
-and the sweep notebook. Add a row to add a slider position.
+One slider position per row. The model runs every row for the web tool and
+the sweep notebook. Add a row to add a slider position.
+
+| Column | Meaning |
+|---|---|
+| `share` | fraction of animal protein replaced, 0 to 1 |
+| `include_aquatic` | as in `scenarios.csv`; `true` in every row (fish counts as animal protein, decided 2026-12-17) |

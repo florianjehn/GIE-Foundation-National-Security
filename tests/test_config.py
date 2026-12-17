@@ -89,17 +89,6 @@ def test_repo_parameters_are_valid():
     assert config.load_parameters()
 
 
-def test_risk_weights_sum_to_one():
-    """
-    Tests that the governance and alignment weights add up to 1.
-    """
-    params = config.load_parameters()
-    total = config.get_value(params, "risk_weight_governance") + config.get_value(
-        params, "risk_weight_alignment"
-    )
-    assert total == pytest.approx(1.0)
-
-
 def test_countries_have_required_keys():
     """
     Tests that each country entry is keyed by ISO3 and has its settings.

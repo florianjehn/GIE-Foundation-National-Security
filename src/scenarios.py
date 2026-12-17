@@ -34,8 +34,9 @@ COLUMNS = {
         "note",
     ],
     "guideline_diets": ["diet", "food_group", "g_per_day", "source"],
-    "share_sweep": ["share"],
+    "share_sweep": ["share", "include_aquatic"],
 }
+BOOLEAN_COLUMNS = {"scenarios": ["include_aquatic"], "share_sweep": ["include_aquatic"]}
 REFERENCE_TABLES = {"guideline_diet": ("guideline_diets", "diet")}
 REFERENCE_TABLES["policy_lever"] = ("policy_levers", "id")
 SCENARIO_TYPES = {"share", *REFERENCE_TABLES}
@@ -199,6 +200,25 @@ def check_ids(tables, name):
     ]
 
 
+def check_booleans(tables, name, column):
+    """
+    Lists cells in a column that are not true or false (any case).
+
+    Arguments:
+        tables (dict[str, pandas.DataFrame]): the scenario tables
+        name (str): table to check
+        column (str): column to check
+
+    Returns:
+        list[str]: one message per invalid cell.
+    """
+    return [
+        f"{where(name, i, column)}: use true or false"
+        for i, value in tables[name][column].items()
+        if value.lower() not in {"true", "false"}
+    ]
+
+
 def check_scenario_row(tables, i, row):
     """
     Checks the type-specific fields of one row of scenarios.csv.
@@ -212,10 +232,6 @@ def check_scenario_row(tables, i, row):
         list[str]: the problems in this row.
     """
     problems = []
-    if row["include_aquatic"].lower() not in {"true", "false"}:
-        problems.append(
-            f"{where('scenarios', i, 'include_aquatic')}: use true or false"
-        )
     if row["type"] == "share" and as_number(row["share"], 0, 1) is None:
         problems.append(f"{where('scenarios', i, 'share')}: needs a number 0 to 1")
     elif row["type"] in REFERENCE_TABLES:
@@ -249,6 +265,8 @@ def find_scenario_problems(tables):
     problems += check_required(tables, "scenarios", ["id", "name", "type", "source"])
     problems += check_ids(tables, "scenarios") + check_ids(tables, "policy_levers")
     problems += check_unique(tables, "scenarios", ["id"])
+    for name, columns in BOOLEAN_COLUMNS.items():
+        problems += [p for c in columns for p in check_booleans(tables, name, c)]
     for i, row in tables["scenarios"].iterrows():
         problems += check_scenario_row(tables, i, row)
     problems += check_required(tables, "policy_levers", ["id", "name", "source"])
@@ -261,13 +279,13 @@ def find_scenario_problems(tables):
     problems += check_unique(tables, "guideline_diets", ["diet", "food_group"])
     problems += check_numbers(tables, "guideline_diets", "g_per_day", 0)
     problems += check_numbers(tables, "share_sweep", "share", 0, 1)
-    problems += check_unique(tables, "share_sweep", ["share"])
+    problems += check_unique(tables, "share_sweep", ["share", "include_aquatic"])
     return problems
 
 
 def convert_types(tables):
     """
-    Turns numeric columns into floats and include_aquatic into booleans.
+    Turns numeric columns into floats and true/false columns into booleans.
 
     Arguments:
         tables (dict[str, pandas.DataFrame]): valid scenario tables
@@ -280,8 +298,9 @@ def convert_types(tables):
         for column in columns:
             cells = typed[name][column].replace("", None)
             typed[name][column] = pd.to_numeric(cells).astype(float)
-    aquatic = typed["scenarios"]["include_aquatic"].str.lower() == "true"
-    typed["scenarios"]["include_aquatic"] = aquatic
+    for name, columns in BOOLEAN_COLUMNS.items():
+        for column in columns:
+            typed[name][column] = typed[name][column].str.lower() == "true"
     return typed
 
 
