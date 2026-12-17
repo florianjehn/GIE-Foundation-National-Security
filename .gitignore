@@ -21,3 +21,6 @@ results/cache/
 
 # Check figures written by module runs
 results/figures/checks/
+
+# Third-party publications kept locally for reference
+docs/2025-EATLancet_Summary-for-and-with-Policymakers.pdf

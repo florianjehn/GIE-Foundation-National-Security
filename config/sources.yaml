@@ -88,3 +88,17 @@ fao_tcf:
   description: FAO Technical Conversion Factors for Agricultural Commodities; the product-to-crop links in config/commodity_tree.csv are read from it
   license: FAO publication, free to download; cited as a reference, not redistributed
   used_in: [trade_network]
+
+usda_psd_grains:
+  url: https://apps.fas.usda.gov/psdonline/downloads/psd_grains_pulses_csv.zip
+  file: psd_grains_pulses_csv.zip
+  description: USDA FAS Production, Supply and Distribution (PSD), grains and pulses, all countries and market years
+  license: Public domain (US government work)
+  used_in: [baseline]
+
+usda_psd_oilseeds:
+  url: https://apps.fas.usda.gov/psdonline/downloads/psd_oilseeds_csv.zip
+  file: psd_oilseeds_csv.zip
+  description: USDA FAS Production, Supply and Distribution (PSD), oilseeds, meals and oils, all countries and market years
+  license: Public domain (US government work)
+  used_in: [baseline]

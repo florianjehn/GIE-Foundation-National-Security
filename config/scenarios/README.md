@@ -11,10 +11,29 @@ Every number needs a source. If you don't have one yet, write
 
 ## What replaces the animal protein
 
-There is one substitute mix and it is not edited here. The model replaces
-animal protein with the protein-rich plant foods the country already eats
-(pulses, soy foods, nuts and seeds), keeping their current proportions from the
-FAOSTAT food balance. It assumes they are grown domestically.
+Animal protein is replaced on a protein basis by protein-rich plant foods
+(pulses, soybeans, groundnuts, tree nuts and seeds), grown domestically. Two
+mixes set their proportions; every scenario and slider row names one in its
+`mix` column:
+
+- `current`: the proportions the country eats today, from the FAOSTAT food
+  balance, plus soy protein that FAOSTAT does not record as soybeans
+  (`soy_food_protein_outside_fao_<ISO3>` in `config/parameters.yaml`). It is
+  computed by the model and not edited here.
+- A guideline mix defined in `substitute_mixes.csv`, e.g. `eat_lancet`.
+
+## `substitute_mixes.csv`: guideline mixes
+
+One row per mix and food group. The model converts the amounts to protein
+and uses the protein shares as the mix.
+
+| Column | Meaning |
+|---|---|
+| `mix` | mix name, used in the `mix` column of the other files (`current` is reserved) |
+| `group` | a `plant_protein` group from `config/fbs_groups.csv` |
+| `g_per_day` | amount in the guideline (g per person per day) |
+| `source` | the guideline publication |
+| `note` | optional |
 
 ## `scenarios.csv`: the named scenarios
 
@@ -28,6 +47,7 @@ One row per scenario. Each row gets its own notebook in `notebooks/scenarios/`.
 | `share` | for `share` only: fraction of animal protein replaced, 0 to 1 |
 | `reference` | for `guideline_diet`: a `diet` in `guideline_diets.csv`; for `policy_lever`: an `id` in `policy_levers.csv` |
 | `include_aquatic` | `true` to count fish and seafood as animal protein and replace them too, `false` to replace only land-animal protein |
+| `mix` | the substitute mix: `current` or a mix in `substitute_mixes.csv` |
 | `description` | one sentence on what the scenario represents |
 | `source` | where the scenario comes from |
 
@@ -65,3 +85,4 @@ the sweep notebook. Add a row to add a slider position.
 |---|---|
 | `share` | fraction of animal protein replaced, 0 to 1 |
 | `include_aquatic` | as in `scenarios.csv`; `true` in every row (fish counts as animal protein, decided 2026-12-17) |
+| `mix` | as in `scenarios.csv`; every share runs with `current` and with `eat_lancet` (decided 2026-12-17) |

@@ -10,9 +10,10 @@ documents the other hand-edited files.
 | `countries.yaml` | per country: ISO3 code, base years, alignment reference |
 | `sources.yaml` | every raw download: URL, file, license, modules that read it |
 | `hs_codes.yaml` | HS codes for fertilizer, pesticide and energy inputs |
+| `fbs_groups.csv` | the group and category of every FAOSTAT food balance item |
 | `commodity_tree.csv` | which crop or livestock product each processed food is made from |
 | `country_merges.yaml` | areas FAOSTAT reports separately that count as one country |
-| `trade_items.yaml` | FAOSTAT trade items that are totals of other items, dropped |
+| `trade_items.yaml` | FAOSTAT trade items dropped: totals of other items, and items that are not eaten |
 | `scenarios/` | the diet scenarios (own README) |
 
 ## `commodity_tree.csv`: what processed foods are made from
@@ -47,6 +48,18 @@ Codes must be items with FAOSTAT production (QCL or SCL) in some year, every
 item has either one `product`/`main_ingredient` row or two or more
 `alternative` rows, and no item may be its own ancestor.
 
+## `fbs_groups.csv`: food groups
+
+One row per FAOSTAT food balance item. `src/baseline.py` stops if the data
+has an item that is not listed.
+
+| Column | Meaning |
+|---|---|
+| `item_code`, `item` | FAOSTAT food balance item |
+| `group` | finer group for reporting, e.g. `poultry_meat`, `pulses`, `seeds` |
+| `category` | `land_animal` and `aquatic`: animal protein that the scenarios replace (D6); `plant_protein`: the substitute mix (D2, B2, B3); `rest`: everything else; `aggregate`: an FAO total of other items, never summed; `population` |
+| `note` | why an item sits where it does, where that is not obvious |
+
 ## `country_merges.yaml`
 
 Areas merged into the country they belong to before any calculation: Hong Kong
@@ -56,3 +69,7 @@ and Macao into China (A2). Trade between them becomes domestic and drops out.
 
 FAOSTAT trade items that are totals of other items, such as rice in milled
 equivalent (item 30). They are dropped so nothing is counted twice (T16).
+
+`non_food` lists crops and animal products that are not eaten (tobacco,
+rubber, fibre crops, wool, silk, beeswax). They are dropped so dependency
+covers food and feed only (T19).

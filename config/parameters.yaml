@@ -27,3 +27,44 @@ reexport_min_flow:
   unit: t
   source: Croft, West & Green 2018, doi:10.1016/j.jclepro.2018.08.267; as implemented in pytradeshifts model.py (correct_reexports)
   note: Corrected flows below this are set to zero (hard coded in the original R code).
+
+soy_food_protein_outside_fao_USA:
+  value: 1.5
+  unit: g/cap/d
+  source: Soy Nutrition Institute, "Soybeans and the U.S. Food Supply", https://sniglobal.org/soybeans-and-the-u-s-food-supply/ (estimate of 1-2 g/day; midpoint)
+  note: >-
+    Soy protein Americans eat that FAOSTAT food balances do not record as soybeans
+    (isolates, concentrates, textured soy, soy milk). Added to soybeans in the
+    current substitute mix only. The source is soy-industry linked; Messina et al.
+    2022 (doi:10.3389/fnut.2022.970364) imply under ~1 g/day from isoflavone intake.
+    Decided by Florian 2026-12-17 (D2).
+
+protein_content_pulses:
+  value: 22.95
+  unit: g protein / 100 g (raw, dry)
+  source: >-
+    USDA FoodData Central, SR Legacy, https://fdc.nal.usda.gov/: lentils raw (FDC 172420) 24.6,
+    kidney beans mature raw (175193) 23.6, green split peas raw (172428) 23.1, chickpeas raw
+    (173756) 20.5; unweighted mean
+  note: Converts guideline mix amounts to protein. Unweighted mean decided by Florian 2026-12-17.
+
+protein_content_soybeans:
+  value: 36.5
+  unit: g protein / 100 g (raw, dry)
+  source: USDA FoodData Central, SR Legacy, soybeans mature seeds raw (FDC 174270), https://fdc.nal.usda.gov/
+  note: Converts guideline mix amounts to protein. Decided by Florian 2026-12-17.
+
+protein_content_groundnuts:
+  value: 25.8
+  unit: g protein / 100 g (raw kernels)
+  source: USDA FoodData Central, SR Legacy, peanuts all types raw (FDC 172430), https://fdc.nal.usda.gov/
+  note: Converts guideline mix amounts to protein. Decided by Florian 2026-12-17.
+
+protein_content_tree_nuts:
+  value: 16.79
+  unit: g protein / 100 g (kernels)
+  source: >-
+    USDA FoodData Central, SR Legacy, https://fdc.nal.usda.gov/: almonds (170567) 21.2, pistachios
+    raw (170184) 20.2, cashews raw (170162) 18.2, english walnuts (170187) 15.2, pecans (170182)
+    9.17; unweighted mean
+  note: Converts guideline mix amounts to protein. Unweighted mean decided by Florian 2026-12-17.

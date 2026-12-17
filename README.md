@@ -11,11 +11,17 @@ in six steps, for any country (US first, then Germany and the EU).
 
 1. **Baseline.** What the country eats, produces, imports and exports, from
    FAOSTAT food balances averaged over three recent years, including how much
-   of each crop goes to animal feed.
+   of each crop goes to animal feed. Foods are grouped into land-animal
+   products, aquatic products, the protein-rich plant foods that make up the
+   substitute mix (pulses, soybeans, groundnuts, tree nuts and seeds), and the
+   rest (`config/fbs_groups.csv`). Maize and soybean use is checked against
+   USDA supply and use tables.
 2. **Diet scenarios.** Replace a share of animal protein, fish included
-   (0–100 %), on a protein basis, with the protein-rich plant foods the country
-   already eats (pulses, soy foods, nuts and seeds), in their current
-   proportions and grown domestically. Guideline diets (EAT-Lancet, the US healthy vegetarian
+   (0–100 %), on a protein basis, with protein-rich plant foods grown
+   domestically: pulses, soy foods, groundnuts, tree nuts and seeds. Every share
+   runs with two mixes of these foods: the proportions the country eats today
+   (with soy protein that FAOSTAT misses added) and the EAT-Lancet proportions.
+   Guideline diets (EAT-Lancet, the US healthy vegetarian
    pattern) and concrete policy levers (school meals, federal purchasing) are
    named scenarios on the same scale. All scenarios are defined in plain CSV
    files in `config/scenarios/` that anyone can edit.
@@ -59,7 +65,7 @@ and outputs.
 flowchart TD
     subgraph SRC["Open data"]
         fao[("FAOSTAT<br/>FBS · QCL · SCL · TM · RFN · RP")]
-        usda[("USDA ERS · NASS")]
+        usda[("USDA ERS · NASS · FAS PSD")]
         baci[("CEPII BACI<br/>bilateral trade")]
         risk[("WGI · UN voting · IFPRI")]
         ne[("Natural Earth<br/>country shapes")]
@@ -80,7 +86,7 @@ flowchart TD
         run_all["run_all.py<br/>runs every module for one country"]
         download["download.py<br/>fetch raw data to data/raw/"]
         trade_network["trade_network.py<br/>trade matrix + re-export correction<br/>+ farm origin of processed food"]
-        baseline["baseline.py<br/>what the country eats, produces, imports"]
+        baseline["baseline.py<br/>what the country eats, produces, imports<br/>+ food groups, checked against USDA"]
         diet["diet.py<br/>scenario demand per food item"]
         production["production.py<br/>livestock, feed, freed land, substitutes"]
         inputs["inputs.py<br/>N, P, K, gas, pesticides, energy"]
@@ -143,8 +149,8 @@ flowchart TD
     classDef data fill:#FFFFFF,color:#4F4F4F,stroke:#D6D6D3
 
     class fao,usda,baci,risk,ne,lit,cfg,scen,tree_csv,paper data
-    class config,plot_style,download,scenarios,commodity_tree,trade_network built
-    class run_all,baseline,diet,production,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,notebooks,site todo
+    class config,plot_style,download,scenarios,commodity_tree,trade_network,baseline built
+    class run_all,diet,production,inputs,trade,dependency,shocks,buffer,impacts,grid,figures,notebooks,site todo
 ```
 
 The modules and steps are specified in `docs/repo_build_spec.md`.

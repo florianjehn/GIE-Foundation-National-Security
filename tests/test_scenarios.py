@@ -6,10 +6,10 @@ from src import scenarios
 
 VALID = {
     "scenarios": [
-        "id,name,type,share,reference,include_aquatic,description,source",
-        "half,Half replaced,share,0.5,,false,Half of land-animal protein,Test",
-        "eat,EAT-Lancet,guideline_diet,,eat_lancet,false,Reference diet,Test",
-        "meals,Federal meals,policy_lever,,federal,TRUE,Federal meals lever,Test",
+        "id,name,type,share,reference,include_aquatic,mix,description,source",
+        "half,Half replaced,share,0.5,,false,current,Half of land-animal protein,Test",
+        "eat,EAT-Lancet,guideline_diet,,eat_lancet,false,current,Reference diet,Test",
+        "meals,Federal meals,policy_lever,,federal,TRUE,eat_lancet,Federal lever,Test",
     ],
     "policy_levers": [
         "id,name,meals_per_year,animal_protein_g_per_meal,shift_share,source,note",
@@ -20,7 +20,17 @@ VALID = {
         "eat_lancet,Legumes,75,Willett et al. 2019",
         "eat_lancet,Red meat,14,Willett et al. 2019",
     ],
-    "share_sweep": ["share,include_aquatic", "0,true", "0.5,true", "1,False"],
+    "share_sweep": [
+        "share,include_aquatic,mix",
+        "0,true,current",
+        "0.5,true,current",
+        "1,False,eat_lancet",
+    ],
+    "substitute_mixes": [
+        "mix,group,g_per_day,source,note",
+        "eat_lancet,pulses,50,Willett et al. 2019,",
+        "eat_lancet,soybeans,25,Willett et al. 2019,",
+    ],
 }
 
 
@@ -82,7 +92,7 @@ def test_spaces_around_cells_are_ignored(tmp_path):
     """
     Tests that stray spaces from spreadsheet editing don't cause errors.
     """
-    sweep = ["share , include_aquatic", " 0.25 , true "]
+    sweep = ["share , include_aquatic , mix", " 0.25 , true , current "]
     assert problems_for(tmp_path, share_sweep=sweep) == []
 
 
@@ -90,7 +100,7 @@ def test_missing_column_is_reported(tmp_path):
     """
     Tests that a deleted column is named in the message.
     """
-    sweep = ["value,include_aquatic", "0.5,true"]
+    sweep = ["value,include_aquatic,mix", "0.5,true,current"]
     assert problems_for(tmp_path, share_sweep=sweep) == [
         "share_sweep.csv: missing column share"
     ]
@@ -101,7 +111,7 @@ def test_bad_share_reports_spreadsheet_row(tmp_path):
     Tests that an out-of-range share is located by spreadsheet row number.
     """
     rows = VALID["scenarios"][:1] + [
-        "big,Too big,share,1.5,,false,Wrong,Test",
+        "big,Too big,share,1.5,,false,current,Wrong,Test",
     ]
     assert problems_for(tmp_path, scenarios=rows) == [
         "scenarios.csv row 2, column share: needs a number 0 to 1"
@@ -113,8 +123,8 @@ def test_unknown_reference_and_type_are_reported(tmp_path):
     Tests that references to missing diets and unknown types are caught.
     """
     rows = VALID["scenarios"][:1] + [
-        "a,A,guideline_diet,,keto,false,Missing diet,Test",
-        "b,B,magic,,,false,Unknown type,Test",
+        "a,A,guideline_diet,,keto,false,current,Missing diet,Test",
+        "b,B,magic,,,false,current,Unknown type,Test",
     ]
     problems = problems_for(tmp_path, scenarios=rows)
     assert "scenarios.csv row 2, column reference: 'keto' not found" in problems[0]
@@ -126,9 +136,9 @@ def test_all_problems_are_reported_together(tmp_path):
     Tests that several problems in one file come back in one list.
     """
     rows = VALID["scenarios"][:1] + [
-        "Bad Id,,share,2,,maybe,No name,",
-        "half,Half,share,0.5,,false,Dup,Test",
-        "half,Half,share,0.5,,false,Dup,Test",
+        "Bad Id,,share,2,,maybe,current,No name,",
+        "half,Half,share,0.5,,false,current,Dup,Test",
+        "half,Half,share,0.5,,false,current,Dup,Test",
     ]
     problems = problems_for(tmp_path, scenarios=rows)
     assert "scenarios.csv row 2, column name: empty" in problems
@@ -156,10 +166,15 @@ def test_duplicate_diet_food_group_and_sweep_share(tmp_path):
     Tests the uniqueness checks of diets and the sweep.
     """
     diets = VALID["guideline_diets"] + ["eat_lancet,Legumes,80,Test"]
-    sweep = ["share,include_aquatic", "0.5,true", "0.5,true", "0.5,false"]
+    sweep = [
+        "share,include_aquatic,mix",
+        "0.5,true,current",
+        "0.5,true,current",
+        "0.5,false,current",
+    ]
     problems = problems_for(tmp_path, guideline_diets=diets, share_sweep=sweep)
     assert "guideline_diets.csv row 4: duplicate diet, food_group" in problems
-    assert "share_sweep.csv row 3: duplicate share, include_aquatic" in problems
+    assert "share_sweep.csv row 3: duplicate share, include_aquatic, mix" in problems
     assert not any("share_sweep.csv row 4" in p for p in problems)
 
 
@@ -167,7 +182,7 @@ def test_bad_sweep_aquatic_flag_is_reported(tmp_path):
     """
     Tests that the sweep's include_aquatic column only accepts true or false.
     """
-    sweep = ["share,include_aquatic", "0.5,yes"]
+    sweep = ["share,include_aquatic,mix", "0.5,yes,current"]
     assert problems_for(tmp_path, share_sweep=sweep) == [
         "share_sweep.csv row 2, column include_aquatic: use true or false"
     ]
@@ -177,7 +192,7 @@ def test_load_scenarios_raises_with_all_problems(tmp_path):
     """
     Tests that load_scenarios stops and lists the problems.
     """
-    write_tables(tmp_path, share_sweep=["share,include_aquatic", "2,true"])
+    write_tables(tmp_path, share_sweep=["share,include_aquatic,mix", "2,true,current"])
     with pytest.raises(ValueError, match="share_sweep.csv row 2, column share"):
         scenarios.load_scenarios(tmp_path)
 
@@ -189,4 +204,34 @@ def test_repo_scenarios_are_valid():
     tables = scenarios.load_scenarios()
     sweep = tables["share_sweep"]
     assert sweep["share"].min() == 0 and sweep["share"].max() == 1
-    assert len(sweep) == 21
+    assert len(sweep) == 42
+    assert sweep.groupby("mix").size().to_dict() == {"current": 21, "eat_lancet": 21}
+
+
+def test_unknown_mix_and_bad_mix_group_are_reported(tmp_path):
+    """
+    Tests that a slider row naming no defined mix, a mix group outside the
+    substitute mix, and a mix named "current" are reported.
+    """
+    sweep = ["share,include_aquatic,mix", "0.5,true,soy_heavy"]
+    mixes = [
+        "mix,group,g_per_day,source,note",
+        "eat_lancet,bovine_meat,10,Test,",
+        "current,pulses,10,Test,",
+    ]
+    problems = problems_for(tmp_path, share_sweep=sweep, substitute_mixes=mixes)
+    assert problems == [
+        "substitute_mixes.csv row 2, column group: not a plant_protein group",
+        "substitute_mixes.csv row 3, column mix: 'current' is reserved",
+        "share_sweep.csv row 2, column mix: 'soy_heavy' is not a mix",
+    ]
+
+
+def test_unquoted_comma_stops_with_row_number(tmp_path):
+    """
+    Tests that a row with an unquoted comma (one cell too many) is named.
+    """
+    mixes = ["mix,group,g_per_day,source,note", "eat_lancet,pulses,50,Test,a, b"]
+    write_tables(tmp_path, substitute_mixes=mixes)
+    with pytest.raises(ValueError, match=r"substitute_mixes.csv rows \[2\]"):
+        scenarios.read_table("substitute_mixes", tmp_path)

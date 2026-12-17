@@ -1,7 +1,4 @@
 country,scenario,item,item_code,year,partner,variable,unit,value
-USA,baseline,"Abaca, manila hemp, raw",809,2021,PHL,imports_reported,t,293.37
-USA,baseline,"Abaca, manila hemp, raw",809,2021,PHL,imports_by_producer,t,124.16990056650776
-USA,baseline,"Abaca, manila hemp, raw",809,2021,PHL,imports_by_farm_origin,t,124.16990056650776
 USA,baseline,"Almonds, in shell",221,2021,ARE,imports_reported,t,754.83
 USA,baseline,"Almonds, in shell",221,2021,AUT,imports_reported,t,0.01
 USA,baseline,"Almonds, in shell",221,2021,BRA,imports_reported,t,1.23
@@ -1992,63 +1989,6 @@ USA,baseline,"Beer of barley, malted",51,2021,ZAF,imports_by_farm_origin,t,13.67
 USA,baseline,"Beer of barley, malted",51,2021,ZMB,imports_by_farm_origin,t,0.0016642057837059085
 USA,baseline,"Beer of barley, malted",51,2021,ZWE,imports_by_farm_origin,t,0.04851358758136803
 USA,baseline,"Beer of barley, malted",51,2021,untraced,imports_by_farm_origin,t,126687.3115786384
-USA,baseline,Beeswax,1183,2021,AUT,imports_reported,t,0.01
-USA,baseline,Beeswax,1183,2021,BGR,imports_reported,t,0.14
-USA,baseline,Beeswax,1183,2021,BRA,imports_reported,t,51.9
-USA,baseline,Beeswax,1183,2021,CAN,imports_reported,t,236.67
-USA,baseline,Beeswax,1183,2021,CHE,imports_reported,t,0.01
-USA,baseline,Beeswax,1183,2021,CHN,imports_reported,t,1253.46
-USA,baseline,Beeswax,1183,2021,COL,imports_reported,t,0.01
-USA,baseline,Beeswax,1183,2021,DEU,imports_reported,t,63.69
-USA,baseline,Beeswax,1183,2021,DNK,imports_reported,t,0.17
-USA,baseline,Beeswax,1183,2021,EGY,imports_reported,t,17.6
-USA,baseline,Beeswax,1183,2021,ESP,imports_reported,t,13.0
-USA,baseline,Beeswax,1183,2021,ETH,imports_reported,t,19.5
-USA,baseline,Beeswax,1183,2021,FIN,imports_reported,t,0.08
-USA,baseline,Beeswax,1183,2021,FRA,imports_reported,t,25.88
-USA,baseline,Beeswax,1183,2021,GBR,imports_reported,t,2.17
-USA,baseline,Beeswax,1183,2021,GRC,imports_reported,t,0.44
-USA,baseline,Beeswax,1183,2021,IND,imports_reported,t,1.1
-USA,baseline,Beeswax,1183,2021,ISR,imports_reported,t,3.87
-USA,baseline,Beeswax,1183,2021,ITA,imports_reported,t,0.42
-USA,baseline,Beeswax,1183,2021,JPN,imports_reported,t,0.7
-USA,baseline,Beeswax,1183,2021,KEN,imports_reported,t,293.0
-USA,baseline,Beeswax,1183,2021,KOR,imports_reported,t,1.16
-USA,baseline,Beeswax,1183,2021,NIC,imports_reported,t,0.01
-USA,baseline,Beeswax,1183,2021,NLD,imports_reported,t,0.14
-USA,baseline,Beeswax,1183,2021,NZL,imports_reported,t,0.61
-USA,baseline,Beeswax,1183,2021,POL,imports_reported,t,0.07
-USA,baseline,Beeswax,1183,2021,SEN,imports_reported,t,36.74
-USA,baseline,Beeswax,1183,2021,SVN,imports_reported,t,0.18
-USA,baseline,Beeswax,1183,2021,TGO,imports_reported,t,204.0
-USA,baseline,Beeswax,1183,2021,THA,imports_reported,t,0.02
-USA,baseline,Beeswax,1183,2021,TTO,imports_reported,t,0.02
-USA,baseline,Beeswax,1183,2021,TUR,imports_reported,t,0.01
-USA,baseline,Beeswax,1183,2021,VNM,imports_reported,t,422.86
-USA,baseline,Beeswax,1183,2021,BRA,imports_by_producer,t,19.972674183785315
-USA,baseline,Beeswax,1183,2021,CAF,imports_by_producer,t,2.8732638335866607
-USA,baseline,Beeswax,1183,2021,EGY,imports_by_producer,t,5.949685697401572
-USA,baseline,Beeswax,1183,2021,ETH,imports_by_producer,t,10.972452541225934
-USA,baseline,Beeswax,1183,2021,IND,imports_by_producer,t,2.351127608258115
-USA,baseline,Beeswax,1183,2021,KEN,imports_by_producer,t,106.78931459587479
-USA,baseline,Beeswax,1183,2021,KOR,imports_by_producer,t,1.7220250623073956
-USA,baseline,Beeswax,1183,2021,MDG,imports_by_producer,t,1.342475810183951
-USA,baseline,Beeswax,1183,2021,NZL,imports_by_producer,t,1.1355069194911498
-USA,baseline,Beeswax,1183,2021,SEN,imports_by_producer,t,17.27522299565716
-USA,baseline,Beeswax,1183,2021,TUR,imports_by_producer,t,0.014311643920420527
-USA,baseline,Beeswax,1183,2021,URY,imports_by_producer,t,0.4009870128800425
-USA,baseline,Beeswax,1183,2021,BRA,imports_by_farm_origin,t,19.972674183785315
-USA,baseline,Beeswax,1183,2021,CAF,imports_by_farm_origin,t,2.8732638335866607
-USA,baseline,Beeswax,1183,2021,EGY,imports_by_farm_origin,t,5.949685697401572
-USA,baseline,Beeswax,1183,2021,ETH,imports_by_farm_origin,t,10.972452541225934
-USA,baseline,Beeswax,1183,2021,IND,imports_by_farm_origin,t,2.351127608258115
-USA,baseline,Beeswax,1183,2021,KEN,imports_by_farm_origin,t,106.78931459587479
-USA,baseline,Beeswax,1183,2021,KOR,imports_by_farm_origin,t,1.7220250623073956
-USA,baseline,Beeswax,1183,2021,MDG,imports_by_farm_origin,t,1.342475810183951
-USA,baseline,Beeswax,1183,2021,NZL,imports_by_farm_origin,t,1.1355069194911498
-USA,baseline,Beeswax,1183,2021,SEN,imports_by_farm_origin,t,17.27522299565716
-USA,baseline,Beeswax,1183,2021,TUR,imports_by_farm_origin,t,0.014311643920420527
-USA,baseline,Beeswax,1183,2021,URY,imports_by_farm_origin,t,0.4009870128800425
 USA,baseline,Blueberries,552,2021,CAN,imports_reported,t,24190.77
 USA,baseline,Blueberries,552,2021,CHL,imports_reported,t,58127.85
 USA,baseline,Blueberries,552,2021,FIN,imports_reported,t,0.02
@@ -7965,18 +7905,6 @@ USA,baseline,"Coffee, green",656,2021,UGA,imports_by_farm_origin,t,26919.0058165
 USA,baseline,"Coffee, green",656,2021,VNM,imports_by_farm_origin,t,137135.24162685132
 USA,baseline,"Coffee, green",656,2021,ZMB,imports_by_farm_origin,t,1785.0417226621673
 USA,baseline,"Coffee, green",656,2021,ZWE,imports_by_farm_origin,t,0.2809049173111782
-USA,baseline,"Coir, raw",813,2021,AUS,imports_reported,t,48.0
-USA,baseline,"Coir, raw",813,2021,BRA,imports_reported,t,3.68
-USA,baseline,"Coir, raw",813,2021,CAN,imports_reported,t,2.2
-USA,baseline,"Coir, raw",813,2021,GBR,imports_reported,t,0.06
-USA,baseline,"Coir, raw",813,2021,IND,imports_reported,t,164125.21
-USA,baseline,"Coir, raw",813,2021,LKA,imports_reported,t,26.56
-USA,baseline,"Coir, raw",813,2021,IND,imports_by_producer,t,164158.79230253465
-USA,baseline,"Coir, raw",813,2021,LKA,imports_by_producer,t,26.617858596541634
-USA,baseline,"Coir, raw",813,2021,THA,imports_by_producer,t,1.2623527596680992
-USA,baseline,"Coir, raw",813,2021,IND,imports_by_farm_origin,t,164158.79230253465
-USA,baseline,"Coir, raw",813,2021,LKA,imports_by_farm_origin,t,26.617858596541634
-USA,baseline,"Coir, raw",813,2021,THA,imports_by_farm_origin,t,1.2623527596680992
 USA,baseline,"Communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products.",110,2021,AGO,imports_reported,t,0.07
 USA,baseline,"Communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products.",110,2021,ARG,imports_reported,t,1.05
 USA,baseline,"Communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products.",110,2021,ARM,imports_reported,t,11.27
@@ -8215,82 +8143,6 @@ USA,baseline,Copra,251,2021,TZA,imports_by_farm_origin,t,1.3643387042941504e-05
 USA,baseline,Copra,251,2021,VCT,imports_by_farm_origin,t,2.8890994432377866e-10
 USA,baseline,Copra,251,2021,VNM,imports_by_farm_origin,t,0.34666021225764765
 USA,baseline,Copra,251,2021,WSM,imports_by_farm_origin,t,5.408542284314644e-08
-USA,baseline,"Cotton lint, ginned",767,2021,ARE,imports_reported,t,0.12
-USA,baseline,"Cotton lint, ginned",767,2021,BEL,imports_reported,t,0.02
-USA,baseline,"Cotton lint, ginned",767,2021,BFA,imports_reported,t,30040.43
-USA,baseline,"Cotton lint, ginned",767,2021,BRA,imports_reported,t,45.43
-USA,baseline,"Cotton lint, ginned",767,2021,DNK,imports_reported,t,0.09
-USA,baseline,"Cotton lint, ginned",767,2021,EGY,imports_reported,t,839.48
-USA,baseline,"Cotton lint, ginned",767,2021,ESP,imports_reported,t,0.04
-USA,baseline,"Cotton lint, ginned",767,2021,FRA,imports_reported,t,2.33
-USA,baseline,"Cotton lint, ginned",767,2021,GBR,imports_reported,t,5.92
-USA,baseline,"Cotton lint, ginned",767,2021,IND,imports_reported,t,18.11
-USA,baseline,"Cotton lint, ginned",767,2021,IRL,imports_reported,t,0.02
-USA,baseline,"Cotton lint, ginned",767,2021,ITA,imports_reported,t,1.72
-USA,baseline,"Cotton lint, ginned",767,2021,NLD,imports_reported,t,0.09
-USA,baseline,"Cotton lint, ginned",767,2021,NPL,imports_reported,t,0.27
-USA,baseline,"Cotton lint, ginned",767,2021,POL,imports_reported,t,0.23
-USA,baseline,"Cotton lint, ginned",767,2021,PRT,imports_reported,t,0.02
-USA,baseline,"Cotton lint, ginned",767,2021,SWE,imports_reported,t,0.28
-USA,baseline,"Cotton lint, ginned",767,2021,TUR,imports_reported,t,677.18
-USA,baseline,"Cotton lint, ginned",767,2021,ARG,imports_by_producer,t,1.0342215541968276
-USA,baseline,"Cotton lint, ginned",767,2021,AUS,imports_by_producer,t,3.8319005533694224
-USA,baseline,"Cotton lint, ginned",767,2021,AZE,imports_by_producer,t,7.040989913413035
-USA,baseline,"Cotton lint, ginned",767,2021,BEN,imports_by_producer,t,13.037978192206412
-USA,baseline,"Cotton lint, ginned",767,2021,BFA,imports_by_producer,t,6156.571131641891
-USA,baseline,"Cotton lint, ginned",767,2021,BGR,imports_by_producer,t,0.002204908232027833
-USA,baseline,"Cotton lint, ginned",767,2021,BRA,imports_by_producer,t,32.11536520089377
-USA,baseline,"Cotton lint, ginned",767,2021,CIV,imports_by_producer,t,1.081242511799111
-USA,baseline,"Cotton lint, ginned",767,2021,CMR,imports_by_producer,t,0.60330279917441
-USA,baseline,"Cotton lint, ginned",767,2021,EGY,imports_by_producer,t,85.95072204148337
-USA,baseline,"Cotton lint, ginned",767,2021,ESP,imports_by_producer,t,1.8781342707315838
-USA,baseline,"Cotton lint, ginned",767,2021,GRC,imports_by_producer,t,91.88047489907306
-USA,baseline,"Cotton lint, ginned",767,2021,IND,imports_by_producer,t,4.588806279520426
-USA,baseline,"Cotton lint, ginned",767,2021,ISR,imports_by_producer,t,0.0615836626201323
-USA,baseline,"Cotton lint, ginned",767,2021,KAZ,imports_by_producer,t,1.277350290043618
-USA,baseline,"Cotton lint, ginned",767,2021,KGZ,imports_by_producer,t,1.164890313958428
-USA,baseline,"Cotton lint, ginned",767,2021,MEX,imports_by_producer,t,0.7865273885060036
-USA,baseline,"Cotton lint, ginned",767,2021,MOZ,imports_by_producer,t,0.2391000694475525
-USA,baseline,"Cotton lint, ginned",767,2021,MWI,imports_by_producer,t,0.007036074532220526
-USA,baseline,"Cotton lint, ginned",767,2021,NPL,imports_by_producer,t,0.0029036882435109555
-USA,baseline,"Cotton lint, ginned",767,2021,PAK,imports_by_producer,t,0.004792586182376322
-USA,baseline,"Cotton lint, ginned",767,2021,PRY,imports_by_producer,t,0.011029305112926921
-USA,baseline,"Cotton lint, ginned",767,2021,SEN,imports_by_producer,t,0.01285024134177289
-USA,baseline,"Cotton lint, ginned",767,2021,TGO,imports_by_producer,t,0.08831771594909019
-USA,baseline,"Cotton lint, ginned",767,2021,TJK,imports_by_producer,t,4.158411866037181
-USA,baseline,"Cotton lint, ginned",767,2021,TUR,imports_by_producer,t,67.96731966561117
-USA,baseline,"Cotton lint, ginned",767,2021,TZA,imports_by_producer,t,0.03862509065053213
-USA,baseline,"Cotton lint, ginned",767,2021,UGA,imports_by_producer,t,0.40340364762679287
-USA,baseline,"Cotton lint, ginned",767,2021,UZB,imports_by_producer,t,1.2427262402092647
-USA,baseline,"Cotton lint, ginned",767,2021,ARG,imports_by_farm_origin,t,1.0342215541968276
-USA,baseline,"Cotton lint, ginned",767,2021,AUS,imports_by_farm_origin,t,3.8319005533694224
-USA,baseline,"Cotton lint, ginned",767,2021,AZE,imports_by_farm_origin,t,7.040989913413035
-USA,baseline,"Cotton lint, ginned",767,2021,BEN,imports_by_farm_origin,t,13.037978192206412
-USA,baseline,"Cotton lint, ginned",767,2021,BFA,imports_by_farm_origin,t,6156.571131641891
-USA,baseline,"Cotton lint, ginned",767,2021,BGR,imports_by_farm_origin,t,0.002204908232027833
-USA,baseline,"Cotton lint, ginned",767,2021,BRA,imports_by_farm_origin,t,32.11536520089377
-USA,baseline,"Cotton lint, ginned",767,2021,CIV,imports_by_farm_origin,t,1.081242511799111
-USA,baseline,"Cotton lint, ginned",767,2021,CMR,imports_by_farm_origin,t,0.60330279917441
-USA,baseline,"Cotton lint, ginned",767,2021,EGY,imports_by_farm_origin,t,85.95072204148337
-USA,baseline,"Cotton lint, ginned",767,2021,ESP,imports_by_farm_origin,t,1.8781342707315838
-USA,baseline,"Cotton lint, ginned",767,2021,GRC,imports_by_farm_origin,t,91.88047489907306
-USA,baseline,"Cotton lint, ginned",767,2021,IND,imports_by_farm_origin,t,4.588806279520426
-USA,baseline,"Cotton lint, ginned",767,2021,ISR,imports_by_farm_origin,t,0.0615836626201323
-USA,baseline,"Cotton lint, ginned",767,2021,KAZ,imports_by_farm_origin,t,1.277350290043618
-USA,baseline,"Cotton lint, ginned",767,2021,KGZ,imports_by_farm_origin,t,1.164890313958428
-USA,baseline,"Cotton lint, ginned",767,2021,MEX,imports_by_farm_origin,t,0.7865273885060036
-USA,baseline,"Cotton lint, ginned",767,2021,MOZ,imports_by_farm_origin,t,0.2391000694475525
-USA,baseline,"Cotton lint, ginned",767,2021,MWI,imports_by_farm_origin,t,0.007036074532220526
-USA,baseline,"Cotton lint, ginned",767,2021,NPL,imports_by_farm_origin,t,0.0029036882435109555
-USA,baseline,"Cotton lint, ginned",767,2021,PAK,imports_by_farm_origin,t,0.004792586182376322
-USA,baseline,"Cotton lint, ginned",767,2021,PRY,imports_by_farm_origin,t,0.011029305112926921
-USA,baseline,"Cotton lint, ginned",767,2021,SEN,imports_by_farm_origin,t,0.01285024134177289
-USA,baseline,"Cotton lint, ginned",767,2021,TGO,imports_by_farm_origin,t,0.08831771594909019
-USA,baseline,"Cotton lint, ginned",767,2021,TJK,imports_by_farm_origin,t,4.158411866037181
-USA,baseline,"Cotton lint, ginned",767,2021,TUR,imports_by_farm_origin,t,67.96731966561117
-USA,baseline,"Cotton lint, ginned",767,2021,TZA,imports_by_farm_origin,t,0.03862509065053213
-USA,baseline,"Cotton lint, ginned",767,2021,UGA,imports_by_farm_origin,t,0.40340364762679287
-USA,baseline,"Cotton lint, ginned",767,2021,UZB,imports_by_farm_origin,t,1.2427262402092647
 USA,baseline,Cotton seed,329,2021,AUS,imports_reported,t,22467.0
 USA,baseline,Cotton seed,329,2021,BEN,imports_reported,t,1.0
 USA,baseline,Cotton seed,329,2021,CRI,imports_reported,t,50.11
@@ -9843,9 +9695,6 @@ USA,baseline,"Figs, dried",570,2021,TUN,imports_by_farm_origin,t,0.5998217333206
 USA,baseline,"Figs, dried",570,2021,TUR,imports_by_farm_origin,t,10771.28593788367
 USA,baseline,"Figs, dried",570,2021,UZB,imports_by_farm_origin,t,0.01360131026706478
 USA,baseline,"Figs, dried",570,2021,ZAF,imports_by_farm_origin,t,0.48580062267886953
-USA,baseline,"Flax, raw or retted",771,2021,CAN,imports_reported,t,0.5
-USA,baseline,"Flax, raw or retted",771,2021,ETH,imports_reported,t,0.07
-USA,baseline,"Flax, raw or retted",771,2021,SWE,imports_reported,t,0.01
 USA,baseline,Flour of cassava,126,2021,BRA,imports_reported,t,10187.15
 USA,baseline,Flour of cassava,126,2021,CAN,imports_reported,t,11.25
 USA,baseline,Flour of cassava,126,2021,GBR,imports_reported,t,28.44
@@ -14521,27 +14370,6 @@ USA,baseline,"Juice of pineapples, concentrated",580,2021,UGA,imports_by_farm_or
 USA,baseline,"Juice of pineapples, concentrated",580,2021,USA,imports_by_farm_origin,t,0.07808352289936667
 USA,baseline,"Juice of pineapples, concentrated",580,2021,VNM,imports_by_farm_origin,t,41.42985940948471
 USA,baseline,"Juice of pineapples, concentrated",580,2021,ZAF,imports_by_farm_origin,t,38.23283787380984
-USA,baseline,"Jute, raw or retted",780,2021,ARE,imports_reported,t,0.01
-USA,baseline,"Jute, raw or retted",780,2021,BEL,imports_reported,t,4.15
-USA,baseline,"Jute, raw or retted",780,2021,CAN,imports_reported,t,0.65
-USA,baseline,"Jute, raw or retted",780,2021,CHE,imports_reported,t,0.48
-USA,baseline,"Jute, raw or retted",780,2021,DEU,imports_reported,t,12.07
-USA,baseline,"Jute, raw or retted",780,2021,DNK,imports_reported,t,0.02
-USA,baseline,"Jute, raw or retted",780,2021,DOM,imports_reported,t,41.29
-USA,baseline,"Jute, raw or retted",780,2021,ECU,imports_reported,t,9.71
-USA,baseline,"Jute, raw or retted",780,2021,ESP,imports_reported,t,0.01
-USA,baseline,"Jute, raw or retted",780,2021,FIN,imports_reported,t,0.01
-USA,baseline,"Jute, raw or retted",780,2021,FRA,imports_reported,t,0.64
-USA,baseline,"Jute, raw or retted",780,2021,GBR,imports_reported,t,0.14
-USA,baseline,"Jute, raw or retted",780,2021,IND,imports_reported,t,68.7
-USA,baseline,"Jute, raw or retted",780,2021,ITA,imports_reported,t,0.07
-USA,baseline,"Jute, raw or retted",780,2021,KOR,imports_reported,t,2.88
-USA,baseline,"Jute, raw or retted",780,2021,LKA,imports_reported,t,23.84
-USA,baseline,"Jute, raw or retted",780,2021,NLD,imports_reported,t,1.27
-USA,baseline,"Jute, raw or retted",780,2021,NPL,imports_reported,t,1.0
-USA,baseline,"Jute, raw or retted",780,2021,PAK,imports_reported,t,67.0
-USA,baseline,"Jute, raw or retted",780,2021,SWE,imports_reported,t,0.05
-USA,baseline,"Jute, raw or retted",780,2021,TUR,imports_reported,t,395.48
 USA,baseline,Kiwi fruit,592,2021,BRA,imports_reported,t,0.02
 USA,baseline,Kiwi fruit,592,2021,CHL,imports_reported,t,23961.73
 USA,baseline,Kiwi fruit,592,2021,DOM,imports_reported,t,0.08
@@ -17936,72 +17764,6 @@ USA,baseline,Natural honey,1182,2021,UZB,imports_by_farm_origin,t,20.02982514250
 USA,baseline,Natural honey,1182,2021,VNM,imports_by_farm_origin,t,18638.07795031441
 USA,baseline,Natural honey,1182,2021,ZAF,imports_by_farm_origin,t,0.6051448829964767
 USA,baseline,Natural honey,1182,2021,ZMB,imports_by_farm_origin,t,32.93290531003781
-USA,baseline,Natural rubber in primary forms,836,2021,BEL,imports_reported,t,0.05
-USA,baseline,Natural rubber in primary forms,836,2021,BRA,imports_reported,t,0.17
-USA,baseline,Natural rubber in primary forms,836,2021,CAN,imports_reported,t,37.77
-USA,baseline,Natural rubber in primary forms,836,2021,CMR,imports_reported,t,8798.9
-USA,baseline,Natural rubber in primary forms,836,2021,COL,imports_reported,t,0.81
-USA,baseline,Natural rubber in primary forms,836,2021,DEU,imports_reported,t,465.74
-USA,baseline,Natural rubber in primary forms,836,2021,DNK,imports_reported,t,36.21
-USA,baseline,Natural rubber in primary forms,836,2021,ESP,imports_reported,t,29.03
-USA,baseline,Natural rubber in primary forms,836,2021,FIN,imports_reported,t,0.04
-USA,baseline,Natural rubber in primary forms,836,2021,FRA,imports_reported,t,0.32
-USA,baseline,Natural rubber in primary forms,836,2021,GBR,imports_reported,t,42.65
-USA,baseline,Natural rubber in primary forms,836,2021,GTM,imports_reported,t,13405.71
-USA,baseline,Natural rubber in primary forms,836,2021,IDN,imports_reported,t,0.01
-USA,baseline,Natural rubber in primary forms,836,2021,IND,imports_reported,t,0.05
-USA,baseline,Natural rubber in primary forms,836,2021,ITA,imports_reported,t,11.96
-USA,baseline,Natural rubber in primary forms,836,2021,KOR,imports_reported,t,0.88
-USA,baseline,Natural rubber in primary forms,836,2021,LUX,imports_reported,t,0.54
-USA,baseline,Natural rubber in primary forms,836,2021,MEX,imports_reported,t,833.39
-USA,baseline,Natural rubber in primary forms,836,2021,MYS,imports_reported,t,242.87
-USA,baseline,Natural rubber in primary forms,836,2021,NLD,imports_reported,t,0.02
-USA,baseline,Natural rubber in primary forms,836,2021,SGP,imports_reported,t,625.43
-USA,baseline,Natural rubber in primary forms,836,2021,SWE,imports_reported,t,3.96
-USA,baseline,Natural rubber in primary forms,836,2021,THA,imports_reported,t,16390.18
-USA,baseline,Natural rubber in primary forms,836,2021,VNM,imports_reported,t,15007.78
-USA,baseline,Natural rubber in primary forms,836,2021,BRA,imports_by_producer,t,0.13002983191082873
-USA,baseline,Natural rubber in primary forms,836,2021,CAF,imports_by_producer,t,10.48905382584604
-USA,baseline,Natural rubber in primary forms,836,2021,CHN,imports_by_producer,t,0.04551706583777895
-USA,baseline,Natural rubber in primary forms,836,2021,CIV,imports_by_producer,t,152.13561304834914
-USA,baseline,Natural rubber in primary forms,836,2021,CMR,imports_by_producer,t,7794.173842897903
-USA,baseline,Natural rubber in primary forms,836,2021,COD,imports_by_producer,t,0.6001446879849807
-USA,baseline,Natural rubber in primary forms,836,2021,COL,imports_by_producer,t,0.4660458631289481
-USA,baseline,Natural rubber in primary forms,836,2021,ECU,imports_by_producer,t,0.00277201518234505
-USA,baseline,Natural rubber in primary forms,836,2021,GHA,imports_by_producer,t,0.12881977170714345
-USA,baseline,Natural rubber in primary forms,836,2021,GTM,imports_by_producer,t,11994.847282930177
-USA,baseline,Natural rubber in primary forms,836,2021,IDN,imports_by_producer,t,12.720504383709528
-USA,baseline,Natural rubber in primary forms,836,2021,IND,imports_by_producer,t,2.7452442305250564
-USA,baseline,Natural rubber in primary forms,836,2021,KHM,imports_by_producer,t,0.01473318539609314
-USA,baseline,Natural rubber in primary forms,836,2021,LAO,imports_by_producer,t,0.005086397584559106
-USA,baseline,Natural rubber in primary forms,836,2021,LKA,imports_by_producer,t,0.8760186137021132
-USA,baseline,Natural rubber in primary forms,836,2021,MEX,imports_by_producer,t,528.7424134375681
-USA,baseline,Natural rubber in primary forms,836,2021,MMR,imports_by_producer,t,8.871853971494996
-USA,baseline,Natural rubber in primary forms,836,2021,MYS,imports_by_producer,t,111.71162164135296
-USA,baseline,Natural rubber in primary forms,836,2021,PHL,imports_by_producer,t,0.00999724844957618
-USA,baseline,Natural rubber in primary forms,836,2021,THA,imports_by_producer,t,15043.554097797256
-USA,baseline,Natural rubber in primary forms,836,2021,VNM,imports_by_producer,t,13250.396783876313
-USA,baseline,Natural rubber in primary forms,836,2021,BRA,imports_by_farm_origin,t,0.13002983191082873
-USA,baseline,Natural rubber in primary forms,836,2021,CAF,imports_by_farm_origin,t,10.48905382584604
-USA,baseline,Natural rubber in primary forms,836,2021,CHN,imports_by_farm_origin,t,0.04551706583777895
-USA,baseline,Natural rubber in primary forms,836,2021,CIV,imports_by_farm_origin,t,152.13561304834914
-USA,baseline,Natural rubber in primary forms,836,2021,CMR,imports_by_farm_origin,t,7794.173842897903
-USA,baseline,Natural rubber in primary forms,836,2021,COD,imports_by_farm_origin,t,0.6001446879849807
-USA,baseline,Natural rubber in primary forms,836,2021,COL,imports_by_farm_origin,t,0.4660458631289481
-USA,baseline,Natural rubber in primary forms,836,2021,ECU,imports_by_farm_origin,t,0.00277201518234505
-USA,baseline,Natural rubber in primary forms,836,2021,GHA,imports_by_farm_origin,t,0.12881977170714345
-USA,baseline,Natural rubber in primary forms,836,2021,GTM,imports_by_farm_origin,t,11994.847282930177
-USA,baseline,Natural rubber in primary forms,836,2021,IDN,imports_by_farm_origin,t,12.720504383709528
-USA,baseline,Natural rubber in primary forms,836,2021,IND,imports_by_farm_origin,t,2.7452442305250564
-USA,baseline,Natural rubber in primary forms,836,2021,KHM,imports_by_farm_origin,t,0.01473318539609314
-USA,baseline,Natural rubber in primary forms,836,2021,LAO,imports_by_farm_origin,t,0.005086397584559106
-USA,baseline,Natural rubber in primary forms,836,2021,LKA,imports_by_farm_origin,t,0.8760186137021132
-USA,baseline,Natural rubber in primary forms,836,2021,MEX,imports_by_farm_origin,t,528.7424134375681
-USA,baseline,Natural rubber in primary forms,836,2021,MMR,imports_by_farm_origin,t,8.871853971494996
-USA,baseline,Natural rubber in primary forms,836,2021,MYS,imports_by_farm_origin,t,111.71162164135296
-USA,baseline,Natural rubber in primary forms,836,2021,PHL,imports_by_farm_origin,t,0.00999724844957618
-USA,baseline,Natural rubber in primary forms,836,2021,THA,imports_by_farm_origin,t,15043.554097797256
-USA,baseline,Natural rubber in primary forms,836,2021,VNM,imports_by_farm_origin,t,13250.396783876313
 USA,baseline,"Nutmeg, mace, cardamoms, raw",702,2021,ARE,imports_reported,t,0.49
 USA,baseline,"Nutmeg, mace, cardamoms, raw",702,2021,AUS,imports_reported,t,0.05
 USA,baseline,"Nutmeg, mace, cardamoms, raw",702,2021,BRA,imports_reported,t,0.05
@@ -19891,41 +19653,6 @@ USA,baseline,"Other citrus fruit, n.e.c.",512,2021,TTO,imports_by_farm_origin,t,
 USA,baseline,"Other citrus fruit, n.e.c.",512,2021,TUR,imports_by_farm_origin,t,2.5747738492417733
 USA,baseline,"Other citrus fruit, n.e.c.",512,2021,TWN,imports_by_farm_origin,t,0.0020873963380208366
 USA,baseline,"Other citrus fruit, n.e.c.",512,2021,ZAF,imports_by_farm_origin,t,0.17626339290381937
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,AUS,imports_reported,t,44.74
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,BEL,imports_reported,t,217.68
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,BRA,imports_reported,t,0.15
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,CAN,imports_reported,t,358.37
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,CHN,imports_reported,t,2.27
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,COL,imports_reported,t,0.4
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,CRI,imports_reported,t,0.02
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,DEU,imports_reported,t,120.33
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,DNK,imports_reported,t,0.06
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,ESP,imports_reported,t,27.84
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,FRA,imports_reported,t,0.3
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,GBR,imports_reported,t,253.43
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,GHA,imports_reported,t,0.64
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,HND,imports_reported,t,21.0
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,IDN,imports_reported,t,78.29
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,IND,imports_reported,t,39.82
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,ITA,imports_reported,t,1402.84
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,LKA,imports_reported,t,35106.04
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,MDG,imports_reported,t,69.97
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,MEX,imports_reported,t,1950.04
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,MYS,imports_reported,t,66.9
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,POL,imports_reported,t,0.29
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,VNM,imports_reported,t,72.25
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,BRA,imports_by_producer,t,115.84642385222155
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,CAN,imports_by_producer,t,242.22954771228464
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,LKA,imports_by_producer,t,31549.919011244576
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,MDG,imports_by_producer,t,108.41816967300919
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,VNM,imports_by_producer,t,70.2902167622235
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,ZAF,imports_by_producer,t,0.024102406225071246
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,BRA,imports_by_farm_origin,t,115.84642385222155
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,CAN,imports_by_farm_origin,t,242.22954771228464
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,LKA,imports_by_farm_origin,t,31549.919011244576
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,MDG,imports_by_farm_origin,t,108.41816967300919
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,VNM,imports_by_farm_origin,t,70.2902167622235
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2021,ZAF,imports_by_farm_origin,t,0.024102406225071246
 USA,baseline,Other fructose and syrup,166,2021,ARE,imports_reported,t,12.89
 USA,baseline,Other fructose and syrup,166,2021,CAN,imports_reported,t,58172.58
 USA,baseline,Other fructose and syrup,166,2021,CHN,imports_reported,t,267.26
@@ -25276,13 +25003,6 @@ USA,baseline,"Pumpkins, squash and gourds",394,2021,TUR,imports_by_farm_origin,t
 USA,baseline,"Pumpkins, squash and gourds",394,2021,TWN,imports_by_farm_origin,t,9.5611450875303
 USA,baseline,"Pumpkins, squash and gourds",394,2021,URY,imports_by_farm_origin,t,0.00202072938799799
 USA,baseline,"Pumpkins, squash and gourds",394,2021,ZAF,imports_by_farm_origin,t,0.0124888951877997
-USA,baseline,"Pyrethrum, dried flowers",754,2021,CHE,imports_reported,t,8.74
-USA,baseline,"Pyrethrum, dried flowers",754,2021,CMR,imports_reported,t,0.26
-USA,baseline,"Pyrethrum, dried flowers",754,2021,FJI,imports_reported,t,292.38
-USA,baseline,"Pyrethrum, dried flowers",754,2021,KEN,imports_reported,t,0.05
-USA,baseline,"Pyrethrum, dried flowers",754,2021,PER,imports_reported,t,52.29
-USA,baseline,"Pyrethrum, dried flowers",754,2021,KEN,imports_by_producer,t,0.049999999999999996
-USA,baseline,"Pyrethrum, dried flowers",754,2021,KEN,imports_by_farm_origin,t,0.049999999999999996
 USA,baseline,Quinces,523,2021,CHL,imports_reported,t,220.29
 USA,baseline,Quinoa,92,2021,BOL,imports_reported,t,11439.47
 USA,baseline,Quinoa,92,2021,CAN,imports_reported,t,3527.1
@@ -26007,10 +25727,6 @@ USA,baseline,Raw milk of cattle,882,2021,THA,imports_by_farm_origin,t,4.09128465
 USA,baseline,Raw milk of cattle,882,2021,TUR,imports_by_farm_origin,t,0.006806960029372466
 USA,baseline,Raw milk of cattle,882,2021,UKR,imports_by_farm_origin,t,7.10545942361446
 USA,baseline,Raw milk of cattle,882,2021,ZAF,imports_by_farm_origin,t,0.019127024502263713
-USA,baseline,Raw silk (not thrown),1186,2021,BEL,imports_reported,t,0.07
-USA,baseline,Raw silk (not thrown),1186,2021,IND,imports_reported,t,0.02
-USA,baseline,Raw silk (not thrown),1186,2021,ITA,imports_reported,t,0.48
-USA,baseline,Raw silk (not thrown),1186,2021,TUR,imports_reported,t,0.02
 USA,baseline,Refined sugar,164,2021,AGO,imports_reported,t,0.04
 USA,baseline,Refined sugar,164,2021,ARE,imports_reported,t,25.87
 USA,baseline,Refined sugar,164,2021,ARG,imports_reported,t,5544.25
@@ -27345,76 +27061,6 @@ USA,baseline,Sesame seed,289,2021,UGA,imports_by_farm_origin,t,139.8304917654560
 USA,baseline,Sesame seed,289,2021,UZB,imports_by_farm_origin,t,0.7887015156683402
 USA,baseline,Sesame seed,289,2021,VNM,imports_by_farm_origin,t,5.179697483370983
 USA,baseline,Sesame seed,289,2021,ZWE,imports_by_farm_origin,t,0.0790835741966046
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,AUS,imports_reported,t,193.1
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,BEL,imports_reported,t,23.3
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,CAN,imports_reported,t,277.38
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,DNK,imports_reported,t,0.03
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,ESP,imports_reported,t,160.98
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,GBR,imports_reported,t,0.39
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,IND,imports_reported,t,0.18
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,IRL,imports_reported,t,0.11
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,ITA,imports_reported,t,0.35
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,NOR,imports_reported,t,0.01
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,NZL,imports_reported,t,235.87
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,URY,imports_reported,t,74.47
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,ZAF,imports_reported,t,125.6
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,ARG,imports_by_producer,t,0.37843989555728347
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,AUS,imports_by_producer,t,127.572325287124
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,BRA,imports_by_producer,t,8.301061798842165
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,CAN,imports_by_producer,t,180.45339311326615
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,CHE,imports_by_producer,t,1.8627792999350463
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,CHL,imports_by_producer,t,0.7075170993326059
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,EGY,imports_by_producer,t,0.007836724680825453
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,GBR,imports_by_producer,t,4.694729605555531
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,GEO,imports_by_producer,t,0.001081926360447038
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,IND,imports_by_producer,t,0.05833466231446449
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,KAZ,imports_by_producer,t,0.0020886089714782603
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,KEN,imports_by_producer,t,0.0774338070650987
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,LSO,imports_by_producer,t,7.994083098752152
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,MAR,imports_by_producer,t,0.9198494108427844
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,MKD,imports_by_producer,t,0.02704814679645714
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,NAM,imports_by_producer,t,0.018631324901209313
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,NOR,imports_by_producer,t,0.22607085912756814
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,NZL,imports_by_producer,t,155.05504957976794
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,PER,imports_by_producer,t,3.5366870593982798
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,RUS,imports_by_producer,t,0.4587297072746432
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,SRB,imports_by_producer,t,0.594460492849805
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,TUN,imports_by_producer,t,5.3487888914589785
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,TUR,imports_by_producer,t,0.04725948706879905
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,URY,imports_by_producer,t,33.91707089705748
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,ZAF,imports_by_producer,t,70.4567795149048
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,ARG,imports_by_farm_origin,t,0.37843989555728347
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,AUS,imports_by_farm_origin,t,127.572325287124
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,BRA,imports_by_farm_origin,t,8.301061798842165
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,CAN,imports_by_farm_origin,t,180.45339311326615
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,CHE,imports_by_farm_origin,t,1.8627792999350463
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,CHL,imports_by_farm_origin,t,0.7075170993326059
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,EGY,imports_by_farm_origin,t,0.007836724680825453
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,GBR,imports_by_farm_origin,t,4.694729605555531
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,GEO,imports_by_farm_origin,t,0.001081926360447038
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,IND,imports_by_farm_origin,t,0.05833466231446449
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,KAZ,imports_by_farm_origin,t,0.0020886089714782603
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,KEN,imports_by_farm_origin,t,0.0774338070650987
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,LSO,imports_by_farm_origin,t,7.994083098752152
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,MAR,imports_by_farm_origin,t,0.9198494108427844
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,MKD,imports_by_farm_origin,t,0.02704814679645714
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,NAM,imports_by_farm_origin,t,0.018631324901209313
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,NOR,imports_by_farm_origin,t,0.22607085912756814
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,NZL,imports_by_farm_origin,t,155.05504957976794
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,PER,imports_by_farm_origin,t,3.5366870593982798
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,RUS,imports_by_farm_origin,t,0.4587297072746432
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,SRB,imports_by_farm_origin,t,0.594460492849805
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,TUN,imports_by_farm_origin,t,5.3487888914589785
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,TUR,imports_by_farm_origin,t,0.04725948706879905
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,URY,imports_by_farm_origin,t,33.91707089705748
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2021,ZAF,imports_by_farm_origin,t,70.4567795149048
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2021,CHN,imports_reported,t,2.43
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2021,GBR,imports_reported,t,0.01
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2021,JPN,imports_reported,t,0.01
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2021,SWE,imports_reported,t,0.03
-USA,baseline,"Sisal, raw",789,2021,KEN,imports_reported,t,0.2
-USA,baseline,"Sisal, raw",789,2021,KEN,imports_by_producer,t,0.2
-USA,baseline,"Sisal, raw",789,2021,KEN,imports_by_farm_origin,t,0.2
 USA,baseline,Skim milk and whey powder,898,2021,ARE,imports_reported,t,60.82
 USA,baseline,Skim milk and whey powder,898,2021,AUS,imports_reported,t,6.25
 USA,baseline,Skim milk and whey powder,898,2021,AUT,imports_reported,t,21.95
@@ -30317,55 +29963,6 @@ USA,baseline,Triticale,97,2021,CAN,imports_by_producer,t,4713.430159779987
 USA,baseline,Triticale,97,2021,FRA,imports_by_producer,t,0.009705210550615247
 USA,baseline,Triticale,97,2021,CAN,imports_by_farm_origin,t,4713.430159779987
 USA,baseline,Triticale,97,2021,FRA,imports_by_farm_origin,t,0.009705210550615247
-USA,baseline,"True hemp, raw or retted",777,2021,ARE,imports_reported,t,0.03
-USA,baseline,"True hemp, raw or retted",777,2021,AUS,imports_reported,t,12.78
-USA,baseline,"True hemp, raw or retted",777,2021,BEL,imports_reported,t,108.89
-USA,baseline,"True hemp, raw or retted",777,2021,CAN,imports_reported,t,96.0
-USA,baseline,"True hemp, raw or retted",777,2021,CHE,imports_reported,t,0.04
-USA,baseline,"True hemp, raw or retted",777,2021,CHN,imports_reported,t,0.55
-USA,baseline,"True hemp, raw or retted",777,2021,DEU,imports_reported,t,6.19
-USA,baseline,"True hemp, raw or retted",777,2021,DNK,imports_reported,t,0.01
-USA,baseline,"True hemp, raw or retted",777,2021,ESP,imports_reported,t,0.01
-USA,baseline,"True hemp, raw or retted",777,2021,FRA,imports_reported,t,0.01
-USA,baseline,"True hemp, raw or retted",777,2021,GBR,imports_reported,t,2.59
-USA,baseline,"True hemp, raw or retted",777,2021,HRV,imports_reported,t,0.01
-USA,baseline,"True hemp, raw or retted",777,2021,IND,imports_reported,t,0.11
-USA,baseline,"True hemp, raw or retted",777,2021,ITA,imports_reported,t,0.01
-USA,baseline,"True hemp, raw or retted",777,2021,LTU,imports_reported,t,0.09
-USA,baseline,"True hemp, raw or retted",777,2021,NLD,imports_reported,t,589.0
-USA,baseline,"True hemp, raw or retted",777,2021,NPL,imports_reported,t,2.07
-USA,baseline,"True hemp, raw or retted",777,2021,PRT,imports_reported,t,0.01
-USA,baseline,"True hemp, raw or retted",777,2021,ROU,imports_reported,t,0.32
-USA,baseline,"True hemp, raw or retted",777,2021,SWE,imports_reported,t,0.09
-USA,baseline,"True hemp, raw or retted",777,2021,TUR,imports_reported,t,0.02
-USA,baseline,"True hemp, raw or retted",777,2021,AUT,imports_by_producer,t,3.033588877111823
-USA,baseline,"True hemp, raw or retted",777,2021,BGR,imports_by_producer,t,0.1380035858381729
-USA,baseline,"True hemp, raw or retted",777,2021,CHN,imports_by_producer,t,0.9234370845090225
-USA,baseline,"True hemp, raw or retted",777,2021,CZE,imports_by_producer,t,0.08878341537092102
-USA,baseline,"True hemp, raw or retted",777,2021,ESP,imports_by_producer,t,0.06676313798485466
-USA,baseline,"True hemp, raw or retted",777,2021,FRA,imports_by_producer,t,35.78698576589037
-USA,baseline,"True hemp, raw or retted",777,2021,GRC,imports_by_producer,t,0.048403392666800264
-USA,baseline,"True hemp, raw or retted",777,2021,ITA,imports_by_producer,t,0.8267228923144532
-USA,baseline,"True hemp, raw or retted",777,2021,LTU,imports_by_producer,t,19.892847461248618
-USA,baseline,"True hemp, raw or retted",777,2021,NLD,imports_by_producer,t,618.3972810963961
-USA,baseline,"True hemp, raw or retted",777,2021,POL,imports_by_producer,t,4.236717495369711
-USA,baseline,"True hemp, raw or retted",777,2021,ROU,imports_by_producer,t,30.453738620974004
-USA,baseline,"True hemp, raw or retted",777,2021,RUS,imports_by_producer,t,0.7669520122334812
-USA,baseline,"True hemp, raw or retted",777,2021,UKR,imports_by_producer,t,1.3510900992167845
-USA,baseline,"True hemp, raw or retted",777,2021,AUT,imports_by_farm_origin,t,3.033588877111823
-USA,baseline,"True hemp, raw or retted",777,2021,BGR,imports_by_farm_origin,t,0.1380035858381729
-USA,baseline,"True hemp, raw or retted",777,2021,CHN,imports_by_farm_origin,t,0.9234370845090225
-USA,baseline,"True hemp, raw or retted",777,2021,CZE,imports_by_farm_origin,t,0.08878341537092102
-USA,baseline,"True hemp, raw or retted",777,2021,ESP,imports_by_farm_origin,t,0.06676313798485466
-USA,baseline,"True hemp, raw or retted",777,2021,FRA,imports_by_farm_origin,t,35.78698576589037
-USA,baseline,"True hemp, raw or retted",777,2021,GRC,imports_by_farm_origin,t,0.048403392666800264
-USA,baseline,"True hemp, raw or retted",777,2021,ITA,imports_by_farm_origin,t,0.8267228923144532
-USA,baseline,"True hemp, raw or retted",777,2021,LTU,imports_by_farm_origin,t,19.892847461248618
-USA,baseline,"True hemp, raw or retted",777,2021,NLD,imports_by_farm_origin,t,618.3972810963961
-USA,baseline,"True hemp, raw or retted",777,2021,POL,imports_by_farm_origin,t,4.236717495369711
-USA,baseline,"True hemp, raw or retted",777,2021,ROU,imports_by_farm_origin,t,30.453738620974004
-USA,baseline,"True hemp, raw or retted",777,2021,RUS,imports_by_farm_origin,t,0.7669520122334812
-USA,baseline,"True hemp, raw or retted",777,2021,UKR,imports_by_farm_origin,t,1.3510900992167845
 USA,baseline,"Uncooked pasta, not stuffed or otherwise prepared",18,2021,AGO,imports_reported,t,0.02
 USA,baseline,"Uncooked pasta, not stuffed or otherwise prepared",18,2021,ARE,imports_reported,t,230.15
 USA,baseline,"Uncooked pasta, not stuffed or otherwise prepared",18,2021,ARM,imports_reported,t,9.78
@@ -30925,202 +30522,6 @@ USA,baseline,"Undenatured ethyl alcohol of an alcoholic strength by volume of le
 USA,baseline,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",634,2021,ZAF,imports_by_farm_origin,t,2301.8107897981
 USA,baseline,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",634,2021,ZMB,imports_by_farm_origin,t,1.5322532364459893
 USA,baseline,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",634,2021,ZWE,imports_by_farm_origin,t,0.09367154986958774
-USA,baseline,Unmanufactured tobacco,826,2021,ARE,imports_reported,t,99.88
-USA,baseline,Unmanufactured tobacco,826,2021,ARG,imports_reported,t,3142.97
-USA,baseline,Unmanufactured tobacco,826,2021,BEL,imports_reported,t,304.4
-USA,baseline,Unmanufactured tobacco,826,2021,BGR,imports_reported,t,2242.24
-USA,baseline,Unmanufactured tobacco,826,2021,BHS,imports_reported,t,0.23
-USA,baseline,Unmanufactured tobacco,826,2021,BRA,imports_reported,t,42726.46
-USA,baseline,Unmanufactured tobacco,826,2021,CAN,imports_reported,t,16447.87
-USA,baseline,Unmanufactured tobacco,826,2021,CHE,imports_reported,t,32.82
-USA,baseline,Unmanufactured tobacco,826,2021,CHL,imports_reported,t,0.07
-USA,baseline,Unmanufactured tobacco,826,2021,CMR,imports_reported,t,30.67
-USA,baseline,Unmanufactured tobacco,826,2021,COL,imports_reported,t,59.65
-USA,baseline,Unmanufactured tobacco,826,2021,DEU,imports_reported,t,58.43
-USA,baseline,Unmanufactured tobacco,826,2021,DNK,imports_reported,t,2.72
-USA,baseline,Unmanufactured tobacco,826,2021,DOM,imports_reported,t,7200.11
-USA,baseline,Unmanufactured tobacco,826,2021,ECU,imports_reported,t,0.97
-USA,baseline,Unmanufactured tobacco,826,2021,ESP,imports_reported,t,188.62
-USA,baseline,Unmanufactured tobacco,826,2021,FRA,imports_reported,t,0.01
-USA,baseline,Unmanufactured tobacco,826,2021,GBR,imports_reported,t,0.08
-USA,baseline,Unmanufactured tobacco,826,2021,GRC,imports_reported,t,2860.34
-USA,baseline,Unmanufactured tobacco,826,2021,GTM,imports_reported,t,8426.59
-USA,baseline,Unmanufactured tobacco,826,2021,HND,imports_reported,t,269.25
-USA,baseline,Unmanufactured tobacco,826,2021,HRV,imports_reported,t,6.3
-USA,baseline,Unmanufactured tobacco,826,2021,IDN,imports_reported,t,2782.91
-USA,baseline,Unmanufactured tobacco,826,2021,IND,imports_reported,t,4749.52
-USA,baseline,Unmanufactured tobacco,826,2021,IRL,imports_reported,t,0.01
-USA,baseline,Unmanufactured tobacco,826,2021,ITA,imports_reported,t,653.59
-USA,baseline,Unmanufactured tobacco,826,2021,JAM,imports_reported,t,0.01
-USA,baseline,Unmanufactured tobacco,826,2021,KEN,imports_reported,t,237.6
-USA,baseline,Unmanufactured tobacco,826,2021,KGZ,imports_reported,t,0.01
-USA,baseline,Unmanufactured tobacco,826,2021,LKA,imports_reported,t,225.93
-USA,baseline,Unmanufactured tobacco,826,2021,MEX,imports_reported,t,267.09
-USA,baseline,Unmanufactured tobacco,826,2021,MKD,imports_reported,t,2789.7
-USA,baseline,Unmanufactured tobacco,826,2021,MMR,imports_reported,t,0.96
-USA,baseline,Unmanufactured tobacco,826,2021,MOZ,imports_reported,t,600.99
-USA,baseline,Unmanufactured tobacco,826,2021,MWI,imports_reported,t,5027.0
-USA,baseline,Unmanufactured tobacco,826,2021,NIC,imports_reported,t,96.07
-USA,baseline,Unmanufactured tobacco,826,2021,NLD,imports_reported,t,41.64
-USA,baseline,Unmanufactured tobacco,826,2021,PHL,imports_reported,t,4620.77
-USA,baseline,Unmanufactured tobacco,826,2021,POL,imports_reported,t,2.04
-USA,baseline,Unmanufactured tobacco,826,2021,PRY,imports_reported,t,574.75
-USA,baseline,Unmanufactured tobacco,826,2021,PSE,imports_reported,t,353.63
-USA,baseline,Unmanufactured tobacco,826,2021,SGP,imports_reported,t,59.13
-USA,baseline,Unmanufactured tobacco,826,2021,SLV,imports_reported,t,0.01
-USA,baseline,Unmanufactured tobacco,826,2021,SVN,imports_reported,t,1.05
-USA,baseline,Unmanufactured tobacco,826,2021,THA,imports_reported,t,428.12
-USA,baseline,Unmanufactured tobacco,826,2021,TUR,imports_reported,t,13700.45
-USA,baseline,Unmanufactured tobacco,826,2021,TZA,imports_reported,t,423.48
-USA,baseline,Unmanufactured tobacco,826,2021,UGA,imports_reported,t,195.57
-USA,baseline,Unmanufactured tobacco,826,2021,ZAF,imports_reported,t,186.36
-USA,baseline,Unmanufactured tobacco,826,2021,ZWE,imports_reported,t,1792.23
-USA,baseline,Unmanufactured tobacco,826,2021,ARE,imports_by_producer,t,0.3612007443354931
-USA,baseline,Unmanufactured tobacco,826,2021,ARG,imports_by_producer,t,2347.1541391174474
-USA,baseline,Unmanufactured tobacco,826,2021,AZE,imports_by_producer,t,3.51477289180358
-USA,baseline,Unmanufactured tobacco,826,2021,BGR,imports_by_producer,t,370.1984601490677
-USA,baseline,Unmanufactured tobacco,826,2021,BIH,imports_by_producer,t,10.846417935685693
-USA,baseline,Unmanufactured tobacco,826,2021,BRA,imports_by_producer,t,32900.52617508999
-USA,baseline,Unmanufactured tobacco,826,2021,CAN,imports_by_producer,t,8756.62129288782
-USA,baseline,Unmanufactured tobacco,826,2021,CHE,imports_by_producer,t,0.5260049901987676
-USA,baseline,Unmanufactured tobacco,826,2021,CHL,imports_by_producer,t,0.2396966678104871
-USA,baseline,Unmanufactured tobacco,826,2021,CHN,imports_by_producer,t,1266.4899492047773
-USA,baseline,Unmanufactured tobacco,826,2021,CMR,imports_by_producer,t,21.80228818091621
-USA,baseline,Unmanufactured tobacco,826,2021,COD,imports_by_producer,t,9.36250265648394
-USA,baseline,Unmanufactured tobacco,826,2021,COL,imports_by_producer,t,55.61827882639104
-USA,baseline,Unmanufactured tobacco,826,2021,CRI,imports_by_producer,t,0.010186737253968589
-USA,baseline,Unmanufactured tobacco,826,2021,CUB,imports_by_producer,t,34.90239808904064
-USA,baseline,Unmanufactured tobacco,826,2021,DOM,imports_by_producer,t,1037.8335445458847
-USA,baseline,Unmanufactured tobacco,826,2021,ECU,imports_by_producer,t,296.15179465351247
-USA,baseline,Unmanufactured tobacco,826,2021,ESP,imports_by_producer,t,204.40446189870372
-USA,baseline,Unmanufactured tobacco,826,2021,FRA,imports_by_producer,t,1.731433427779517
-USA,baseline,Unmanufactured tobacco,826,2021,GRC,imports_by_producer,t,1115.869011246445
-USA,baseline,Unmanufactured tobacco,826,2021,GTM,imports_by_producer,t,5847.793872427187
-USA,baseline,Unmanufactured tobacco,826,2021,HND,imports_by_producer,t,148.52492816256196
-USA,baseline,Unmanufactured tobacco,826,2021,HRV,imports_by_producer,t,46.82364564922094
-USA,baseline,Unmanufactured tobacco,826,2021,HUN,imports_by_producer,t,0.7287281507405318
-USA,baseline,Unmanufactured tobacco,826,2021,IDN,imports_by_producer,t,1846.4243311396422
-USA,baseline,Unmanufactured tobacco,826,2021,IND,imports_by_producer,t,5150.891295133302
-USA,baseline,Unmanufactured tobacco,826,2021,IRN,imports_by_producer,t,6.710094608915741
-USA,baseline,Unmanufactured tobacco,826,2021,ITA,imports_by_producer,t,457.22727883546355
-USA,baseline,Unmanufactured tobacco,826,2021,JAM,imports_by_producer,t,0.0067796861618777396
-USA,baseline,Unmanufactured tobacco,826,2021,JPN,imports_by_producer,t,20.497649964434068
-USA,baseline,Unmanufactured tobacco,826,2021,KAZ,imports_by_producer,t,0.16258454893863347
-USA,baseline,Unmanufactured tobacco,826,2021,KEN,imports_by_producer,t,100.55466119956415
-USA,baseline,Unmanufactured tobacco,826,2021,KGZ,imports_by_producer,t,2.469689785547371
-USA,baseline,Unmanufactured tobacco,826,2021,KHM,imports_by_producer,t,0.49964353236138626
-USA,baseline,Unmanufactured tobacco,826,2021,KOR,imports_by_producer,t,7.4437533698431695
-USA,baseline,Unmanufactured tobacco,826,2021,LAO,imports_by_producer,t,0.27618409284307555
-USA,baseline,Unmanufactured tobacco,826,2021,LBN,imports_by_producer,t,243.70582799874876
-USA,baseline,Unmanufactured tobacco,826,2021,LKA,imports_by_producer,t,118.24632338541844
-USA,baseline,Unmanufactured tobacco,826,2021,MAR,imports_by_producer,t,0.0024314595247603957
-USA,baseline,Unmanufactured tobacco,826,2021,MDA,imports_by_producer,t,0.05406681173733549
-USA,baseline,Unmanufactured tobacco,826,2021,MEX,imports_by_producer,t,89.49262325712897
-USA,baseline,Unmanufactured tobacco,826,2021,MKD,imports_by_producer,t,2492.642623085492
-USA,baseline,Unmanufactured tobacco,826,2021,MMR,imports_by_producer,t,8.10630981623174
-USA,baseline,Unmanufactured tobacco,826,2021,MNE,imports_by_producer,t,0.014782509463936125
-USA,baseline,Unmanufactured tobacco,826,2021,MOZ,imports_by_producer,t,1189.243909742054
-USA,baseline,Unmanufactured tobacco,826,2021,MWI,imports_by_producer,t,3479.4934610596624
-USA,baseline,Unmanufactured tobacco,826,2021,NIC,imports_by_producer,t,74.74596490676106
-USA,baseline,Unmanufactured tobacco,826,2021,NPL,imports_by_producer,t,0.0035081497918757463
-USA,baseline,Unmanufactured tobacco,826,2021,OMN,imports_by_producer,t,0.061927644607221145
-USA,baseline,Unmanufactured tobacco,826,2021,PAK,imports_by_producer,t,138.87291755220295
-USA,baseline,Unmanufactured tobacco,826,2021,PAN,imports_by_producer,t,2.685583198305315
-USA,baseline,Unmanufactured tobacco,826,2021,PER,imports_by_producer,t,3.493236324744729
-USA,baseline,Unmanufactured tobacco,826,2021,PHL,imports_by_producer,t,2215.883643071383
-USA,baseline,Unmanufactured tobacco,826,2021,POL,imports_by_producer,t,59.08005384166904
-USA,baseline,Unmanufactured tobacco,826,2021,PRY,imports_by_producer,t,112.9425519612991
-USA,baseline,Unmanufactured tobacco,826,2021,PSE,imports_by_producer,t,245.60873183081574
-USA,baseline,Unmanufactured tobacco,826,2021,ROU,imports_by_producer,t,1.0057247575499173
-USA,baseline,Unmanufactured tobacco,826,2021,SLV,imports_by_producer,t,0.0053776136678577975
-USA,baseline,Unmanufactured tobacco,826,2021,SRB,imports_by_producer,t,70.24305853598553
-USA,baseline,Unmanufactured tobacco,826,2021,THA,imports_by_producer,t,440.85493705096343
-USA,baseline,Unmanufactured tobacco,826,2021,TJK,imports_by_producer,t,0.009443085066982314
-USA,baseline,Unmanufactured tobacco,826,2021,TUN,imports_by_producer,t,0.23828163041394967
-USA,baseline,Unmanufactured tobacco,826,2021,TUR,imports_by_producer,t,6087.591575409357
-USA,baseline,Unmanufactured tobacco,826,2021,TWN,imports_by_producer,t,0.161802510278889
-USA,baseline,Unmanufactured tobacco,826,2021,TZA,imports_by_producer,t,477.5483418062051
-USA,baseline,Unmanufactured tobacco,826,2021,UGA,imports_by_producer,t,199.7796024225046
-USA,baseline,Unmanufactured tobacco,826,2021,UKR,imports_by_producer,t,0.22109512652736665
-USA,baseline,Unmanufactured tobacco,826,2021,URY,imports_by_producer,t,12.12264090977309
-USA,baseline,Unmanufactured tobacco,826,2021,UZB,imports_by_producer,t,0.38609398212465457
-USA,baseline,Unmanufactured tobacco,826,2021,VNM,imports_by_producer,t,4.549253036463561
-USA,baseline,Unmanufactured tobacco,826,2021,ZAF,imports_by_producer,t,23.56115402587367
-USA,baseline,Unmanufactured tobacco,826,2021,ZMB,imports_by_producer,t,301.82395572285577
-USA,baseline,Unmanufactured tobacco,826,2021,ZWE,imports_by_producer,t,1897.0153377884048
-USA,baseline,Unmanufactured tobacco,826,2021,ARE,imports_by_farm_origin,t,0.3612007443354931
-USA,baseline,Unmanufactured tobacco,826,2021,ARG,imports_by_farm_origin,t,2347.1541391174474
-USA,baseline,Unmanufactured tobacco,826,2021,AZE,imports_by_farm_origin,t,3.51477289180358
-USA,baseline,Unmanufactured tobacco,826,2021,BGR,imports_by_farm_origin,t,370.1984601490677
-USA,baseline,Unmanufactured tobacco,826,2021,BIH,imports_by_farm_origin,t,10.846417935685693
-USA,baseline,Unmanufactured tobacco,826,2021,BRA,imports_by_farm_origin,t,32900.52617508999
-USA,baseline,Unmanufactured tobacco,826,2021,CAN,imports_by_farm_origin,t,8756.62129288782
-USA,baseline,Unmanufactured tobacco,826,2021,CHE,imports_by_farm_origin,t,0.5260049901987676
-USA,baseline,Unmanufactured tobacco,826,2021,CHL,imports_by_farm_origin,t,0.2396966678104871
-USA,baseline,Unmanufactured tobacco,826,2021,CHN,imports_by_farm_origin,t,1266.4899492047773
-USA,baseline,Unmanufactured tobacco,826,2021,CMR,imports_by_farm_origin,t,21.80228818091621
-USA,baseline,Unmanufactured tobacco,826,2021,COD,imports_by_farm_origin,t,9.36250265648394
-USA,baseline,Unmanufactured tobacco,826,2021,COL,imports_by_farm_origin,t,55.61827882639104
-USA,baseline,Unmanufactured tobacco,826,2021,CRI,imports_by_farm_origin,t,0.010186737253968589
-USA,baseline,Unmanufactured tobacco,826,2021,CUB,imports_by_farm_origin,t,34.90239808904064
-USA,baseline,Unmanufactured tobacco,826,2021,DOM,imports_by_farm_origin,t,1037.8335445458847
-USA,baseline,Unmanufactured tobacco,826,2021,ECU,imports_by_farm_origin,t,296.15179465351247
-USA,baseline,Unmanufactured tobacco,826,2021,ESP,imports_by_farm_origin,t,204.40446189870372
-USA,baseline,Unmanufactured tobacco,826,2021,FRA,imports_by_farm_origin,t,1.731433427779517
-USA,baseline,Unmanufactured tobacco,826,2021,GRC,imports_by_farm_origin,t,1115.869011246445
-USA,baseline,Unmanufactured tobacco,826,2021,GTM,imports_by_farm_origin,t,5847.793872427187
-USA,baseline,Unmanufactured tobacco,826,2021,HND,imports_by_farm_origin,t,148.52492816256196
-USA,baseline,Unmanufactured tobacco,826,2021,HRV,imports_by_farm_origin,t,46.82364564922094
-USA,baseline,Unmanufactured tobacco,826,2021,HUN,imports_by_farm_origin,t,0.7287281507405318
-USA,baseline,Unmanufactured tobacco,826,2021,IDN,imports_by_farm_origin,t,1846.4243311396422
-USA,baseline,Unmanufactured tobacco,826,2021,IND,imports_by_farm_origin,t,5150.891295133302
-USA,baseline,Unmanufactured tobacco,826,2021,IRN,imports_by_farm_origin,t,6.710094608915741
-USA,baseline,Unmanufactured tobacco,826,2021,ITA,imports_by_farm_origin,t,457.22727883546355
-USA,baseline,Unmanufactured tobacco,826,2021,JAM,imports_by_farm_origin,t,0.0067796861618777396
-USA,baseline,Unmanufactured tobacco,826,2021,JPN,imports_by_farm_origin,t,20.497649964434068
-USA,baseline,Unmanufactured tobacco,826,2021,KAZ,imports_by_farm_origin,t,0.16258454893863347
-USA,baseline,Unmanufactured tobacco,826,2021,KEN,imports_by_farm_origin,t,100.55466119956415
-USA,baseline,Unmanufactured tobacco,826,2021,KGZ,imports_by_farm_origin,t,2.469689785547371
-USA,baseline,Unmanufactured tobacco,826,2021,KHM,imports_by_farm_origin,t,0.49964353236138626
-USA,baseline,Unmanufactured tobacco,826,2021,KOR,imports_by_farm_origin,t,7.4437533698431695
-USA,baseline,Unmanufactured tobacco,826,2021,LAO,imports_by_farm_origin,t,0.27618409284307555
-USA,baseline,Unmanufactured tobacco,826,2021,LBN,imports_by_farm_origin,t,243.70582799874876
-USA,baseline,Unmanufactured tobacco,826,2021,LKA,imports_by_farm_origin,t,118.24632338541844
-USA,baseline,Unmanufactured tobacco,826,2021,MAR,imports_by_farm_origin,t,0.0024314595247603957
-USA,baseline,Unmanufactured tobacco,826,2021,MDA,imports_by_farm_origin,t,0.05406681173733549
-USA,baseline,Unmanufactured tobacco,826,2021,MEX,imports_by_farm_origin,t,89.49262325712897
-USA,baseline,Unmanufactured tobacco,826,2021,MKD,imports_by_farm_origin,t,2492.642623085492
-USA,baseline,Unmanufactured tobacco,826,2021,MMR,imports_by_farm_origin,t,8.10630981623174
-USA,baseline,Unmanufactured tobacco,826,2021,MNE,imports_by_farm_origin,t,0.014782509463936125
-USA,baseline,Unmanufactured tobacco,826,2021,MOZ,imports_by_farm_origin,t,1189.243909742054
-USA,baseline,Unmanufactured tobacco,826,2021,MWI,imports_by_farm_origin,t,3479.4934610596624
-USA,baseline,Unmanufactured tobacco,826,2021,NIC,imports_by_farm_origin,t,74.74596490676106
-USA,baseline,Unmanufactured tobacco,826,2021,NPL,imports_by_farm_origin,t,0.0035081497918757463
-USA,baseline,Unmanufactured tobacco,826,2021,OMN,imports_by_farm_origin,t,0.061927644607221145
-USA,baseline,Unmanufactured tobacco,826,2021,PAK,imports_by_farm_origin,t,138.87291755220295
-USA,baseline,Unmanufactured tobacco,826,2021,PAN,imports_by_farm_origin,t,2.685583198305315
-USA,baseline,Unmanufactured tobacco,826,2021,PER,imports_by_farm_origin,t,3.493236324744729
-USA,baseline,Unmanufactured tobacco,826,2021,PHL,imports_by_farm_origin,t,2215.883643071383
-USA,baseline,Unmanufactured tobacco,826,2021,POL,imports_by_farm_origin,t,59.08005384166904
-USA,baseline,Unmanufactured tobacco,826,2021,PRY,imports_by_farm_origin,t,112.9425519612991
-USA,baseline,Unmanufactured tobacco,826,2021,PSE,imports_by_farm_origin,t,245.60873183081574
-USA,baseline,Unmanufactured tobacco,826,2021,ROU,imports_by_farm_origin,t,1.0057247575499173
-USA,baseline,Unmanufactured tobacco,826,2021,SLV,imports_by_farm_origin,t,0.0053776136678577975
-USA,baseline,Unmanufactured tobacco,826,2021,SRB,imports_by_farm_origin,t,70.24305853598553
-USA,baseline,Unmanufactured tobacco,826,2021,THA,imports_by_farm_origin,t,440.85493705096343
-USA,baseline,Unmanufactured tobacco,826,2021,TJK,imports_by_farm_origin,t,0.009443085066982314
-USA,baseline,Unmanufactured tobacco,826,2021,TUN,imports_by_farm_origin,t,0.23828163041394967
-USA,baseline,Unmanufactured tobacco,826,2021,TUR,imports_by_farm_origin,t,6087.591575409357
-USA,baseline,Unmanufactured tobacco,826,2021,TWN,imports_by_farm_origin,t,0.161802510278889
-USA,baseline,Unmanufactured tobacco,826,2021,TZA,imports_by_farm_origin,t,477.5483418062051
-USA,baseline,Unmanufactured tobacco,826,2021,UGA,imports_by_farm_origin,t,199.7796024225046
-USA,baseline,Unmanufactured tobacco,826,2021,UKR,imports_by_farm_origin,t,0.22109512652736665
-USA,baseline,Unmanufactured tobacco,826,2021,URY,imports_by_farm_origin,t,12.12264090977309
-USA,baseline,Unmanufactured tobacco,826,2021,UZB,imports_by_farm_origin,t,0.38609398212465457
-USA,baseline,Unmanufactured tobacco,826,2021,VNM,imports_by_farm_origin,t,4.549253036463561
-USA,baseline,Unmanufactured tobacco,826,2021,ZAF,imports_by_farm_origin,t,23.56115402587367
-USA,baseline,Unmanufactured tobacco,826,2021,ZMB,imports_by_farm_origin,t,301.82395572285577
-USA,baseline,Unmanufactured tobacco,826,2021,ZWE,imports_by_farm_origin,t,1897.0153377884048
 USA,baseline,"Vanilla, raw",692,2021,AUS,imports_reported,t,15.13
 USA,baseline,"Vanilla, raw",692,2021,BEL,imports_reported,t,10.9
 USA,baseline,"Vanilla, raw",692,2021,CAN,imports_reported,t,251.29
@@ -34531,10 +33932,6 @@ USA,baseline,hydrogenated oils and fats,1275,2021,ZAF,imports_by_farm_origin,t,6
 USA,baseline,hydrogenated oils and fats,1275,2021,ZMB,imports_by_farm_origin,t,0.37105014715517354
 USA,baseline,hydrogenated oils and fats,1275,2021,ZWE,imports_by_farm_origin,t,0.24687488689072984
 USA,baseline,hydrogenated oils and fats,1275,2021,untraced,imports_by_farm_origin,t,15.93540317608559
-USA,baseline,"Abaca, manila hemp, raw",809,2022,JPN,imports_reported,t,0.02
-USA,baseline,"Abaca, manila hemp, raw",809,2022,PHL,imports_reported,t,400.05
-USA,baseline,"Abaca, manila hemp, raw",809,2022,PHL,imports_by_producer,t,226.91794535657053
-USA,baseline,"Abaca, manila hemp, raw",809,2022,PHL,imports_by_farm_origin,t,226.91794535657053
 USA,baseline,"Almonds, in shell",221,2022,ARE,imports_reported,t,1698.07
 USA,baseline,"Almonds, in shell",221,2022,BOL,imports_reported,t,16.6
 USA,baseline,"Almonds, in shell",221,2022,GBR,imports_reported,t,0.03
@@ -36500,57 +35897,6 @@ USA,baseline,"Beer of barley, malted",51,2022,ZAF,imports_by_farm_origin,t,29.45
 USA,baseline,"Beer of barley, malted",51,2022,ZMB,imports_by_farm_origin,t,0.0031244436935249907
 USA,baseline,"Beer of barley, malted",51,2022,ZWE,imports_by_farm_origin,t,0.0630648424590015
 USA,baseline,"Beer of barley, malted",51,2022,untraced,imports_by_farm_origin,t,25.95556870666036
-USA,baseline,Beeswax,1183,2022,AUT,imports_reported,t,0.01
-USA,baseline,Beeswax,1183,2022,BEL,imports_reported,t,0.01
-USA,baseline,Beeswax,1183,2022,BGR,imports_reported,t,0.09
-USA,baseline,Beeswax,1183,2022,BRA,imports_reported,t,1.62
-USA,baseline,Beeswax,1183,2022,CAN,imports_reported,t,199.66
-USA,baseline,Beeswax,1183,2022,CHN,imports_reported,t,1460.44
-USA,baseline,Beeswax,1183,2022,DEU,imports_reported,t,113.37
-USA,baseline,Beeswax,1183,2022,DNK,imports_reported,t,0.02
-USA,baseline,Beeswax,1183,2022,ETH,imports_reported,t,54.0
-USA,baseline,Beeswax,1183,2022,FIN,imports_reported,t,0.02
-USA,baseline,Beeswax,1183,2022,FRA,imports_reported,t,83.01
-USA,baseline,Beeswax,1183,2022,GBR,imports_reported,t,4.75
-USA,baseline,Beeswax,1183,2022,IND,imports_reported,t,38.77
-USA,baseline,Beeswax,1183,2022,ITA,imports_reported,t,0.05
-USA,baseline,Beeswax,1183,2022,JPN,imports_reported,t,1.2
-USA,baseline,Beeswax,1183,2022,KEN,imports_reported,t,191.7
-USA,baseline,Beeswax,1183,2022,KOR,imports_reported,t,0.24
-USA,baseline,Beeswax,1183,2022,NLD,imports_reported,t,16.35
-USA,baseline,Beeswax,1183,2022,NZL,imports_reported,t,0.09
-USA,baseline,Beeswax,1183,2022,PAK,imports_reported,t,3.05
-USA,baseline,Beeswax,1183,2022,SEN,imports_reported,t,36.85
-USA,baseline,Beeswax,1183,2022,SWE,imports_reported,t,0.01
-USA,baseline,Beeswax,1183,2022,TGO,imports_reported,t,256.62
-USA,baseline,Beeswax,1183,2022,THA,imports_reported,t,0.1
-USA,baseline,Beeswax,1183,2022,TUR,imports_reported,t,0.07
-USA,baseline,Beeswax,1183,2022,VNM,imports_reported,t,495.72
-USA,baseline,Beeswax,1183,2022,ZAF,imports_reported,t,0.13
-USA,baseline,Beeswax,1183,2022,BRA,imports_by_producer,t,0.23192401582413183
-USA,baseline,Beeswax,1183,2022,CAF,imports_by_producer,t,1.2854358185857993
-USA,baseline,Beeswax,1183,2022,ETH,imports_by_producer,t,7.84295496312319
-USA,baseline,Beeswax,1183,2022,IND,imports_by_producer,t,4.765936381732664
-USA,baseline,Beeswax,1183,2022,KEN,imports_by_producer,t,19.4007603674297
-USA,baseline,Beeswax,1183,2022,KOR,imports_by_producer,t,0.339310916470378
-USA,baseline,Beeswax,1183,2022,MDG,imports_by_producer,t,0.8759489418511941
-USA,baseline,Beeswax,1183,2022,NZL,imports_by_producer,t,0.06982937382815384
-USA,baseline,Beeswax,1183,2022,PAK,imports_by_producer,t,0.29177041624913047
-USA,baseline,Beeswax,1183,2022,SEN,imports_by_producer,t,4.313286407690496
-USA,baseline,Beeswax,1183,2022,TUR,imports_by_producer,t,0.09156080455352716
-USA,baseline,Beeswax,1183,2022,URY,imports_by_producer,t,0.2640524718577351
-USA,baseline,Beeswax,1183,2022,BRA,imports_by_farm_origin,t,0.23192401582413183
-USA,baseline,Beeswax,1183,2022,CAF,imports_by_farm_origin,t,1.2854358185857993
-USA,baseline,Beeswax,1183,2022,ETH,imports_by_farm_origin,t,7.84295496312319
-USA,baseline,Beeswax,1183,2022,IND,imports_by_farm_origin,t,4.765936381732664
-USA,baseline,Beeswax,1183,2022,KEN,imports_by_farm_origin,t,19.4007603674297
-USA,baseline,Beeswax,1183,2022,KOR,imports_by_farm_origin,t,0.339310916470378
-USA,baseline,Beeswax,1183,2022,MDG,imports_by_farm_origin,t,0.8759489418511941
-USA,baseline,Beeswax,1183,2022,NZL,imports_by_farm_origin,t,0.06982937382815384
-USA,baseline,Beeswax,1183,2022,PAK,imports_by_farm_origin,t,0.29177041624913047
-USA,baseline,Beeswax,1183,2022,SEN,imports_by_farm_origin,t,4.313286407690496
-USA,baseline,Beeswax,1183,2022,TUR,imports_by_farm_origin,t,0.09156080455352716
-USA,baseline,Beeswax,1183,2022,URY,imports_by_farm_origin,t,0.2640524718577351
 USA,baseline,Blueberries,552,2022,CAN,imports_reported,t,8373.4
 USA,baseline,Blueberries,552,2022,CHL,imports_reported,t,52882.57
 USA,baseline,Blueberries,552,2022,NZL,imports_reported,t,0.74
@@ -42439,21 +41785,6 @@ USA,baseline,"Coffee, green",656,2022,UGA,imports_by_farm_origin,t,17652.1332178
 USA,baseline,"Coffee, green",656,2022,VNM,imports_by_farm_origin,t,141815.68905589957
 USA,baseline,"Coffee, green",656,2022,ZMB,imports_by_farm_origin,t,1462.6701861085385
 USA,baseline,"Coffee, green",656,2022,ZWE,imports_by_farm_origin,t,0.027594507782637244
-USA,baseline,"Coir, raw",813,2022,BRA,imports_reported,t,0.04
-USA,baseline,"Coir, raw",813,2022,CAN,imports_reported,t,0.05
-USA,baseline,"Coir, raw",813,2022,CHN,imports_reported,t,0.62
-USA,baseline,"Coir, raw",813,2022,GBR,imports_reported,t,0.3
-USA,baseline,"Coir, raw",813,2022,IND,imports_reported,t,95886.9
-USA,baseline,"Coir, raw",813,2022,LKA,imports_reported,t,13.02
-USA,baseline,"Coir, raw",813,2022,NLD,imports_reported,t,0.44
-USA,baseline,"Coir, raw",813,2022,THA,imports_reported,t,39.01
-USA,baseline,"Coir, raw",813,2022,TZA,imports_reported,t,26.0
-USA,baseline,"Coir, raw",813,2022,IND,imports_by_producer,t,95877.72088702966
-USA,baseline,"Coir, raw",813,2022,LKA,imports_by_producer,t,13.02127357781479
-USA,baseline,"Coir, raw",813,2022,THA,imports_by_producer,t,39.0503614791686
-USA,baseline,"Coir, raw",813,2022,IND,imports_by_farm_origin,t,95877.72088702966
-USA,baseline,"Coir, raw",813,2022,LKA,imports_by_farm_origin,t,13.02127357781479
-USA,baseline,"Coir, raw",813,2022,THA,imports_by_farm_origin,t,39.0503614791686
 USA,baseline,"Communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products.",110,2022,ARG,imports_reported,t,10.24
 USA,baseline,"Communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products.",110,2022,ARM,imports_reported,t,4.11
 USA,baseline,"Communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products.",110,2022,AUS,imports_reported,t,37.83
@@ -42690,30 +42021,6 @@ USA,baseline,Copra,251,2022,TON,imports_by_farm_origin,t,1.0969664526540898e-08
 USA,baseline,Copra,251,2022,TZA,imports_by_farm_origin,t,1.5815751322283106e-07
 USA,baseline,Copra,251,2022,VNM,imports_by_farm_origin,t,8.619982688556288
 USA,baseline,Copra,251,2022,WSM,imports_by_farm_origin,t,3.216320653428805e-10
-USA,baseline,"Cotton lint, ginned",767,2022,ARE,imports_reported,t,0.19
-USA,baseline,"Cotton lint, ginned",767,2022,AUT,imports_reported,t,0.01
-USA,baseline,"Cotton lint, ginned",767,2022,BFA,imports_reported,t,19500.0
-USA,baseline,"Cotton lint, ginned",767,2022,BGR,imports_reported,t,0.02
-USA,baseline,"Cotton lint, ginned",767,2022,BRA,imports_reported,t,501.24
-USA,baseline,"Cotton lint, ginned",767,2022,DEU,imports_reported,t,45.14
-USA,baseline,"Cotton lint, ginned",767,2022,EGY,imports_reported,t,172.47
-USA,baseline,"Cotton lint, ginned",767,2022,ESP,imports_reported,t,0.11
-USA,baseline,"Cotton lint, ginned",767,2022,FRA,imports_reported,t,26.42
-USA,baseline,"Cotton lint, ginned",767,2022,GBR,imports_reported,t,0.48
-USA,baseline,"Cotton lint, ginned",767,2022,IDN,imports_reported,t,0.12
-USA,baseline,"Cotton lint, ginned",767,2022,IND,imports_reported,t,0.69
-USA,baseline,"Cotton lint, ginned",767,2022,IRL,imports_reported,t,0.01
-USA,baseline,"Cotton lint, ginned",767,2022,ITA,imports_reported,t,4.53
-USA,baseline,"Cotton lint, ginned",767,2022,KOR,imports_reported,t,0.01
-USA,baseline,"Cotton lint, ginned",767,2022,MRT,imports_reported,t,351.48
-USA,baseline,"Cotton lint, ginned",767,2022,NLD,imports_reported,t,0.02
-USA,baseline,"Cotton lint, ginned",767,2022,POL,imports_reported,t,0.01
-USA,baseline,"Cotton lint, ginned",767,2022,PRT,imports_reported,t,0.3
-USA,baseline,"Cotton lint, ginned",767,2022,SGP,imports_reported,t,0.06
-USA,baseline,"Cotton lint, ginned",767,2022,SWE,imports_reported,t,0.99
-USA,baseline,"Cotton lint, ginned",767,2022,THA,imports_reported,t,0.4
-USA,baseline,"Cotton lint, ginned",767,2022,TUR,imports_reported,t,215.66
-USA,baseline,"Cotton lint, ginned",767,2022,ZAF,imports_reported,t,0.23
 USA,baseline,Cotton seed,329,2022,AUS,imports_reported,t,26064.47
 USA,baseline,Cotton seed,329,2022,BRA,imports_reported,t,0.09
 USA,baseline,Cotton seed,329,2022,CRI,imports_reported,t,32.99
@@ -44239,12 +43546,6 @@ USA,baseline,"Figs, dried",570,2022,TUN,imports_by_farm_origin,t,0.3401587962585
 USA,baseline,"Figs, dried",570,2022,TUR,imports_by_farm_origin,t,12007.36579746316
 USA,baseline,"Figs, dried",570,2022,UZB,imports_by_farm_origin,t,0.0002952670513623912
 USA,baseline,"Figs, dried",570,2022,ZAF,imports_by_farm_origin,t,0.3883179619964262
-USA,baseline,"Flax, raw or retted",771,2022,BRA,imports_reported,t,0.02
-USA,baseline,"Flax, raw or retted",771,2022,CAN,imports_reported,t,0.19
-USA,baseline,"Flax, raw or retted",771,2022,ETH,imports_reported,t,0.13
-USA,baseline,"Flax, raw or retted",771,2022,FRA,imports_reported,t,0.01
-USA,baseline,"Flax, raw or retted",771,2022,GBR,imports_reported,t,0.14
-USA,baseline,"Flax, raw or retted",771,2022,ROU,imports_reported,t,0.15
 USA,baseline,Flour of cassava,126,2022,AGO,imports_reported,t,0.02
 USA,baseline,Flour of cassava,126,2022,BRA,imports_reported,t,7719.07
 USA,baseline,Flour of cassava,126,2022,CAN,imports_reported,t,48.17
@@ -48965,25 +48266,6 @@ USA,baseline,"Juice of pineapples, concentrated",580,2022,UGA,imports_by_farm_or
 USA,baseline,"Juice of pineapples, concentrated",580,2022,USA,imports_by_farm_origin,t,0.013202622770957564
 USA,baseline,"Juice of pineapples, concentrated",580,2022,VNM,imports_by_farm_origin,t,990.0346940702972
 USA,baseline,"Juice of pineapples, concentrated",580,2022,ZAF,imports_by_farm_origin,t,228.09025956195273
-USA,baseline,"Jute, raw or retted",780,2022,CAN,imports_reported,t,2.16
-USA,baseline,"Jute, raw or retted",780,2022,CHE,imports_reported,t,5.71
-USA,baseline,"Jute, raw or retted",780,2022,DEU,imports_reported,t,1.07
-USA,baseline,"Jute, raw or retted",780,2022,DNK,imports_reported,t,0.03
-USA,baseline,"Jute, raw or retted",780,2022,DOM,imports_reported,t,7.86
-USA,baseline,"Jute, raw or retted",780,2022,ESP,imports_reported,t,0.01
-USA,baseline,"Jute, raw or retted",780,2022,FRA,imports_reported,t,0.77
-USA,baseline,"Jute, raw or retted",780,2022,GBR,imports_reported,t,0.76
-USA,baseline,"Jute, raw or retted",780,2022,IDN,imports_reported,t,31.18
-USA,baseline,"Jute, raw or retted",780,2022,IND,imports_reported,t,51.06
-USA,baseline,"Jute, raw or retted",780,2022,ITA,imports_reported,t,0.08
-USA,baseline,"Jute, raw or retted",780,2022,KOR,imports_reported,t,8.4
-USA,baseline,"Jute, raw or retted",780,2022,LKA,imports_reported,t,23.84
-USA,baseline,"Jute, raw or retted",780,2022,NLD,imports_reported,t,0.62
-USA,baseline,"Jute, raw or retted",780,2022,PAK,imports_reported,t,4.0
-USA,baseline,"Jute, raw or retted",780,2022,PER,imports_reported,t,0.01
-USA,baseline,"Jute, raw or retted",780,2022,SWE,imports_reported,t,0.15
-USA,baseline,"Jute, raw or retted",780,2022,THA,imports_reported,t,0.04
-USA,baseline,"Jute, raw or retted",780,2022,TZA,imports_reported,t,147.0
 USA,baseline,Kiwi fruit,592,2022,BRA,imports_reported,t,0.18
 USA,baseline,Kiwi fruit,592,2022,CHL,imports_reported,t,20816.5
 USA,baseline,Kiwi fruit,592,2022,DOM,imports_reported,t,0.03
@@ -52229,77 +51511,6 @@ USA,baseline,Natural honey,1182,2022,UZB,imports_by_farm_origin,t,60.22835351869
 USA,baseline,Natural honey,1182,2022,VNM,imports_by_farm_origin,t,12323.383085051673
 USA,baseline,Natural honey,1182,2022,ZAF,imports_by_farm_origin,t,0.2348405507989429
 USA,baseline,Natural honey,1182,2022,ZMB,imports_by_farm_origin,t,318.68430227795693
-USA,baseline,Natural rubber in primary forms,836,2022,AUT,imports_reported,t,2.63
-USA,baseline,Natural rubber in primary forms,836,2022,BEL,imports_reported,t,0.16
-USA,baseline,Natural rubber in primary forms,836,2022,BRA,imports_reported,t,0.24
-USA,baseline,Natural rubber in primary forms,836,2022,CAN,imports_reported,t,51.5
-USA,baseline,Natural rubber in primary forms,836,2022,CHE,imports_reported,t,0.02
-USA,baseline,Natural rubber in primary forms,836,2022,CHN,imports_reported,t,0.05
-USA,baseline,Natural rubber in primary forms,836,2022,CMR,imports_reported,t,5108.48
-USA,baseline,Natural rubber in primary forms,836,2022,COL,imports_reported,t,5.22
-USA,baseline,Natural rubber in primary forms,836,2022,DEU,imports_reported,t,287.98
-USA,baseline,Natural rubber in primary forms,836,2022,DNK,imports_reported,t,17.86
-USA,baseline,Natural rubber in primary forms,836,2022,ESP,imports_reported,t,141.72
-USA,baseline,Natural rubber in primary forms,836,2022,FIN,imports_reported,t,0.1
-USA,baseline,Natural rubber in primary forms,836,2022,FRA,imports_reported,t,1.03
-USA,baseline,Natural rubber in primary forms,836,2022,GBR,imports_reported,t,15.62
-USA,baseline,Natural rubber in primary forms,836,2022,GTM,imports_reported,t,9749.62
-USA,baseline,Natural rubber in primary forms,836,2022,IDN,imports_reported,t,0.29
-USA,baseline,Natural rubber in primary forms,836,2022,IND,imports_reported,t,33.54
-USA,baseline,Natural rubber in primary forms,836,2022,ITA,imports_reported,t,2.99
-USA,baseline,Natural rubber in primary forms,836,2022,JPN,imports_reported,t,0.05
-USA,baseline,Natural rubber in primary forms,836,2022,KOR,imports_reported,t,0.24
-USA,baseline,Natural rubber in primary forms,836,2022,LKA,imports_reported,t,21.5
-USA,baseline,Natural rubber in primary forms,836,2022,MEX,imports_reported,t,2088.86
-USA,baseline,Natural rubber in primary forms,836,2022,MYS,imports_reported,t,59.17
-USA,baseline,Natural rubber in primary forms,836,2022,NLD,imports_reported,t,4.1
-USA,baseline,Natural rubber in primary forms,836,2022,NOR,imports_reported,t,0.08
-USA,baseline,Natural rubber in primary forms,836,2022,SGP,imports_reported,t,0.1
-USA,baseline,Natural rubber in primary forms,836,2022,SWE,imports_reported,t,13.71
-USA,baseline,Natural rubber in primary forms,836,2022,THA,imports_reported,t,8269.43
-USA,baseline,Natural rubber in primary forms,836,2022,VNM,imports_reported,t,8052.02
-USA,baseline,Natural rubber in primary forms,836,2022,BRA,imports_by_producer,t,0.17932851222078672
-USA,baseline,Natural rubber in primary forms,836,2022,CAF,imports_by_producer,t,4.273182553511261
-USA,baseline,Natural rubber in primary forms,836,2022,CHN,imports_by_producer,t,0.3202091830017262
-USA,baseline,Natural rubber in primary forms,836,2022,CIV,imports_by_producer,t,186.08586853154654
-USA,baseline,Natural rubber in primary forms,836,2022,CMR,imports_by_producer,t,4316.129118960743
-USA,baseline,Natural rubber in primary forms,836,2022,COD,imports_by_producer,t,0.22802534175440092
-USA,baseline,Natural rubber in primary forms,836,2022,COL,imports_by_producer,t,6.509684125496749
-USA,baseline,Natural rubber in primary forms,836,2022,ECU,imports_by_producer,t,0.006231040628867889
-USA,baseline,Natural rubber in primary forms,836,2022,GHA,imports_by_producer,t,0.18059946590270584
-USA,baseline,Natural rubber in primary forms,836,2022,GTM,imports_by_producer,t,8531.138565399811
-USA,baseline,Natural rubber in primary forms,836,2022,IDN,imports_by_producer,t,36.98169831423327
-USA,baseline,Natural rubber in primary forms,836,2022,IND,imports_by_producer,t,28.49140828544851
-USA,baseline,Natural rubber in primary forms,836,2022,KHM,imports_by_producer,t,0.002563037262756324
-USA,baseline,Natural rubber in primary forms,836,2022,LAO,imports_by_producer,t,0.0262774576714333
-USA,baseline,Natural rubber in primary forms,836,2022,LKA,imports_by_producer,t,15.371683463142384
-USA,baseline,Natural rubber in primary forms,836,2022,MEX,imports_by_producer,t,1205.3030104784727
-USA,baseline,Natural rubber in primary forms,836,2022,MMR,imports_by_producer,t,4.722118835155549
-USA,baseline,Natural rubber in primary forms,836,2022,MYS,imports_by_producer,t,24.32999167925225
-USA,baseline,Natural rubber in primary forms,836,2022,PNG,imports_by_producer,t,0.009537001416107237
-USA,baseline,Natural rubber in primary forms,836,2022,THA,imports_by_producer,t,7221.567402071578
-USA,baseline,Natural rubber in primary forms,836,2022,VNM,imports_by_producer,t,6658.013934979874
-USA,baseline,Natural rubber in primary forms,836,2022,BRA,imports_by_farm_origin,t,0.17932851222078672
-USA,baseline,Natural rubber in primary forms,836,2022,CAF,imports_by_farm_origin,t,4.273182553511261
-USA,baseline,Natural rubber in primary forms,836,2022,CHN,imports_by_farm_origin,t,0.3202091830017262
-USA,baseline,Natural rubber in primary forms,836,2022,CIV,imports_by_farm_origin,t,186.08586853154654
-USA,baseline,Natural rubber in primary forms,836,2022,CMR,imports_by_farm_origin,t,4316.129118960743
-USA,baseline,Natural rubber in primary forms,836,2022,COD,imports_by_farm_origin,t,0.22802534175440092
-USA,baseline,Natural rubber in primary forms,836,2022,COL,imports_by_farm_origin,t,6.509684125496749
-USA,baseline,Natural rubber in primary forms,836,2022,ECU,imports_by_farm_origin,t,0.006231040628867889
-USA,baseline,Natural rubber in primary forms,836,2022,GHA,imports_by_farm_origin,t,0.18059946590270584
-USA,baseline,Natural rubber in primary forms,836,2022,GTM,imports_by_farm_origin,t,8531.138565399811
-USA,baseline,Natural rubber in primary forms,836,2022,IDN,imports_by_farm_origin,t,36.98169831423327
-USA,baseline,Natural rubber in primary forms,836,2022,IND,imports_by_farm_origin,t,28.49140828544851
-USA,baseline,Natural rubber in primary forms,836,2022,KHM,imports_by_farm_origin,t,0.002563037262756324
-USA,baseline,Natural rubber in primary forms,836,2022,LAO,imports_by_farm_origin,t,0.0262774576714333
-USA,baseline,Natural rubber in primary forms,836,2022,LKA,imports_by_farm_origin,t,15.371683463142384
-USA,baseline,Natural rubber in primary forms,836,2022,MEX,imports_by_farm_origin,t,1205.3030104784727
-USA,baseline,Natural rubber in primary forms,836,2022,MMR,imports_by_farm_origin,t,4.722118835155549
-USA,baseline,Natural rubber in primary forms,836,2022,MYS,imports_by_farm_origin,t,24.32999167925225
-USA,baseline,Natural rubber in primary forms,836,2022,PNG,imports_by_farm_origin,t,0.009537001416107237
-USA,baseline,Natural rubber in primary forms,836,2022,THA,imports_by_farm_origin,t,7221.567402071578
-USA,baseline,Natural rubber in primary forms,836,2022,VNM,imports_by_farm_origin,t,6658.013934979874
 USA,baseline,"Nutmeg, mace, cardamoms, raw",702,2022,ARE,imports_reported,t,1.15
 USA,baseline,"Nutmeg, mace, cardamoms, raw",702,2022,BRA,imports_reported,t,0.1
 USA,baseline,"Nutmeg, mace, cardamoms, raw",702,2022,CAN,imports_reported,t,289.45
@@ -54127,38 +53338,6 @@ USA,baseline,"Other citrus fruit, n.e.c.",512,2022,TUR,imports_by_farm_origin,t,
 USA,baseline,"Other citrus fruit, n.e.c.",512,2022,TWN,imports_by_farm_origin,t,0.0011272633267127219
 USA,baseline,"Other citrus fruit, n.e.c.",512,2022,TZA,imports_by_farm_origin,t,0.05355968697580804
 USA,baseline,"Other citrus fruit, n.e.c.",512,2022,ZAF,imports_by_farm_origin,t,0.004238344554573825
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,BEL,imports_reported,t,0.02
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,BRA,imports_reported,t,0.23
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,CAN,imports_reported,t,511.81
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,CRI,imports_reported,t,0.09
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,DEU,imports_reported,t,54.63
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,DNK,imports_reported,t,0.12
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,FRA,imports_reported,t,1.2
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,GBR,imports_reported,t,50.48
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,GTM,imports_reported,t,1.47
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,IDN,imports_reported,t,61.08
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,IND,imports_reported,t,15.84
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,IRL,imports_reported,t,0.01
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,ITA,imports_reported,t,1001.96
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,LKA,imports_reported,t,28055.25
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,MDG,imports_reported,t,57.5
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,MEX,imports_reported,t,734.84
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,MYS,imports_reported,t,68.4
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,POL,imports_reported,t,0.46
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,TUR,imports_reported,t,0.23
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,VNM,imports_reported,t,138.94
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,BRA,imports_by_producer,t,48.2365401255505
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,CAN,imports_by_producer,t,325.22883489622313
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,LKA,imports_by_producer,t,24863.77917402826
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,MDG,imports_by_producer,t,80.37282200545015
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,VNM,imports_by_producer,t,135.52406794564803
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,ZAF,imports_by_producer,t,0.0020312097444612535
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,BRA,imports_by_farm_origin,t,48.2365401255505
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,CAN,imports_by_farm_origin,t,325.22883489622313
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,LKA,imports_by_farm_origin,t,24863.77917402826
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,MDG,imports_by_farm_origin,t,80.37282200545015
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,VNM,imports_by_farm_origin,t,135.52406794564803
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2022,ZAF,imports_by_farm_origin,t,0.0020312097444612535
 USA,baseline,Other fructose and syrup,166,2022,ARE,imports_reported,t,1.59
 USA,baseline,Other fructose and syrup,166,2022,CAN,imports_reported,t,64674.83
 USA,baseline,Other fructose and syrup,166,2022,CHE,imports_reported,t,0.41
@@ -59115,10 +58294,6 @@ USA,baseline,"Pumpkins, squash and gourds",394,2022,TUR,imports_by_farm_origin,t
 USA,baseline,"Pumpkins, squash and gourds",394,2022,TWN,imports_by_farm_origin,t,0.1788599877799898
 USA,baseline,"Pumpkins, squash and gourds",394,2022,URY,imports_by_farm_origin,t,0.0075275166657343675
 USA,baseline,"Pumpkins, squash and gourds",394,2022,ZAF,imports_by_farm_origin,t,0.08253306540654942
-USA,baseline,"Pyrethrum, dried flowers",754,2022,CHE,imports_reported,t,0.89
-USA,baseline,"Pyrethrum, dried flowers",754,2022,CMR,imports_reported,t,0.03
-USA,baseline,"Pyrethrum, dried flowers",754,2022,FJI,imports_reported,t,263.2
-USA,baseline,"Pyrethrum, dried flowers",754,2022,PER,imports_reported,t,29.21
 USA,baseline,Quinces,523,2022,CHL,imports_reported,t,322.59
 USA,baseline,Quinces,523,2022,GBR,imports_reported,t,0.48
 USA,baseline,Quinces,523,2022,CHL,imports_by_producer,t,64.28438296313277
@@ -59833,13 +59008,6 @@ USA,baseline,Raw milk of cattle,882,2022,SWE,imports_by_farm_origin,t,0.02095448
 USA,baseline,Raw milk of cattle,882,2022,THA,imports_by_farm_origin,t,0.0065947611400626735
 USA,baseline,Raw milk of cattle,882,2022,TUR,imports_by_farm_origin,t,0.0726569543562141
 USA,baseline,Raw milk of cattle,882,2022,UKR,imports_by_farm_origin,t,38.79473598396497
-USA,baseline,Raw silk (not thrown),1186,2022,ARE,imports_reported,t,0.04
-USA,baseline,Raw silk (not thrown),1186,2022,CAN,imports_reported,t,0.13
-USA,baseline,Raw silk (not thrown),1186,2022,CHN,imports_reported,t,0.67
-USA,baseline,Raw silk (not thrown),1186,2022,ITA,imports_reported,t,0.45
-USA,baseline,Raw silk (not thrown),1186,2022,NLD,imports_reported,t,0.09
-USA,baseline,Raw silk (not thrown),1186,2022,NZL,imports_reported,t,0.01
-USA,baseline,Raw silk (not thrown),1186,2022,PER,imports_reported,t,0.03
 USA,baseline,Refined sugar,164,2022,ARE,imports_reported,t,24.49
 USA,baseline,Refined sugar,164,2022,ARG,imports_reported,t,15412.1
 USA,baseline,Refined sugar,164,2022,AUS,imports_reported,t,6.94
@@ -61158,70 +60326,6 @@ USA,baseline,Sesame seed,289,2022,UZB,imports_by_farm_origin,t,0.026112192174694
 USA,baseline,Sesame seed,289,2022,VEN,imports_by_farm_origin,t,0.3137741158831891
 USA,baseline,Sesame seed,289,2022,VNM,imports_by_farm_origin,t,20.31313748233786
 USA,baseline,Sesame seed,289,2022,ZWE,imports_by_farm_origin,t,0.05705249721762692
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,ARE,imports_reported,t,0.01
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,AUS,imports_reported,t,149.32
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,BEL,imports_reported,t,28.34
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,CAN,imports_reported,t,158.45
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,ESP,imports_reported,t,88.47
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,FIN,imports_reported,t,0.01
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,GBR,imports_reported,t,1.57
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,IRL,imports_reported,t,0.1
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,MAR,imports_reported,t,0.02
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,NOR,imports_reported,t,0.01
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,NPL,imports_reported,t,0.02
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,NZL,imports_reported,t,220.91
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,SWE,imports_reported,t,0.01
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,ARG,imports_by_producer,t,0.0049806652544870855
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,AUS,imports_by_producer,t,102.96642617553316
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,BIH,imports_by_producer,t,0.009810532451486572
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,BRA,imports_by_producer,t,0.1428459419963625
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,CAN,imports_by_producer,t,106.75158770576834
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,CHE,imports_by_producer,t,2.0472933343551305
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,CHL,imports_by_producer,t,0.005030013964838095
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,EGY,imports_by_producer,t,0.002768954729515312
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,GBR,imports_by_producer,t,4.404362304635052
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,ISL,imports_by_producer,t,0.002724387526053271
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,KEN,imports_by_producer,t,0.0407175666841208
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,LSO,imports_by_producer,t,0.2844865169430548
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,MAR,imports_by_producer,t,0.37168297534192285
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,MDA,imports_by_producer,t,0.001839632740519193
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,NOR,imports_by_producer,t,0.20328037260854326
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,NPL,imports_by_producer,t,0.013728455490382884
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,NZL,imports_by_producer,t,152.76321511267577
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,PER,imports_by_producer,t,0.026512645900640237
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,TUN,imports_by_producer,t,2.526838425833522
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,TUR,imports_by_producer,t,0.02476838172570839
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,URY,imports_by_producer,t,0.13289144520577492
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,ZAF,imports_by_producer,t,2.324001436321851
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,ARG,imports_by_farm_origin,t,0.0049806652544870855
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,AUS,imports_by_farm_origin,t,102.96642617553316
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,BIH,imports_by_farm_origin,t,0.009810532451486572
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,BRA,imports_by_farm_origin,t,0.1428459419963625
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,CAN,imports_by_farm_origin,t,106.75158770576834
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,CHE,imports_by_farm_origin,t,2.0472933343551305
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,CHL,imports_by_farm_origin,t,0.005030013964838095
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,EGY,imports_by_farm_origin,t,0.002768954729515312
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,GBR,imports_by_farm_origin,t,4.404362304635052
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,ISL,imports_by_farm_origin,t,0.002724387526053271
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,KEN,imports_by_farm_origin,t,0.0407175666841208
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,LSO,imports_by_farm_origin,t,0.2844865169430548
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,MAR,imports_by_farm_origin,t,0.37168297534192285
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,MDA,imports_by_farm_origin,t,0.001839632740519193
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,NOR,imports_by_farm_origin,t,0.20328037260854326
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,NPL,imports_by_farm_origin,t,0.013728455490382884
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,NZL,imports_by_farm_origin,t,152.76321511267577
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,PER,imports_by_farm_origin,t,0.026512645900640237
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,TUN,imports_by_farm_origin,t,2.526838425833522
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,TUR,imports_by_farm_origin,t,0.02476838172570839
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,URY,imports_by_farm_origin,t,0.13289144520577492
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2022,ZAF,imports_by_farm_origin,t,2.324001436321851
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2022,ARE,imports_reported,t,128.16
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2022,BGR,imports_reported,t,0.02
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2022,CHN,imports_reported,t,5.0
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2022,ECU,imports_reported,t,1.05
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2022,ESP,imports_reported,t,0.1
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2022,GBR,imports_reported,t,0.5
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2022,JPN,imports_reported,t,0.07
 USA,baseline,Skim milk and whey powder,898,2022,ARE,imports_reported,t,11.88
 USA,baseline,Skim milk and whey powder,898,2022,AUT,imports_reported,t,25.74
 USA,baseline,Skim milk and whey powder,898,2022,BRA,imports_reported,t,0.82
@@ -64155,47 +63259,6 @@ USA,baseline,"Tomatoes, peeled (o/t vinegar)",392,2022,ZAF,imports_by_farm_origi
 USA,baseline,Triticale,97,2022,CAN,imports_reported,t,5537.86
 USA,baseline,Triticale,97,2022,CAN,imports_by_producer,t,5390.160000000001
 USA,baseline,Triticale,97,2022,CAN,imports_by_farm_origin,t,5390.160000000001
-USA,baseline,"True hemp, raw or retted",777,2022,ARE,imports_reported,t,0.18
-USA,baseline,"True hemp, raw or retted",777,2022,BEL,imports_reported,t,72.03
-USA,baseline,"True hemp, raw or retted",777,2022,BGR,imports_reported,t,0.01
-USA,baseline,"True hemp, raw or retted",777,2022,CAN,imports_reported,t,250.7
-USA,baseline,"True hemp, raw or retted",777,2022,CHE,imports_reported,t,0.18
-USA,baseline,"True hemp, raw or retted",777,2022,DEU,imports_reported,t,3.15
-USA,baseline,"True hemp, raw or retted",777,2022,DNK,imports_reported,t,0.02
-USA,baseline,"True hemp, raw or retted",777,2022,ESP,imports_reported,t,0.01
-USA,baseline,"True hemp, raw or retted",777,2022,FRA,imports_reported,t,0.32
-USA,baseline,"True hemp, raw or retted",777,2022,GBR,imports_reported,t,1.14
-USA,baseline,"True hemp, raw or retted",777,2022,IND,imports_reported,t,0.45
-USA,baseline,"True hemp, raw or retted",777,2022,ITA,imports_reported,t,0.01
-USA,baseline,"True hemp, raw or retted",777,2022,LTU,imports_reported,t,10.86
-USA,baseline,"True hemp, raw or retted",777,2022,NLD,imports_reported,t,352.91
-USA,baseline,"True hemp, raw or retted",777,2022,NPL,imports_reported,t,0.35
-USA,baseline,"True hemp, raw or retted",777,2022,ROU,imports_reported,t,0.14
-USA,baseline,"True hemp, raw or retted",777,2022,SWE,imports_reported,t,0.05
-USA,baseline,"True hemp, raw or retted",777,2022,AUS,imports_by_producer,t,0.0011533296750037842
-USA,baseline,"True hemp, raw or retted",777,2022,AUT,imports_by_producer,t,0.41079239849523363
-USA,baseline,"True hemp, raw or retted",777,2022,CHN,imports_by_producer,t,0.6434844531587122
-USA,baseline,"True hemp, raw or retted",777,2022,CZE,imports_by_producer,t,0.09368006625327004
-USA,baseline,"True hemp, raw or retted",777,2022,ESP,imports_by_producer,t,0.014586282621634663
-USA,baseline,"True hemp, raw or retted",777,2022,FRA,imports_by_producer,t,21.173419214418097
-USA,baseline,"True hemp, raw or retted",777,2022,ITA,imports_by_producer,t,0.16307971351455947
-USA,baseline,"True hemp, raw or retted",777,2022,LTU,imports_by_producer,t,10.021697035733446
-USA,baseline,"True hemp, raw or retted",777,2022,NLD,imports_by_producer,t,325.4559711953992
-USA,baseline,"True hemp, raw or retted",777,2022,POL,imports_by_producer,t,2.8417468811851103
-USA,baseline,"True hemp, raw or retted",777,2022,ROU,imports_by_producer,t,13.373390907616239
-USA,baseline,"True hemp, raw or retted",777,2022,UKR,imports_by_producer,t,4.153725095894036
-USA,baseline,"True hemp, raw or retted",777,2022,AUS,imports_by_farm_origin,t,0.0011533296750037842
-USA,baseline,"True hemp, raw or retted",777,2022,AUT,imports_by_farm_origin,t,0.41079239849523363
-USA,baseline,"True hemp, raw or retted",777,2022,CHN,imports_by_farm_origin,t,0.6434844531587122
-USA,baseline,"True hemp, raw or retted",777,2022,CZE,imports_by_farm_origin,t,0.09368006625327004
-USA,baseline,"True hemp, raw or retted",777,2022,ESP,imports_by_farm_origin,t,0.014586282621634663
-USA,baseline,"True hemp, raw or retted",777,2022,FRA,imports_by_farm_origin,t,21.173419214418097
-USA,baseline,"True hemp, raw or retted",777,2022,ITA,imports_by_farm_origin,t,0.16307971351455947
-USA,baseline,"True hemp, raw or retted",777,2022,LTU,imports_by_farm_origin,t,10.021697035733446
-USA,baseline,"True hemp, raw or retted",777,2022,NLD,imports_by_farm_origin,t,325.4559711953992
-USA,baseline,"True hemp, raw or retted",777,2022,POL,imports_by_farm_origin,t,2.8417468811851103
-USA,baseline,"True hemp, raw or retted",777,2022,ROU,imports_by_farm_origin,t,13.373390907616239
-USA,baseline,"True hemp, raw or retted",777,2022,UKR,imports_by_farm_origin,t,4.153725095894036
 USA,baseline,"Uncooked pasta, not stuffed or otherwise prepared",18,2022,ARE,imports_reported,t,252.3
 USA,baseline,"Uncooked pasta, not stuffed or otherwise prepared",18,2022,ARG,imports_reported,t,698.17
 USA,baseline,"Uncooked pasta, not stuffed or otherwise prepared",18,2022,ARM,imports_reported,t,15.87
@@ -64763,187 +63826,6 @@ USA,baseline,"Undenatured ethyl alcohol of an alcoholic strength by volume of le
 USA,baseline,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",634,2022,ZAF,imports_by_farm_origin,t,2887.880780215468
 USA,baseline,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",634,2022,ZMB,imports_by_farm_origin,t,0.5613562519287408
 USA,baseline,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",634,2022,ZWE,imports_by_farm_origin,t,0.2961852784219879
-USA,baseline,Unmanufactured tobacco,826,2022,ARE,imports_reported,t,0.28
-USA,baseline,Unmanufactured tobacco,826,2022,ARG,imports_reported,t,1730.9
-USA,baseline,Unmanufactured tobacco,826,2022,ATG,imports_reported,t,0.01
-USA,baseline,Unmanufactured tobacco,826,2022,BEL,imports_reported,t,321.13
-USA,baseline,Unmanufactured tobacco,826,2022,BGR,imports_reported,t,1176.83
-USA,baseline,Unmanufactured tobacco,826,2022,BRA,imports_reported,t,35428.48
-USA,baseline,Unmanufactured tobacco,826,2022,CAN,imports_reported,t,17101.85
-USA,baseline,Unmanufactured tobacco,826,2022,CHE,imports_reported,t,36.02
-USA,baseline,Unmanufactured tobacco,826,2022,CMR,imports_reported,t,11.82
-USA,baseline,Unmanufactured tobacco,826,2022,COL,imports_reported,t,57.12
-USA,baseline,Unmanufactured tobacco,826,2022,DEU,imports_reported,t,129.55
-USA,baseline,Unmanufactured tobacco,826,2022,DOM,imports_reported,t,6453.28
-USA,baseline,Unmanufactured tobacco,826,2022,ECU,imports_reported,t,7.78
-USA,baseline,Unmanufactured tobacco,826,2022,ESP,imports_reported,t,220.2
-USA,baseline,Unmanufactured tobacco,826,2022,FRA,imports_reported,t,32.61
-USA,baseline,Unmanufactured tobacco,826,2022,GBR,imports_reported,t,4.71
-USA,baseline,Unmanufactured tobacco,826,2022,GRC,imports_reported,t,1708.8
-USA,baseline,Unmanufactured tobacco,826,2022,GTM,imports_reported,t,5926.44
-USA,baseline,Unmanufactured tobacco,826,2022,HRV,imports_reported,t,34.2
-USA,baseline,Unmanufactured tobacco,826,2022,IDN,imports_reported,t,3971.45
-USA,baseline,Unmanufactured tobacco,826,2022,IND,imports_reported,t,9035.62
-USA,baseline,Unmanufactured tobacco,826,2022,IRL,imports_reported,t,0.02
-USA,baseline,Unmanufactured tobacco,826,2022,ITA,imports_reported,t,1469.5
-USA,baseline,Unmanufactured tobacco,826,2022,LKA,imports_reported,t,130.13
-USA,baseline,Unmanufactured tobacco,826,2022,MEX,imports_reported,t,210.76
-USA,baseline,Unmanufactured tobacco,826,2022,MKD,imports_reported,t,2397.38
-USA,baseline,Unmanufactured tobacco,826,2022,MMR,imports_reported,t,1.24
-USA,baseline,Unmanufactured tobacco,826,2022,MOZ,imports_reported,t,138.33
-USA,baseline,Unmanufactured tobacco,826,2022,MWI,imports_reported,t,5569.74
-USA,baseline,Unmanufactured tobacco,826,2022,NIC,imports_reported,t,141.79
-USA,baseline,Unmanufactured tobacco,826,2022,PHL,imports_reported,t,3974.64
-USA,baseline,Unmanufactured tobacco,826,2022,POL,imports_reported,t,186.68
-USA,baseline,Unmanufactured tobacco,826,2022,PRY,imports_reported,t,203.71
-USA,baseline,Unmanufactured tobacco,826,2022,PSE,imports_reported,t,460.67
-USA,baseline,Unmanufactured tobacco,826,2022,SGP,imports_reported,t,0.02
-USA,baseline,Unmanufactured tobacco,826,2022,SWE,imports_reported,t,0.05
-USA,baseline,Unmanufactured tobacco,826,2022,THA,imports_reported,t,390.08
-USA,baseline,Unmanufactured tobacco,826,2022,TUR,imports_reported,t,11633.46
-USA,baseline,Unmanufactured tobacco,826,2022,TZA,imports_reported,t,19.8
-USA,baseline,Unmanufactured tobacco,826,2022,UGA,imports_reported,t,158.4
-USA,baseline,Unmanufactured tobacco,826,2022,ZAF,imports_reported,t,122.72
-USA,baseline,Unmanufactured tobacco,826,2022,ZMB,imports_reported,t,198.0
-USA,baseline,Unmanufactured tobacco,826,2022,ZWE,imports_reported,t,1822.63
-USA,baseline,Unmanufactured tobacco,826,2022,ARE,imports_by_producer,t,0.05694093995978974
-USA,baseline,Unmanufactured tobacco,826,2022,ARG,imports_by_producer,t,1770.3529070765342
-USA,baseline,Unmanufactured tobacco,826,2022,AZE,imports_by_producer,t,3.378235619226489
-USA,baseline,Unmanufactured tobacco,826,2022,BGR,imports_by_producer,t,127.15565813215774
-USA,baseline,Unmanufactured tobacco,826,2022,BIH,imports_by_producer,t,2.313396917324361
-USA,baseline,Unmanufactured tobacco,826,2022,BRA,imports_by_producer,t,27284.469865278443
-USA,baseline,Unmanufactured tobacco,826,2022,CAN,imports_by_producer,t,8587.18040700705
-USA,baseline,Unmanufactured tobacco,826,2022,CHE,imports_by_producer,t,0.7370158317801995
-USA,baseline,Unmanufactured tobacco,826,2022,CHL,imports_by_producer,t,2.0571943919034674
-USA,baseline,Unmanufactured tobacco,826,2022,CHN,imports_by_producer,t,1704.6330870549896
-USA,baseline,Unmanufactured tobacco,826,2022,CMR,imports_by_producer,t,8.721945804832902
-USA,baseline,Unmanufactured tobacco,826,2022,COD,imports_by_producer,t,11.848338590137638
-USA,baseline,Unmanufactured tobacco,826,2022,COL,imports_by_producer,t,40.781811873191664
-USA,baseline,Unmanufactured tobacco,826,2022,CRI,imports_by_producer,t,0.009568716273107129
-USA,baseline,Unmanufactured tobacco,826,2022,CUB,imports_by_producer,t,37.76975633709629
-USA,baseline,Unmanufactured tobacco,826,2022,DOM,imports_by_producer,t,803.4462527073672
-USA,baseline,Unmanufactured tobacco,826,2022,ECU,imports_by_producer,t,248.3291469405904
-USA,baseline,Unmanufactured tobacco,826,2022,ESP,imports_by_producer,t,226.10375397973328
-USA,baseline,Unmanufactured tobacco,826,2022,FRA,imports_by_producer,t,3.394707579853795
-USA,baseline,Unmanufactured tobacco,826,2022,GEO,imports_by_producer,t,0.005225829553303507
-USA,baseline,Unmanufactured tobacco,826,2022,GRC,imports_by_producer,t,392.18365260535614
-USA,baseline,Unmanufactured tobacco,826,2022,GTM,imports_by_producer,t,4040.011137821588
-USA,baseline,Unmanufactured tobacco,826,2022,HRV,imports_by_producer,t,41.27591632521547
-USA,baseline,Unmanufactured tobacco,826,2022,HUN,imports_by_producer,t,0.019040441774665882
-USA,baseline,Unmanufactured tobacco,826,2022,IDN,imports_by_producer,t,2364.3967565913804
-USA,baseline,Unmanufactured tobacco,826,2022,IND,imports_by_producer,t,8085.838340256991
-USA,baseline,Unmanufactured tobacco,826,2022,IRN,imports_by_producer,t,0.9838859061368845
-USA,baseline,Unmanufactured tobacco,826,2022,ITA,imports_by_producer,t,611.7081028526279
-USA,baseline,Unmanufactured tobacco,826,2022,JPN,imports_by_producer,t,68.83020575254449
-USA,baseline,Unmanufactured tobacco,826,2022,KAZ,imports_by_producer,t,0.07558384893735154
-USA,baseline,Unmanufactured tobacco,826,2022,KEN,imports_by_producer,t,6.751406305877679
-USA,baseline,Unmanufactured tobacco,826,2022,KGZ,imports_by_producer,t,0.6860693075190234
-USA,baseline,Unmanufactured tobacco,826,2022,KHM,imports_by_producer,t,0.14744744516873276
-USA,baseline,Unmanufactured tobacco,826,2022,KOR,imports_by_producer,t,15.916507217689833
-USA,baseline,Unmanufactured tobacco,826,2022,LAO,imports_by_producer,t,0.05961933585515014
-USA,baseline,Unmanufactured tobacco,826,2022,LBN,imports_by_producer,t,89.54483492221077
-USA,baseline,Unmanufactured tobacco,826,2022,LKA,imports_by_producer,t,61.226836691619155
-USA,baseline,Unmanufactured tobacco,826,2022,MDA,imports_by_producer,t,0.016434745430829286
-USA,baseline,Unmanufactured tobacco,826,2022,MEX,imports_by_producer,t,69.13244416077035
-USA,baseline,Unmanufactured tobacco,826,2022,MKD,imports_by_producer,t,1924.2176701770022
-USA,baseline,Unmanufactured tobacco,826,2022,MMR,imports_by_producer,t,3.0427809341863856
-USA,baseline,Unmanufactured tobacco,826,2022,MNE,imports_by_producer,t,0.07503631137795741
-USA,baseline,Unmanufactured tobacco,826,2022,MOZ,imports_by_producer,t,427.65960752351117
-USA,baseline,Unmanufactured tobacco,826,2022,MWI,imports_by_producer,t,3774.059169175856
-USA,baseline,Unmanufactured tobacco,826,2022,NIC,imports_by_producer,t,88.31433924581724
-USA,baseline,Unmanufactured tobacco,826,2022,NPL,imports_by_producer,t,0.0051898639831225515
-USA,baseline,Unmanufactured tobacco,826,2022,OMN,imports_by_producer,t,0.004953328425253302
-USA,baseline,Unmanufactured tobacco,826,2022,PAK,imports_by_producer,t,127.92315873803997
-USA,baseline,Unmanufactured tobacco,826,2022,PAN,imports_by_producer,t,0.1313221395918219
-USA,baseline,Unmanufactured tobacco,826,2022,PER,imports_by_producer,t,7.028331713442648
-USA,baseline,Unmanufactured tobacco,826,2022,PHL,imports_by_producer,t,1628.2162036759148
-USA,baseline,Unmanufactured tobacco,826,2022,POL,imports_by_producer,t,51.02579045496834
-USA,baseline,Unmanufactured tobacco,826,2022,PRY,imports_by_producer,t,14.30853751425297
-USA,baseline,Unmanufactured tobacco,826,2022,PSE,imports_by_producer,t,309.3102817312319
-USA,baseline,Unmanufactured tobacco,826,2022,ROU,imports_by_producer,t,0.13377797008425973
-USA,baseline,Unmanufactured tobacco,826,2022,SRB,imports_by_producer,t,49.28238044540781
-USA,baseline,Unmanufactured tobacco,826,2022,THA,imports_by_producer,t,358.7495104457875
-USA,baseline,Unmanufactured tobacco,826,2022,TUN,imports_by_producer,t,0.25233192350182554
-USA,baseline,Unmanufactured tobacco,826,2022,TUR,imports_by_producer,t,4567.705115997258
-USA,baseline,Unmanufactured tobacco,826,2022,TWN,imports_by_producer,t,0.10127268839165157
-USA,baseline,Unmanufactured tobacco,826,2022,TZA,imports_by_producer,t,193.6573327759119
-USA,baseline,Unmanufactured tobacco,826,2022,UGA,imports_by_producer,t,113.12708233460172
-USA,baseline,Unmanufactured tobacco,826,2022,UKR,imports_by_producer,t,0.6418500341758141
-USA,baseline,Unmanufactured tobacco,826,2022,URY,imports_by_producer,t,5.725094049019431
-USA,baseline,Unmanufactured tobacco,826,2022,UZB,imports_by_producer,t,0.10821063539322105
-USA,baseline,Unmanufactured tobacco,826,2022,VNM,imports_by_producer,t,10.482361300647005
-USA,baseline,Unmanufactured tobacco,826,2022,ZAF,imports_by_producer,t,14.052353809586814
-USA,baseline,Unmanufactured tobacco,826,2022,ZMB,imports_by_producer,t,145.02764335643636
-USA,baseline,Unmanufactured tobacco,826,2022,ZWE,imports_by_producer,t,1834.549980237189
-USA,baseline,Unmanufactured tobacco,826,2022,ARE,imports_by_farm_origin,t,0.05694093995978974
-USA,baseline,Unmanufactured tobacco,826,2022,ARG,imports_by_farm_origin,t,1770.3529070765342
-USA,baseline,Unmanufactured tobacco,826,2022,AZE,imports_by_farm_origin,t,3.378235619226489
-USA,baseline,Unmanufactured tobacco,826,2022,BGR,imports_by_farm_origin,t,127.15565813215774
-USA,baseline,Unmanufactured tobacco,826,2022,BIH,imports_by_farm_origin,t,2.313396917324361
-USA,baseline,Unmanufactured tobacco,826,2022,BRA,imports_by_farm_origin,t,27284.469865278443
-USA,baseline,Unmanufactured tobacco,826,2022,CAN,imports_by_farm_origin,t,8587.18040700705
-USA,baseline,Unmanufactured tobacco,826,2022,CHE,imports_by_farm_origin,t,0.7370158317801995
-USA,baseline,Unmanufactured tobacco,826,2022,CHL,imports_by_farm_origin,t,2.0571943919034674
-USA,baseline,Unmanufactured tobacco,826,2022,CHN,imports_by_farm_origin,t,1704.6330870549896
-USA,baseline,Unmanufactured tobacco,826,2022,CMR,imports_by_farm_origin,t,8.721945804832902
-USA,baseline,Unmanufactured tobacco,826,2022,COD,imports_by_farm_origin,t,11.848338590137638
-USA,baseline,Unmanufactured tobacco,826,2022,COL,imports_by_farm_origin,t,40.781811873191664
-USA,baseline,Unmanufactured tobacco,826,2022,CRI,imports_by_farm_origin,t,0.009568716273107129
-USA,baseline,Unmanufactured tobacco,826,2022,CUB,imports_by_farm_origin,t,37.76975633709629
-USA,baseline,Unmanufactured tobacco,826,2022,DOM,imports_by_farm_origin,t,803.4462527073672
-USA,baseline,Unmanufactured tobacco,826,2022,ECU,imports_by_farm_origin,t,248.3291469405904
-USA,baseline,Unmanufactured tobacco,826,2022,ESP,imports_by_farm_origin,t,226.10375397973328
-USA,baseline,Unmanufactured tobacco,826,2022,FRA,imports_by_farm_origin,t,3.394707579853795
-USA,baseline,Unmanufactured tobacco,826,2022,GEO,imports_by_farm_origin,t,0.005225829553303507
-USA,baseline,Unmanufactured tobacco,826,2022,GRC,imports_by_farm_origin,t,392.18365260535614
-USA,baseline,Unmanufactured tobacco,826,2022,GTM,imports_by_farm_origin,t,4040.011137821588
-USA,baseline,Unmanufactured tobacco,826,2022,HRV,imports_by_farm_origin,t,41.27591632521547
-USA,baseline,Unmanufactured tobacco,826,2022,HUN,imports_by_farm_origin,t,0.019040441774665882
-USA,baseline,Unmanufactured tobacco,826,2022,IDN,imports_by_farm_origin,t,2364.3967565913804
-USA,baseline,Unmanufactured tobacco,826,2022,IND,imports_by_farm_origin,t,8085.838340256991
-USA,baseline,Unmanufactured tobacco,826,2022,IRN,imports_by_farm_origin,t,0.9838859061368845
-USA,baseline,Unmanufactured tobacco,826,2022,ITA,imports_by_farm_origin,t,611.7081028526279
-USA,baseline,Unmanufactured tobacco,826,2022,JPN,imports_by_farm_origin,t,68.83020575254449
-USA,baseline,Unmanufactured tobacco,826,2022,KAZ,imports_by_farm_origin,t,0.07558384893735154
-USA,baseline,Unmanufactured tobacco,826,2022,KEN,imports_by_farm_origin,t,6.751406305877679
-USA,baseline,Unmanufactured tobacco,826,2022,KGZ,imports_by_farm_origin,t,0.6860693075190234
-USA,baseline,Unmanufactured tobacco,826,2022,KHM,imports_by_farm_origin,t,0.14744744516873276
-USA,baseline,Unmanufactured tobacco,826,2022,KOR,imports_by_farm_origin,t,15.916507217689833
-USA,baseline,Unmanufactured tobacco,826,2022,LAO,imports_by_farm_origin,t,0.05961933585515014
-USA,baseline,Unmanufactured tobacco,826,2022,LBN,imports_by_farm_origin,t,89.54483492221077
-USA,baseline,Unmanufactured tobacco,826,2022,LKA,imports_by_farm_origin,t,61.226836691619155
-USA,baseline,Unmanufactured tobacco,826,2022,MDA,imports_by_farm_origin,t,0.016434745430829286
-USA,baseline,Unmanufactured tobacco,826,2022,MEX,imports_by_farm_origin,t,69.13244416077035
-USA,baseline,Unmanufactured tobacco,826,2022,MKD,imports_by_farm_origin,t,1924.2176701770022
-USA,baseline,Unmanufactured tobacco,826,2022,MMR,imports_by_farm_origin,t,3.0427809341863856
-USA,baseline,Unmanufactured tobacco,826,2022,MNE,imports_by_farm_origin,t,0.07503631137795741
-USA,baseline,Unmanufactured tobacco,826,2022,MOZ,imports_by_farm_origin,t,427.65960752351117
-USA,baseline,Unmanufactured tobacco,826,2022,MWI,imports_by_farm_origin,t,3774.059169175856
-USA,baseline,Unmanufactured tobacco,826,2022,NIC,imports_by_farm_origin,t,88.31433924581724
-USA,baseline,Unmanufactured tobacco,826,2022,NPL,imports_by_farm_origin,t,0.0051898639831225515
-USA,baseline,Unmanufactured tobacco,826,2022,OMN,imports_by_farm_origin,t,0.004953328425253302
-USA,baseline,Unmanufactured tobacco,826,2022,PAK,imports_by_farm_origin,t,127.92315873803997
-USA,baseline,Unmanufactured tobacco,826,2022,PAN,imports_by_farm_origin,t,0.1313221395918219
-USA,baseline,Unmanufactured tobacco,826,2022,PER,imports_by_farm_origin,t,7.028331713442648
-USA,baseline,Unmanufactured tobacco,826,2022,PHL,imports_by_farm_origin,t,1628.2162036759148
-USA,baseline,Unmanufactured tobacco,826,2022,POL,imports_by_farm_origin,t,51.02579045496834
-USA,baseline,Unmanufactured tobacco,826,2022,PRY,imports_by_farm_origin,t,14.30853751425297
-USA,baseline,Unmanufactured tobacco,826,2022,PSE,imports_by_farm_origin,t,309.3102817312319
-USA,baseline,Unmanufactured tobacco,826,2022,ROU,imports_by_farm_origin,t,0.13377797008425973
-USA,baseline,Unmanufactured tobacco,826,2022,SRB,imports_by_farm_origin,t,49.28238044540781
-USA,baseline,Unmanufactured tobacco,826,2022,THA,imports_by_farm_origin,t,358.7495104457875
-USA,baseline,Unmanufactured tobacco,826,2022,TUN,imports_by_farm_origin,t,0.25233192350182554
-USA,baseline,Unmanufactured tobacco,826,2022,TUR,imports_by_farm_origin,t,4567.705115997258
-USA,baseline,Unmanufactured tobacco,826,2022,TWN,imports_by_farm_origin,t,0.10127268839165157
-USA,baseline,Unmanufactured tobacco,826,2022,TZA,imports_by_farm_origin,t,193.6573327759119
-USA,baseline,Unmanufactured tobacco,826,2022,UGA,imports_by_farm_origin,t,113.12708233460172
-USA,baseline,Unmanufactured tobacco,826,2022,UKR,imports_by_farm_origin,t,0.6418500341758141
-USA,baseline,Unmanufactured tobacco,826,2022,URY,imports_by_farm_origin,t,5.725094049019431
-USA,baseline,Unmanufactured tobacco,826,2022,UZB,imports_by_farm_origin,t,0.10821063539322105
-USA,baseline,Unmanufactured tobacco,826,2022,VNM,imports_by_farm_origin,t,10.482361300647005
-USA,baseline,Unmanufactured tobacco,826,2022,ZAF,imports_by_farm_origin,t,14.052353809586814
-USA,baseline,Unmanufactured tobacco,826,2022,ZMB,imports_by_farm_origin,t,145.02764335643636
-USA,baseline,Unmanufactured tobacco,826,2022,ZWE,imports_by_farm_origin,t,1834.549980237189
 USA,baseline,"Vanilla, raw",692,2022,ARE,imports_reported,t,0.52
 USA,baseline,"Vanilla, raw",692,2022,AUS,imports_reported,t,15.22
 USA,baseline,"Vanilla, raw",692,2022,CAN,imports_reported,t,329.97
@@ -68365,10 +67247,6 @@ USA,baseline,hydrogenated oils and fats,1275,2022,ZAF,imports_by_farm_origin,t,5
 USA,baseline,hydrogenated oils and fats,1275,2022,ZMB,imports_by_farm_origin,t,0.1171030683542532
 USA,baseline,hydrogenated oils and fats,1275,2022,ZWE,imports_by_farm_origin,t,0.18047425064726105
 USA,baseline,hydrogenated oils and fats,1275,2022,untraced,imports_by_farm_origin,t,0.6801141521746686
-USA,baseline,"Abaca, manila hemp, raw",809,2023,JPN,imports_reported,t,0.03
-USA,baseline,"Abaca, manila hemp, raw",809,2023,PHL,imports_reported,t,155.33
-USA,baseline,"Abaca, manila hemp, raw",809,2023,PHL,imports_by_producer,t,135.5375691907091
-USA,baseline,"Abaca, manila hemp, raw",809,2023,PHL,imports_by_farm_origin,t,135.5375691907091
 USA,baseline,"Almonds, in shell",221,2023,ARE,imports_reported,t,1567.51
 USA,baseline,"Almonds, in shell",221,2023,BEL,imports_reported,t,0.01
 USA,baseline,"Almonds, in shell",221,2023,BOL,imports_reported,t,9.9
@@ -70500,54 +69378,6 @@ USA,baseline,"Beer of barley, malted",51,2023,ZAF,imports_by_farm_origin,t,38.19
 USA,baseline,"Beer of barley, malted",51,2023,ZMB,imports_by_farm_origin,t,0.0005589650433614953
 USA,baseline,"Beer of barley, malted",51,2023,ZWE,imports_by_farm_origin,t,0.37990841871592906
 USA,baseline,"Beer of barley, malted",51,2023,untraced,imports_by_farm_origin,t,660.4701555898088
-USA,baseline,Beeswax,1183,2023,BEL,imports_reported,t,0.03
-USA,baseline,Beeswax,1183,2023,BGR,imports_reported,t,0.03
-USA,baseline,Beeswax,1183,2023,BRA,imports_reported,t,34.03
-USA,baseline,Beeswax,1183,2023,CAN,imports_reported,t,237.77
-USA,baseline,Beeswax,1183,2023,CHN,imports_reported,t,1235.02
-USA,baseline,Beeswax,1183,2023,DEU,imports_reported,t,68.34
-USA,baseline,Beeswax,1183,2023,DNK,imports_reported,t,0.01
-USA,baseline,Beeswax,1183,2023,ETH,imports_reported,t,36.0
-USA,baseline,Beeswax,1183,2023,FIN,imports_reported,t,0.02
-USA,baseline,Beeswax,1183,2023,FRA,imports_reported,t,31.68
-USA,baseline,Beeswax,1183,2023,GBR,imports_reported,t,3.21
-USA,baseline,Beeswax,1183,2023,IND,imports_reported,t,0.56
-USA,baseline,Beeswax,1183,2023,JAM,imports_reported,t,0.01
-USA,baseline,Beeswax,1183,2023,JPN,imports_reported,t,1.2
-USA,baseline,Beeswax,1183,2023,KEN,imports_reported,t,21.0
-USA,baseline,Beeswax,1183,2023,KOR,imports_reported,t,0.12
-USA,baseline,Beeswax,1183,2023,NLD,imports_reported,t,0.03
-USA,baseline,Beeswax,1183,2023,NZL,imports_reported,t,208.32
-USA,baseline,Beeswax,1183,2023,SVN,imports_reported,t,0.3
-USA,baseline,Beeswax,1183,2023,SWE,imports_reported,t,0.03
-USA,baseline,Beeswax,1183,2023,TGO,imports_reported,t,290.16
-USA,baseline,Beeswax,1183,2023,THA,imports_reported,t,0.01
-USA,baseline,Beeswax,1183,2023,TUR,imports_reported,t,0.16
-USA,baseline,Beeswax,1183,2023,VNM,imports_reported,t,400.54
-USA,baseline,Beeswax,1183,2023,BRA,imports_by_producer,t,13.07266673842066
-USA,baseline,Beeswax,1183,2023,CAF,imports_by_producer,t,16.47629050771279
-USA,baseline,Beeswax,1183,2023,ETH,imports_by_producer,t,15.592648798561772
-USA,baseline,Beeswax,1183,2023,IND,imports_by_producer,t,4.200803389948962
-USA,baseline,Beeswax,1183,2023,JAM,imports_by_producer,t,0.0038139204295931576
-USA,baseline,Beeswax,1183,2023,KEN,imports_by_producer,t,10.150925168773943
-USA,baseline,Beeswax,1183,2023,KOR,imports_by_producer,t,0.7315563906557951
-USA,baseline,Beeswax,1183,2023,MDG,imports_by_producer,t,1.9556003468870815
-USA,baseline,Beeswax,1183,2023,NZL,imports_by_producer,t,80.1754393236971
-USA,baseline,Beeswax,1183,2023,SEN,imports_by_producer,t,0.2337416547648101
-USA,baseline,Beeswax,1183,2023,TUR,imports_by_producer,t,0.3117247336115322
-USA,baseline,Beeswax,1183,2023,URY,imports_by_producer,t,0.8230179091337804
-USA,baseline,Beeswax,1183,2023,BRA,imports_by_farm_origin,t,13.07266673842066
-USA,baseline,Beeswax,1183,2023,CAF,imports_by_farm_origin,t,16.47629050771279
-USA,baseline,Beeswax,1183,2023,ETH,imports_by_farm_origin,t,15.592648798561772
-USA,baseline,Beeswax,1183,2023,IND,imports_by_farm_origin,t,4.200803389948962
-USA,baseline,Beeswax,1183,2023,JAM,imports_by_farm_origin,t,0.0038139204295931576
-USA,baseline,Beeswax,1183,2023,KEN,imports_by_farm_origin,t,10.150925168773943
-USA,baseline,Beeswax,1183,2023,KOR,imports_by_farm_origin,t,0.7315563906557951
-USA,baseline,Beeswax,1183,2023,MDG,imports_by_farm_origin,t,1.9556003468870815
-USA,baseline,Beeswax,1183,2023,NZL,imports_by_farm_origin,t,80.1754393236971
-USA,baseline,Beeswax,1183,2023,SEN,imports_by_farm_origin,t,0.2337416547648101
-USA,baseline,Beeswax,1183,2023,TUR,imports_by_farm_origin,t,0.3117247336115322
-USA,baseline,Beeswax,1183,2023,URY,imports_by_farm_origin,t,0.8230179091337804
 USA,baseline,Blueberries,552,2023,CAN,imports_reported,t,4325.84
 USA,baseline,Blueberries,552,2023,MAR,imports_reported,t,65.61
 USA,baseline,Blueberries,552,2023,NZL,imports_reported,t,0.8
@@ -76372,19 +75202,6 @@ USA,baseline,"Coffee, green",656,2023,VEN,imports_by_farm_origin,t,2.97425952080
 USA,baseline,"Coffee, green",656,2023,VNM,imports_by_farm_origin,t,140757.30444847303
 USA,baseline,"Coffee, green",656,2023,ZMB,imports_by_farm_origin,t,1831.42569055171
 USA,baseline,"Coffee, green",656,2023,ZWE,imports_by_farm_origin,t,0.016582387084674775
-USA,baseline,"Coir, raw",813,2023,BRA,imports_reported,t,0.02
-USA,baseline,"Coir, raw",813,2023,CAN,imports_reported,t,2.45
-USA,baseline,"Coir, raw",813,2023,CHN,imports_reported,t,2.05
-USA,baseline,"Coir, raw",813,2023,IND,imports_reported,t,75645.13
-USA,baseline,"Coir, raw",813,2023,ITA,imports_reported,t,0.01
-USA,baseline,"Coir, raw",813,2023,LKA,imports_reported,t,9.22
-USA,baseline,"Coir, raw",813,2023,THA,imports_reported,t,5.2
-USA,baseline,"Coir, raw",813,2023,IND,imports_by_producer,t,70906.17518283747
-USA,baseline,"Coir, raw",813,2023,LKA,imports_by_producer,t,9.268367387972344
-USA,baseline,"Coir, raw",813,2023,THA,imports_by_producer,t,5.155562366973826
-USA,baseline,"Coir, raw",813,2023,IND,imports_by_farm_origin,t,70906.17518283747
-USA,baseline,"Coir, raw",813,2023,LKA,imports_by_farm_origin,t,9.268367387972344
-USA,baseline,"Coir, raw",813,2023,THA,imports_by_farm_origin,t,5.155562366973826
 USA,baseline,"Communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products.",110,2023,ALB,imports_reported,t,4.11
 USA,baseline,"Communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products.",110,2023,ARG,imports_reported,t,18.5
 USA,baseline,"Communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products.",110,2023,ARM,imports_reported,t,5.05
@@ -76619,30 +75436,6 @@ USA,baseline,Copra,251,2023,TZA,imports_by_farm_origin,t,1.2556048044414125e-08
 USA,baseline,Copra,251,2023,VCT,imports_by_farm_origin,t,3.814400430150059e-11
 USA,baseline,Copra,251,2023,VNM,imports_by_farm_origin,t,26.760967025868563
 USA,baseline,Copra,251,2023,WSM,imports_by_farm_origin,t,344.85577676879956
-USA,baseline,"Cotton lint, ginned",767,2023,ARE,imports_reported,t,2.5
-USA,baseline,"Cotton lint, ginned",767,2023,AUT,imports_reported,t,0.02
-USA,baseline,"Cotton lint, ginned",767,2023,BFA,imports_reported,t,11050.0
-USA,baseline,"Cotton lint, ginned",767,2023,CAN,imports_reported,t,0.06
-USA,baseline,"Cotton lint, ginned",767,2023,CHE,imports_reported,t,8.48
-USA,baseline,"Cotton lint, ginned",767,2023,DEU,imports_reported,t,2.79
-USA,baseline,"Cotton lint, ginned",767,2023,DNK,imports_reported,t,0.05
-USA,baseline,"Cotton lint, ginned",767,2023,EGY,imports_reported,t,64.34
-USA,baseline,"Cotton lint, ginned",767,2023,ESP,imports_reported,t,0.06
-USA,baseline,"Cotton lint, ginned",767,2023,FRA,imports_reported,t,0.19
-USA,baseline,"Cotton lint, ginned",767,2023,GBR,imports_reported,t,0.89
-USA,baseline,"Cotton lint, ginned",767,2023,GHA,imports_reported,t,0.32
-USA,baseline,"Cotton lint, ginned",767,2023,IDN,imports_reported,t,0.04
-USA,baseline,"Cotton lint, ginned",767,2023,IND,imports_reported,t,1.01
-USA,baseline,"Cotton lint, ginned",767,2023,ISR,imports_reported,t,0.28
-USA,baseline,"Cotton lint, ginned",767,2023,ITA,imports_reported,t,1.53
-USA,baseline,"Cotton lint, ginned",767,2023,KOR,imports_reported,t,2.03
-USA,baseline,"Cotton lint, ginned",767,2023,NLD,imports_reported,t,0.48
-USA,baseline,"Cotton lint, ginned",767,2023,PRT,imports_reported,t,0.5
-USA,baseline,"Cotton lint, ginned",767,2023,ROU,imports_reported,t,0.03
-USA,baseline,"Cotton lint, ginned",767,2023,SWE,imports_reported,t,0.71
-USA,baseline,"Cotton lint, ginned",767,2023,THA,imports_reported,t,0.54
-USA,baseline,"Cotton lint, ginned",767,2023,TUR,imports_reported,t,7.61
-USA,baseline,"Cotton lint, ginned",767,2023,ZAF,imports_reported,t,0.02
 USA,baseline,Cotton seed,329,2023,ARE,imports_reported,t,27.01
 USA,baseline,Cotton seed,329,2023,AUS,imports_reported,t,43329.0
 USA,baseline,Cotton seed,329,2023,BEL,imports_reported,t,0.01
@@ -78178,13 +76971,6 @@ USA,baseline,"Figs, dried",570,2023,TUN,imports_by_farm_origin,t,0.5661687826832
 USA,baseline,"Figs, dried",570,2023,TUR,imports_by_farm_origin,t,14043.697518057239
 USA,baseline,"Figs, dried",570,2023,UZB,imports_by_farm_origin,t,0.0003675061800750574
 USA,baseline,"Figs, dried",570,2023,ZAF,imports_by_farm_origin,t,1.1928625385707705
-USA,baseline,"Flax, raw or retted",771,2023,CAN,imports_reported,t,17.12
-USA,baseline,"Flax, raw or retted",771,2023,FRA,imports_reported,t,0.14
-USA,baseline,"Flax, raw or retted",771,2023,GBR,imports_reported,t,0.04
-USA,baseline,"Flax, raw or retted",771,2023,ITA,imports_reported,t,0.03
-USA,baseline,"Flax, raw or retted",771,2023,POL,imports_reported,t,0.75
-USA,baseline,"Flax, raw or retted",771,2023,ROU,imports_reported,t,0.02
-USA,baseline,"Flax, raw or retted",771,2023,TUR,imports_reported,t,0.06
 USA,baseline,Flour of cassava,126,2023,AGO,imports_reported,t,7.22
 USA,baseline,Flour of cassava,126,2023,BRA,imports_reported,t,3498.12
 USA,baseline,Flour of cassava,126,2023,CAN,imports_reported,t,11.92
@@ -82656,22 +81442,6 @@ USA,baseline,"Juice of pineapples, concentrated",580,2023,UGA,imports_by_farm_or
 USA,baseline,"Juice of pineapples, concentrated",580,2023,USA,imports_by_farm_origin,t,0.02759879421720021
 USA,baseline,"Juice of pineapples, concentrated",580,2023,VNM,imports_by_farm_origin,t,473.6946578278857
 USA,baseline,"Juice of pineapples, concentrated",580,2023,ZAF,imports_by_farm_origin,t,183.40575587860076
-USA,baseline,"Jute, raw or retted",780,2023,CAN,imports_reported,t,0.04
-USA,baseline,"Jute, raw or retted",780,2023,ESP,imports_reported,t,0.03
-USA,baseline,"Jute, raw or retted",780,2023,FRA,imports_reported,t,0.42
-USA,baseline,"Jute, raw or retted",780,2023,GBR,imports_reported,t,0.1
-USA,baseline,"Jute, raw or retted",780,2023,IDN,imports_reported,t,16.78
-USA,baseline,"Jute, raw or retted",780,2023,IND,imports_reported,t,21.27
-USA,baseline,"Jute, raw or retted",780,2023,ITA,imports_reported,t,0.23
-USA,baseline,"Jute, raw or retted",780,2023,KEN,imports_reported,t,0.02
-USA,baseline,"Jute, raw or retted",780,2023,LKA,imports_reported,t,42.24
-USA,baseline,"Jute, raw or retted",780,2023,NLD,imports_reported,t,11.15
-USA,baseline,"Jute, raw or retted",780,2023,NOR,imports_reported,t,0.02
-USA,baseline,"Jute, raw or retted",780,2023,NZL,imports_reported,t,0.01
-USA,baseline,"Jute, raw or retted",780,2023,PAK,imports_reported,t,469.0
-USA,baseline,"Jute, raw or retted",780,2023,POL,imports_reported,t,0.47
-USA,baseline,"Jute, raw or retted",780,2023,THA,imports_reported,t,0.02
-USA,baseline,"Jute, raw or retted",780,2023,TUR,imports_reported,t,6.4
 USA,baseline,Kiwi fruit,592,2023,BRA,imports_reported,t,0.03
 USA,baseline,Kiwi fruit,592,2023,ESP,imports_reported,t,113.4
 USA,baseline,Kiwi fruit,592,2023,FRA,imports_reported,t,0.29
@@ -85829,69 +84599,6 @@ USA,baseline,Natural honey,1182,2023,VEN,imports_by_farm_origin,t,0.001449229803
 USA,baseline,Natural honey,1182,2023,VNM,imports_by_farm_origin,t,9445.487657616719
 USA,baseline,Natural honey,1182,2023,ZAF,imports_by_farm_origin,t,2.436394312010625
 USA,baseline,Natural honey,1182,2023,ZMB,imports_by_farm_origin,t,231.04740960404004
-USA,baseline,Natural rubber in primary forms,836,2023,AUT,imports_reported,t,0.08
-USA,baseline,Natural rubber in primary forms,836,2023,BEL,imports_reported,t,0.08
-USA,baseline,Natural rubber in primary forms,836,2023,BRA,imports_reported,t,0.08
-USA,baseline,Natural rubber in primary forms,836,2023,CAN,imports_reported,t,80.99
-USA,baseline,Natural rubber in primary forms,836,2023,CHE,imports_reported,t,0.01
-USA,baseline,Natural rubber in primary forms,836,2023,CMR,imports_reported,t,1907.26
-USA,baseline,Natural rubber in primary forms,836,2023,DEU,imports_reported,t,183.49
-USA,baseline,Natural rubber in primary forms,836,2023,DNK,imports_reported,t,53.25
-USA,baseline,Natural rubber in primary forms,836,2023,ESP,imports_reported,t,101.77
-USA,baseline,Natural rubber in primary forms,836,2023,FIN,imports_reported,t,0.07
-USA,baseline,Natural rubber in primary forms,836,2023,FRA,imports_reported,t,8.57
-USA,baseline,Natural rubber in primary forms,836,2023,GBR,imports_reported,t,23.49
-USA,baseline,Natural rubber in primary forms,836,2023,GRC,imports_reported,t,0.01
-USA,baseline,Natural rubber in primary forms,836,2023,GTM,imports_reported,t,9542.25
-USA,baseline,Natural rubber in primary forms,836,2023,IND,imports_reported,t,43.12
-USA,baseline,Natural rubber in primary forms,836,2023,IRL,imports_reported,t,0.17
-USA,baseline,Natural rubber in primary forms,836,2023,ITA,imports_reported,t,8.44
-USA,baseline,Natural rubber in primary forms,836,2023,KOR,imports_reported,t,0.16
-USA,baseline,Natural rubber in primary forms,836,2023,LKA,imports_reported,t,0.11
-USA,baseline,Natural rubber in primary forms,836,2023,MEX,imports_reported,t,745.14
-USA,baseline,Natural rubber in primary forms,836,2023,MYS,imports_reported,t,33.92
-USA,baseline,Natural rubber in primary forms,836,2023,NLD,imports_reported,t,1.97
-USA,baseline,Natural rubber in primary forms,836,2023,PRT,imports_reported,t,0.02
-USA,baseline,Natural rubber in primary forms,836,2023,SWE,imports_reported,t,15.6
-USA,baseline,Natural rubber in primary forms,836,2023,THA,imports_reported,t,6606.02
-USA,baseline,Natural rubber in primary forms,836,2023,TUR,imports_reported,t,0.03
-USA,baseline,Natural rubber in primary forms,836,2023,VNM,imports_reported,t,7193.11
-USA,baseline,Natural rubber in primary forms,836,2023,BRA,imports_by_producer,t,0.07387135566066658
-USA,baseline,Natural rubber in primary forms,836,2023,CHN,imports_by_producer,t,0.35596509021714096
-USA,baseline,Natural rubber in primary forms,836,2023,CIV,imports_by_producer,t,213.40700779132334
-USA,baseline,Natural rubber in primary forms,836,2023,CMR,imports_by_producer,t,1780.5571503974782
-USA,baseline,Natural rubber in primary forms,836,2023,COD,imports_by_producer,t,0.06167783145207943
-USA,baseline,Natural rubber in primary forms,836,2023,COL,imports_by_producer,t,1.5043861266184226
-USA,baseline,Natural rubber in primary forms,836,2023,GHA,imports_by_producer,t,0.8283294563845981
-USA,baseline,Natural rubber in primary forms,836,2023,GTM,imports_by_producer,t,8832.164879559854
-USA,baseline,Natural rubber in primary forms,836,2023,IDN,imports_by_producer,t,4.621725395677898
-USA,baseline,Natural rubber in primary forms,836,2023,IND,imports_by_producer,t,38.49361888255074
-USA,baseline,Natural rubber in primary forms,836,2023,KHM,imports_by_producer,t,6.6789528030814775
-USA,baseline,Natural rubber in primary forms,836,2023,LAO,imports_by_producer,t,0.013593925742477494
-USA,baseline,Natural rubber in primary forms,836,2023,LKA,imports_by_producer,t,1.2074676896061276
-USA,baseline,Natural rubber in primary forms,836,2023,MEX,imports_by_producer,t,503.91945704667137
-USA,baseline,Natural rubber in primary forms,836,2023,MMR,imports_by_producer,t,0.15506482000065064
-USA,baseline,Natural rubber in primary forms,836,2023,MYS,imports_by_producer,t,20.714418363743683
-USA,baseline,Natural rubber in primary forms,836,2023,THA,imports_by_producer,t,6229.02625222881
-USA,baseline,Natural rubber in primary forms,836,2023,VNM,imports_by_producer,t,6348.450744906251
-USA,baseline,Natural rubber in primary forms,836,2023,BRA,imports_by_farm_origin,t,0.07387135566066658
-USA,baseline,Natural rubber in primary forms,836,2023,CHN,imports_by_farm_origin,t,0.35596509021714096
-USA,baseline,Natural rubber in primary forms,836,2023,CIV,imports_by_farm_origin,t,213.40700779132334
-USA,baseline,Natural rubber in primary forms,836,2023,CMR,imports_by_farm_origin,t,1780.5571503974782
-USA,baseline,Natural rubber in primary forms,836,2023,COD,imports_by_farm_origin,t,0.06167783145207943
-USA,baseline,Natural rubber in primary forms,836,2023,COL,imports_by_farm_origin,t,1.5043861266184226
-USA,baseline,Natural rubber in primary forms,836,2023,GHA,imports_by_farm_origin,t,0.8283294563845981
-USA,baseline,Natural rubber in primary forms,836,2023,GTM,imports_by_farm_origin,t,8832.164879559854
-USA,baseline,Natural rubber in primary forms,836,2023,IDN,imports_by_farm_origin,t,4.621725395677898
-USA,baseline,Natural rubber in primary forms,836,2023,IND,imports_by_farm_origin,t,38.49361888255074
-USA,baseline,Natural rubber in primary forms,836,2023,KHM,imports_by_farm_origin,t,6.6789528030814775
-USA,baseline,Natural rubber in primary forms,836,2023,LAO,imports_by_farm_origin,t,0.013593925742477494
-USA,baseline,Natural rubber in primary forms,836,2023,LKA,imports_by_farm_origin,t,1.2074676896061276
-USA,baseline,Natural rubber in primary forms,836,2023,MEX,imports_by_farm_origin,t,503.91945704667137
-USA,baseline,Natural rubber in primary forms,836,2023,MMR,imports_by_farm_origin,t,0.15506482000065064
-USA,baseline,Natural rubber in primary forms,836,2023,MYS,imports_by_farm_origin,t,20.714418363743683
-USA,baseline,Natural rubber in primary forms,836,2023,THA,imports_by_farm_origin,t,6229.02625222881
-USA,baseline,Natural rubber in primary forms,836,2023,VNM,imports_by_farm_origin,t,6348.450744906251
 USA,baseline,"Nutmeg, mace, cardamoms, raw",702,2023,ARE,imports_reported,t,11.78
 USA,baseline,"Nutmeg, mace, cardamoms, raw",702,2023,BRA,imports_reported,t,0.1
 USA,baseline,"Nutmeg, mace, cardamoms, raw",702,2023,CAN,imports_reported,t,154.88
@@ -87723,46 +86430,6 @@ USA,baseline,"Other citrus fruit, n.e.c.",512,2023,THA,imports_by_farm_origin,t,
 USA,baseline,"Other citrus fruit, n.e.c.",512,2023,TUR,imports_by_farm_origin,t,0.7347242448306163
 USA,baseline,"Other citrus fruit, n.e.c.",512,2023,TZA,imports_by_farm_origin,t,2.114888534796974
 USA,baseline,"Other citrus fruit, n.e.c.",512,2023,ZAF,imports_by_farm_origin,t,0.040537444168315485
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,BEL,imports_reported,t,0.01
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,BRA,imports_reported,t,9.16
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,CAN,imports_reported,t,624.22
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,CHN,imports_reported,t,3.98
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,CRI,imports_reported,t,0.05
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,DEU,imports_reported,t,76.07
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,DNK,imports_reported,t,0.15
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,ECU,imports_reported,t,0.02
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,ESP,imports_reported,t,12.14
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,FRA,imports_reported,t,0.07
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,GBR,imports_reported,t,7.43
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,GHA,imports_reported,t,0.01
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,GTM,imports_reported,t,2.55
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,IDN,imports_reported,t,34.86
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,IND,imports_reported,t,49.99
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,ITA,imports_reported,t,982.31
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,LKA,imports_reported,t,22055.15
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,MDG,imports_reported,t,83.34
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,MEX,imports_reported,t,818.84
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,MYS,imports_reported,t,6.1
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,NLD,imports_reported,t,1828.91
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,POL,imports_reported,t,0.09
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,SGP,imports_reported,t,72.15
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,SWE,imports_reported,t,0.12
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,TUR,imports_reported,t,0.02
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,VNM,imports_reported,t,180.3
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,BRA,imports_by_producer,t,62.25473418157267
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,CAN,imports_by_producer,t,413.068049332401
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,KHM,imports_by_producer,t,0.0024268889816130537
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,LKA,imports_by_producer,t,21771.12385821029
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,MDG,imports_by_producer,t,110.59295628068189
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,VNM,imports_by_producer,t,175.45030286422326
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,ZAF,imports_by_producer,t,0.04665426268498657
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,BRA,imports_by_farm_origin,t,62.25473418157267
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,CAN,imports_by_farm_origin,t,413.068049332401
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,KHM,imports_by_farm_origin,t,0.0024268889816130537
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,LKA,imports_by_farm_origin,t,21771.12385821029
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,MDG,imports_by_farm_origin,t,110.59295628068189
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,VNM,imports_by_farm_origin,t,175.45030286422326
-USA,baseline,"Other fibre crops, raw, n.e.c.",821,2023,ZAF,imports_by_farm_origin,t,0.04665426268498657
 USA,baseline,Other fructose and syrup,166,2023,ARE,imports_reported,t,0.01
 USA,baseline,Other fructose and syrup,166,2023,ARM,imports_reported,t,0.14
 USA,baseline,Other fructose and syrup,166,2023,AUT,imports_reported,t,0.01
@@ -92665,11 +91332,6 @@ USA,baseline,"Pumpkins, squash and gourds",394,2023,TUR,imports_by_farm_origin,t
 USA,baseline,"Pumpkins, squash and gourds",394,2023,TWN,imports_by_farm_origin,t,0.11900368130668944
 USA,baseline,"Pumpkins, squash and gourds",394,2023,URY,imports_by_farm_origin,t,0.003150962248549767
 USA,baseline,"Pumpkins, squash and gourds",394,2023,ZAF,imports_by_farm_origin,t,0.13311038482059445
-USA,baseline,"Pyrethrum, dried flowers",754,2023,BHS,imports_reported,t,1.78
-USA,baseline,"Pyrethrum, dried flowers",754,2023,CHE,imports_reported,t,0.4
-USA,baseline,"Pyrethrum, dried flowers",754,2023,FJI,imports_reported,t,318.82
-USA,baseline,"Pyrethrum, dried flowers",754,2023,LKA,imports_reported,t,1.11
-USA,baseline,"Pyrethrum, dried flowers",754,2023,PER,imports_reported,t,34.13
 USA,baseline,Quinces,523,2023,PAK,imports_reported,t,0.05
 USA,baseline,Quinoa,92,2023,BEL,imports_reported,t,14.4
 USA,baseline,Quinoa,92,2023,BOL,imports_reported,t,10506.3
@@ -93394,10 +92056,6 @@ USA,baseline,Raw milk of cattle,882,2023,TTO,imports_by_farm_origin,t,0.01351171
 USA,baseline,Raw milk of cattle,882,2023,TUR,imports_by_farm_origin,t,3.03915197935155
 USA,baseline,Raw milk of cattle,882,2023,UKR,imports_by_farm_origin,t,44.88347115750084
 USA,baseline,Raw milk of cattle,882,2023,ZAF,imports_by_farm_origin,t,0.017895419255762008
-USA,baseline,Raw silk (not thrown),1186,2023,CHN,imports_reported,t,0.06
-USA,baseline,Raw silk (not thrown),1186,2023,ITA,imports_reported,t,0.65
-USA,baseline,Raw silk (not thrown),1186,2023,NZL,imports_reported,t,0.01
-USA,baseline,Raw silk (not thrown),1186,2023,PER,imports_reported,t,0.15
 USA,baseline,Refined sugar,164,2023,ARE,imports_reported,t,173.46
 USA,baseline,Refined sugar,164,2023,ARM,imports_reported,t,2.8
 USA,baseline,Refined sugar,164,2023,AUS,imports_reported,t,9.26
@@ -94668,61 +93326,6 @@ USA,baseline,Sesame seed,289,2023,TZA,imports_by_farm_origin,t,100.8119886917709
 USA,baseline,Sesame seed,289,2023,UGA,imports_by_farm_origin,t,215.32103655423072
 USA,baseline,Sesame seed,289,2023,VNM,imports_by_farm_origin,t,28.34512772329061
 USA,baseline,Sesame seed,289,2023,ZWE,imports_by_farm_origin,t,0.03884845669244954
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,AUS,imports_reported,t,70.13
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,AUT,imports_reported,t,0.03
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,CAN,imports_reported,t,21.72
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,ESP,imports_reported,t,84.57
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,FRA,imports_reported,t,0.23
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,GBR,imports_reported,t,0.13
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,ITA,imports_reported,t,0.09
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,NZL,imports_reported,t,59.31
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,PAK,imports_reported,t,3.96
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,PER,imports_reported,t,0.03
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,SWE,imports_reported,t,0.02
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,TUR,imports_reported,t,0.27
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,ZAF,imports_reported,t,0.1
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,AUS,imports_by_producer,t,50.000854397553624
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,CAN,imports_by_producer,t,15.75517313639533
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,CHE,imports_by_producer,t,0.00952488740778557
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,GBR,imports_by_producer,t,0.3416861761539425
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,ISR,imports_by_producer,t,0.00969009719365664
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,JOR,imports_by_producer,t,0.03241081184943854
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,KEN,imports_by_producer,t,0.0037368693066813954
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,LSO,imports_by_producer,t,0.013872441481362572
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,MAR,imports_by_producer,t,0.0069034425830935
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,NOR,imports_by_producer,t,0.01463667213122294
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,NZL,imports_by_producer,t,43.378387854137564
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,PAK,imports_by_producer,t,2.7315916601913437
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,PER,imports_by_producer,t,0.024212332650008616
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,SAU,imports_by_producer,t,0.11029652693125128
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,TUN,imports_by_producer,t,2.263750264818526
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,TUR,imports_by_producer,t,0.2098977211074032
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,URY,imports_by_producer,t,0.001199949098591271
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,ZAF,imports_by_producer,t,0.09982786361279647
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,AUS,imports_by_farm_origin,t,50.000854397553624
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,CAN,imports_by_farm_origin,t,15.75517313639533
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,CHE,imports_by_farm_origin,t,0.00952488740778557
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,GBR,imports_by_farm_origin,t,0.3416861761539425
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,ISR,imports_by_farm_origin,t,0.00969009719365664
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,JOR,imports_by_farm_origin,t,0.03241081184943854
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,KEN,imports_by_farm_origin,t,0.0037368693066813954
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,LSO,imports_by_farm_origin,t,0.013872441481362572
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,MAR,imports_by_farm_origin,t,0.0069034425830935
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,NOR,imports_by_farm_origin,t,0.01463667213122294
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,NZL,imports_by_farm_origin,t,43.378387854137564
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,PAK,imports_by_farm_origin,t,2.7315916601913437
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,PER,imports_by_farm_origin,t,0.024212332650008616
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,SAU,imports_by_farm_origin,t,0.11029652693125128
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,TUN,imports_by_farm_origin,t,2.263750264818526
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,TUR,imports_by_farm_origin,t,0.2098977211074032
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,URY,imports_by_farm_origin,t,0.001199949098591271
-USA,baseline,"Shorn wool, greasy, including fleece-washed shorn wool",987,2023,ZAF,imports_by_farm_origin,t,0.09982786361279647
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2023,GBR,imports_reported,t,1.17
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2023,ITA,imports_reported,t,0.01
-USA,baseline,Silk-worm cocoons suitable for reeling,1185,2023,KEN,imports_reported,t,0.18
-USA,baseline,"Sisal, raw",789,2023,KEN,imports_reported,t,0.54
-USA,baseline,"Sisal, raw",789,2023,KEN,imports_by_producer,t,0.54
-USA,baseline,"Sisal, raw",789,2023,KEN,imports_by_farm_origin,t,0.54
 USA,baseline,Skim milk and whey powder,898,2023,ARE,imports_reported,t,35.06
 USA,baseline,Skim milk and whey powder,898,2023,AUT,imports_reported,t,36.83
 USA,baseline,Skim milk and whey powder,898,2023,BEL,imports_reported,t,3.07
@@ -97726,44 +96329,6 @@ USA,baseline,Triticale,97,2023,CAN,imports_by_producer,t,6419.320128857423
 USA,baseline,Triticale,97,2023,GBR,imports_by_producer,t,0.0094407278457052
 USA,baseline,Triticale,97,2023,CAN,imports_by_farm_origin,t,6419.320128857423
 USA,baseline,Triticale,97,2023,GBR,imports_by_farm_origin,t,0.0094407278457052
-USA,baseline,"True hemp, raw or retted",777,2023,AUT,imports_reported,t,0.01
-USA,baseline,"True hemp, raw or retted",777,2023,BEL,imports_reported,t,44.46
-USA,baseline,"True hemp, raw or retted",777,2023,CAN,imports_reported,t,684.2
-USA,baseline,"True hemp, raw or retted",777,2023,CHN,imports_reported,t,0.04
-USA,baseline,"True hemp, raw or retted",777,2023,DEU,imports_reported,t,24.34
-USA,baseline,"True hemp, raw or retted",777,2023,DNK,imports_reported,t,0.11
-USA,baseline,"True hemp, raw or retted",777,2023,ESP,imports_reported,t,0.01
-USA,baseline,"True hemp, raw or retted",777,2023,FRA,imports_reported,t,426.77
-USA,baseline,"True hemp, raw or retted",777,2023,GBR,imports_reported,t,0.08
-USA,baseline,"True hemp, raw or retted",777,2023,ITA,imports_reported,t,0.05
-USA,baseline,"True hemp, raw or retted",777,2023,JAM,imports_reported,t,0.07
-USA,baseline,"True hemp, raw or retted",777,2023,LTU,imports_reported,t,3.9
-USA,baseline,"True hemp, raw or retted",777,2023,NZL,imports_reported,t,2.77
-USA,baseline,"True hemp, raw or retted",777,2023,ROU,imports_reported,t,0.24
-USA,baseline,"True hemp, raw or retted",777,2023,SWE,imports_reported,t,0.05
-USA,baseline,"True hemp, raw or retted",777,2023,ZAF,imports_reported,t,0.01
-USA,baseline,"True hemp, raw or retted",777,2023,AUT,imports_by_producer,t,0.0771887886555088
-USA,baseline,"True hemp, raw or retted",777,2023,CHN,imports_by_producer,t,0.24623962431929508
-USA,baseline,"True hemp, raw or retted",777,2023,CZE,imports_by_producer,t,0.0014370678327588946
-USA,baseline,"True hemp, raw or retted",777,2023,ESP,imports_by_producer,t,0.0020003195485844894
-USA,baseline,"True hemp, raw or retted",777,2023,FRA,imports_by_producer,t,486.81035003386233
-USA,baseline,"True hemp, raw or retted",777,2023,ITA,imports_by_producer,t,0.1253232597600572
-USA,baseline,"True hemp, raw or retted",777,2023,LTU,imports_by_producer,t,2.068778039302174
-USA,baseline,"True hemp, raw or retted",777,2023,NLD,imports_by_producer,t,15.096643789482659
-USA,baseline,"True hemp, raw or retted",777,2023,POL,imports_by_producer,t,0.19930647622378322
-USA,baseline,"True hemp, raw or retted",777,2023,ROU,imports_by_producer,t,1.3113785533109907
-USA,baseline,"True hemp, raw or retted",777,2023,UKR,imports_by_producer,t,0.7054810642278326
-USA,baseline,"True hemp, raw or retted",777,2023,AUT,imports_by_farm_origin,t,0.0771887886555088
-USA,baseline,"True hemp, raw or retted",777,2023,CHN,imports_by_farm_origin,t,0.24623962431929508
-USA,baseline,"True hemp, raw or retted",777,2023,CZE,imports_by_farm_origin,t,0.0014370678327588946
-USA,baseline,"True hemp, raw or retted",777,2023,ESP,imports_by_farm_origin,t,0.0020003195485844894
-USA,baseline,"True hemp, raw or retted",777,2023,FRA,imports_by_farm_origin,t,486.81035003386233
-USA,baseline,"True hemp, raw or retted",777,2023,ITA,imports_by_farm_origin,t,0.1253232597600572
-USA,baseline,"True hemp, raw or retted",777,2023,LTU,imports_by_farm_origin,t,2.068778039302174
-USA,baseline,"True hemp, raw or retted",777,2023,NLD,imports_by_farm_origin,t,15.096643789482659
-USA,baseline,"True hemp, raw or retted",777,2023,POL,imports_by_farm_origin,t,0.19930647622378322
-USA,baseline,"True hemp, raw or retted",777,2023,ROU,imports_by_farm_origin,t,1.3113785533109907
-USA,baseline,"True hemp, raw or retted",777,2023,UKR,imports_by_farm_origin,t,0.7054810642278326
 USA,baseline,"Uncooked pasta, not stuffed or otherwise prepared",18,2023,ALB,imports_reported,t,9.43
 USA,baseline,"Uncooked pasta, not stuffed or otherwise prepared",18,2023,ARE,imports_reported,t,356.75
 USA,baseline,"Uncooked pasta, not stuffed or otherwise prepared",18,2023,ARG,imports_reported,t,474.84
@@ -98325,190 +96890,6 @@ USA,baseline,"Undenatured ethyl alcohol of an alcoholic strength by volume of le
 USA,baseline,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",634,2023,ZAF,imports_by_farm_origin,t,2603.2215387477218
 USA,baseline,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",634,2023,ZMB,imports_by_farm_origin,t,0.25598699882953063
 USA,baseline,"Undenatured ethyl alcohol of an alcoholic strength by volume of less than 80% vol; spirits, liqueurs and other spirituous beverages",634,2023,ZWE,imports_by_farm_origin,t,0.2592987492910892
-USA,baseline,Unmanufactured tobacco,826,2023,ARE,imports_reported,t,2.31
-USA,baseline,Unmanufactured tobacco,826,2023,ARG,imports_reported,t,1783.55
-USA,baseline,Unmanufactured tobacco,826,2023,ATG,imports_reported,t,0.01
-USA,baseline,Unmanufactured tobacco,826,2023,BEL,imports_reported,t,229.4
-USA,baseline,Unmanufactured tobacco,826,2023,BGR,imports_reported,t,3178.99
-USA,baseline,Unmanufactured tobacco,826,2023,BRA,imports_reported,t,32819.99
-USA,baseline,Unmanufactured tobacco,826,2023,CAN,imports_reported,t,19100.3
-USA,baseline,Unmanufactured tobacco,826,2023,CHE,imports_reported,t,40.18
-USA,baseline,Unmanufactured tobacco,826,2023,CHN,imports_reported,t,138.6
-USA,baseline,Unmanufactured tobacco,826,2023,COL,imports_reported,t,19.05
-USA,baseline,Unmanufactured tobacco,826,2023,DEU,imports_reported,t,140.73
-USA,baseline,Unmanufactured tobacco,826,2023,DNK,imports_reported,t,18.44
-USA,baseline,Unmanufactured tobacco,826,2023,DOM,imports_reported,t,2401.35
-USA,baseline,Unmanufactured tobacco,826,2023,ECU,imports_reported,t,0.33
-USA,baseline,Unmanufactured tobacco,826,2023,ESP,imports_reported,t,92.02
-USA,baseline,Unmanufactured tobacco,826,2023,GBR,imports_reported,t,0.36
-USA,baseline,Unmanufactured tobacco,826,2023,GRC,imports_reported,t,1302.75
-USA,baseline,Unmanufactured tobacco,826,2023,GTM,imports_reported,t,7822.41
-USA,baseline,Unmanufactured tobacco,826,2023,HND,imports_reported,t,238.46
-USA,baseline,Unmanufactured tobacco,826,2023,IDN,imports_reported,t,2162.44
-USA,baseline,Unmanufactured tobacco,826,2023,IND,imports_reported,t,5407.54
-USA,baseline,Unmanufactured tobacco,826,2023,IRL,imports_reported,t,0.04
-USA,baseline,Unmanufactured tobacco,826,2023,ITA,imports_reported,t,811.84
-USA,baseline,Unmanufactured tobacco,826,2023,LBN,imports_reported,t,3.01
-USA,baseline,Unmanufactured tobacco,826,2023,LKA,imports_reported,t,109.41
-USA,baseline,Unmanufactured tobacco,826,2023,MEX,imports_reported,t,504.5
-USA,baseline,Unmanufactured tobacco,826,2023,MKD,imports_reported,t,1331.98
-USA,baseline,Unmanufactured tobacco,826,2023,MOZ,imports_reported,t,1272.64
-USA,baseline,Unmanufactured tobacco,826,2023,MWI,imports_reported,t,3674.25
-USA,baseline,Unmanufactured tobacco,826,2023,NIC,imports_reported,t,119.31
-USA,baseline,Unmanufactured tobacco,826,2023,NLD,imports_reported,t,30.62
-USA,baseline,Unmanufactured tobacco,826,2023,PAK,imports_reported,t,0.5
-USA,baseline,Unmanufactured tobacco,826,2023,PAN,imports_reported,t,0.61
-USA,baseline,Unmanufactured tobacco,826,2023,PER,imports_reported,t,15.36
-USA,baseline,Unmanufactured tobacco,826,2023,PHL,imports_reported,t,2042.36
-USA,baseline,Unmanufactured tobacco,826,2023,POL,imports_reported,t,4.03
-USA,baseline,Unmanufactured tobacco,826,2023,PRY,imports_reported,t,190.25
-USA,baseline,Unmanufactured tobacco,826,2023,PSE,imports_reported,t,291.03
-USA,baseline,Unmanufactured tobacco,826,2023,SGP,imports_reported,t,0.01
-USA,baseline,Unmanufactured tobacco,826,2023,SWE,imports_reported,t,0.01
-USA,baseline,Unmanufactured tobacco,826,2023,THA,imports_reported,t,969.27
-USA,baseline,Unmanufactured tobacco,826,2023,TUR,imports_reported,t,7689.01
-USA,baseline,Unmanufactured tobacco,826,2023,TZA,imports_reported,t,712.44
-USA,baseline,Unmanufactured tobacco,826,2023,ZAF,imports_reported,t,7.68
-USA,baseline,Unmanufactured tobacco,826,2023,ZMB,imports_reported,t,277.2
-USA,baseline,Unmanufactured tobacco,826,2023,ZWE,imports_reported,t,4762.65
-USA,baseline,Unmanufactured tobacco,826,2023,ARE,imports_by_producer,t,0.08742757068283241
-USA,baseline,Unmanufactured tobacco,826,2023,ARG,imports_by_producer,t,1523.9964952642365
-USA,baseline,Unmanufactured tobacco,826,2023,ARM,imports_by_producer,t,0.020249879120458916
-USA,baseline,Unmanufactured tobacco,826,2023,AZE,imports_by_producer,t,24.666352097856354
-USA,baseline,Unmanufactured tobacco,826,2023,BGR,imports_by_producer,t,345.6793199167685
-USA,baseline,Unmanufactured tobacco,826,2023,BIH,imports_by_producer,t,4.862497457010867
-USA,baseline,Unmanufactured tobacco,826,2023,BRA,imports_by_producer,t,22308.68195792959
-USA,baseline,Unmanufactured tobacco,826,2023,CAN,imports_by_producer,t,9414.465985959845
-USA,baseline,Unmanufactured tobacco,826,2023,CHE,imports_by_producer,t,0.8696733059268129
-USA,baseline,Unmanufactured tobacco,826,2023,CHN,imports_by_producer,t,799.8242568294067
-USA,baseline,Unmanufactured tobacco,826,2023,CMR,imports_by_producer,t,0.7893119464606774
-USA,baseline,Unmanufactured tobacco,826,2023,COD,imports_by_producer,t,0.0293680354583859
-USA,baseline,Unmanufactured tobacco,826,2023,COL,imports_by_producer,t,21.34440131291629
-USA,baseline,Unmanufactured tobacco,826,2023,DOM,imports_by_producer,t,367.81659064462724
-USA,baseline,Unmanufactured tobacco,826,2023,ECU,imports_by_producer,t,102.65499360658478
-USA,baseline,Unmanufactured tobacco,826,2023,ESP,imports_by_producer,t,86.39381296165243
-USA,baseline,Unmanufactured tobacco,826,2023,ETH,imports_by_producer,t,0.15535168576660516
-USA,baseline,Unmanufactured tobacco,826,2023,FRA,imports_by_producer,t,1.1584007553550784
-USA,baseline,Unmanufactured tobacco,826,2023,GEO,imports_by_producer,t,0.005828172980259399
-USA,baseline,Unmanufactured tobacco,826,2023,GRC,imports_by_producer,t,386.06510565745674
-USA,baseline,Unmanufactured tobacco,826,2023,GTM,imports_by_producer,t,4883.965210792735
-USA,baseline,Unmanufactured tobacco,826,2023,HND,imports_by_producer,t,133.46558920653948
-USA,baseline,Unmanufactured tobacco,826,2023,HRV,imports_by_producer,t,23.82700589767567
-USA,baseline,Unmanufactured tobacco,826,2023,HUN,imports_by_producer,t,1.030564220433229
-USA,baseline,Unmanufactured tobacco,826,2023,IDN,imports_by_producer,t,1087.7467660800926
-USA,baseline,Unmanufactured tobacco,826,2023,IND,imports_by_producer,t,4457.806754359651
-USA,baseline,Unmanufactured tobacco,826,2023,ITA,imports_by_producer,t,334.362331527402
-USA,baseline,Unmanufactured tobacco,826,2023,JOR,imports_by_producer,t,0.07445336492760189
-USA,baseline,Unmanufactured tobacco,826,2023,JPN,imports_by_producer,t,40.852130056685446
-USA,baseline,Unmanufactured tobacco,826,2023,KAZ,imports_by_producer,t,0.12965109101190644
-USA,baseline,Unmanufactured tobacco,826,2023,KEN,imports_by_producer,t,9.115441423212424
-USA,baseline,Unmanufactured tobacco,826,2023,KGZ,imports_by_producer,t,1.0022696929817336
-USA,baseline,Unmanufactured tobacco,826,2023,KHM,imports_by_producer,t,1.5298214808707145
-USA,baseline,Unmanufactured tobacco,826,2023,KOR,imports_by_producer,t,11.12586132386554
-USA,baseline,Unmanufactured tobacco,826,2023,LAO,imports_by_producer,t,0.21736468197624936
-USA,baseline,Unmanufactured tobacco,826,2023,LBN,imports_by_producer,t,78.86881852239485
-USA,baseline,Unmanufactured tobacco,826,2023,LKA,imports_by_producer,t,52.92304150117139
-USA,baseline,Unmanufactured tobacco,826,2023,MAR,imports_by_producer,t,0.03863823129431885
-USA,baseline,Unmanufactured tobacco,826,2023,MDA,imports_by_producer,t,0.09732875610576809
-USA,baseline,Unmanufactured tobacco,826,2023,MEX,imports_by_producer,t,154.93308617433786
-USA,baseline,Unmanufactured tobacco,826,2023,MKD,imports_by_producer,t,1263.9864414983435
-USA,baseline,Unmanufactured tobacco,826,2023,MMR,imports_by_producer,t,3.492030684380125
-USA,baseline,Unmanufactured tobacco,826,2023,MOZ,imports_by_producer,t,1140.687379735531
-USA,baseline,Unmanufactured tobacco,826,2023,MWI,imports_by_producer,t,2629.254386181532
-USA,baseline,Unmanufactured tobacco,826,2023,MYS,imports_by_producer,t,0.0025452666079585733
-USA,baseline,Unmanufactured tobacco,826,2023,NIC,imports_by_producer,t,73.29561760176742
-USA,baseline,Unmanufactured tobacco,826,2023,OMN,imports_by_producer,t,0.0039637424102650825
-USA,baseline,Unmanufactured tobacco,826,2023,PAK,imports_by_producer,t,203.22452714559023
-USA,baseline,Unmanufactured tobacco,826,2023,PAN,imports_by_producer,t,6.833820380121483
-USA,baseline,Unmanufactured tobacco,826,2023,PER,imports_by_producer,t,13.659813069494875
-USA,baseline,Unmanufactured tobacco,826,2023,PHL,imports_by_producer,t,870.1551099893748
-USA,baseline,Unmanufactured tobacco,826,2023,POL,imports_by_producer,t,32.76124395071735
-USA,baseline,Unmanufactured tobacco,826,2023,PRY,imports_by_producer,t,16.018923439295687
-USA,baseline,Unmanufactured tobacco,826,2023,ROU,imports_by_producer,t,0.12347131073766784
-USA,baseline,Unmanufactured tobacco,826,2023,SRB,imports_by_producer,t,29.08458264231439
-USA,baseline,Unmanufactured tobacco,826,2023,THA,imports_by_producer,t,645.2567989736882
-USA,baseline,Unmanufactured tobacco,826,2023,TJK,imports_by_producer,t,0.0010709448130408303
-USA,baseline,Unmanufactured tobacco,826,2023,TUN,imports_by_producer,t,0.051158896177855004
-USA,baseline,Unmanufactured tobacco,826,2023,TUR,imports_by_producer,t,2907.422018030915
-USA,baseline,Unmanufactured tobacco,826,2023,TWN,imports_by_producer,t,0.030573635522028964
-USA,baseline,Unmanufactured tobacco,826,2023,TZA,imports_by_producer,t,668.2245348421133
-USA,baseline,Unmanufactured tobacco,826,2023,UGA,imports_by_producer,t,33.76476617020421
-USA,baseline,Unmanufactured tobacco,826,2023,UKR,imports_by_producer,t,2.6777495034893675
-USA,baseline,Unmanufactured tobacco,826,2023,URY,imports_by_producer,t,2.724372747885278
-USA,baseline,Unmanufactured tobacco,826,2023,UZB,imports_by_producer,t,0.3255328179913486
-USA,baseline,Unmanufactured tobacco,826,2023,VNM,imports_by_producer,t,39.54288201896875
-USA,baseline,Unmanufactured tobacco,826,2023,ZAF,imports_by_producer,t,1.1227070495588785
-USA,baseline,Unmanufactured tobacco,826,2023,ZMB,imports_by_producer,t,306.85245259193175
-USA,baseline,Unmanufactured tobacco,826,2023,ZWE,imports_by_producer,t,3096.7103719061824
-USA,baseline,Unmanufactured tobacco,826,2023,ARE,imports_by_farm_origin,t,0.08742757068283241
-USA,baseline,Unmanufactured tobacco,826,2023,ARG,imports_by_farm_origin,t,1523.9964952642365
-USA,baseline,Unmanufactured tobacco,826,2023,ARM,imports_by_farm_origin,t,0.020249879120458916
-USA,baseline,Unmanufactured tobacco,826,2023,AZE,imports_by_farm_origin,t,24.666352097856354
-USA,baseline,Unmanufactured tobacco,826,2023,BGR,imports_by_farm_origin,t,345.6793199167685
-USA,baseline,Unmanufactured tobacco,826,2023,BIH,imports_by_farm_origin,t,4.862497457010867
-USA,baseline,Unmanufactured tobacco,826,2023,BRA,imports_by_farm_origin,t,22308.68195792959
-USA,baseline,Unmanufactured tobacco,826,2023,CAN,imports_by_farm_origin,t,9414.465985959845
-USA,baseline,Unmanufactured tobacco,826,2023,CHE,imports_by_farm_origin,t,0.8696733059268129
-USA,baseline,Unmanufactured tobacco,826,2023,CHN,imports_by_farm_origin,t,799.8242568294067
-USA,baseline,Unmanufactured tobacco,826,2023,CMR,imports_by_farm_origin,t,0.7893119464606774
-USA,baseline,Unmanufactured tobacco,826,2023,COD,imports_by_farm_origin,t,0.0293680354583859
-USA,baseline,Unmanufactured tobacco,826,2023,COL,imports_by_farm_origin,t,21.34440131291629
-USA,baseline,Unmanufactured tobacco,826,2023,DOM,imports_by_farm_origin,t,367.81659064462724
-USA,baseline,Unmanufactured tobacco,826,2023,ECU,imports_by_farm_origin,t,102.65499360658478
-USA,baseline,Unmanufactured tobacco,826,2023,ESP,imports_by_farm_origin,t,86.39381296165243
-USA,baseline,Unmanufactured tobacco,826,2023,ETH,imports_by_farm_origin,t,0.15535168576660516
-USA,baseline,Unmanufactured tobacco,826,2023,FRA,imports_by_farm_origin,t,1.1584007553550784
-USA,baseline,Unmanufactured tobacco,826,2023,GEO,imports_by_farm_origin,t,0.005828172980259399
-USA,baseline,Unmanufactured tobacco,826,2023,GRC,imports_by_farm_origin,t,386.06510565745674
-USA,baseline,Unmanufactured tobacco,826,2023,GTM,imports_by_farm_origin,t,4883.965210792735
-USA,baseline,Unmanufactured tobacco,826,2023,HND,imports_by_farm_origin,t,133.46558920653948
-USA,baseline,Unmanufactured tobacco,826,2023,HRV,imports_by_farm_origin,t,23.82700589767567
-USA,baseline,Unmanufactured tobacco,826,2023,HUN,imports_by_farm_origin,t,1.030564220433229
-USA,baseline,Unmanufactured tobacco,826,2023,IDN,imports_by_farm_origin,t,1087.7467660800926
-USA,baseline,Unmanufactured tobacco,826,2023,IND,imports_by_farm_origin,t,4457.806754359651
-USA,baseline,Unmanufactured tobacco,826,2023,ITA,imports_by_farm_origin,t,334.362331527402
-USA,baseline,Unmanufactured tobacco,826,2023,JOR,imports_by_farm_origin,t,0.07445336492760189
-USA,baseline,Unmanufactured tobacco,826,2023,JPN,imports_by_farm_origin,t,40.852130056685446
-USA,baseline,Unmanufactured tobacco,826,2023,KAZ,imports_by_farm_origin,t,0.12965109101190644
-USA,baseline,Unmanufactured tobacco,826,2023,KEN,imports_by_farm_origin,t,9.115441423212424
-USA,baseline,Unmanufactured tobacco,826,2023,KGZ,imports_by_farm_origin,t,1.0022696929817336
-USA,baseline,Unmanufactured tobacco,826,2023,KHM,imports_by_farm_origin,t,1.5298214808707145
-USA,baseline,Unmanufactured tobacco,826,2023,KOR,imports_by_farm_origin,t,11.12586132386554
-USA,baseline,Unmanufactured tobacco,826,2023,LAO,imports_by_farm_origin,t,0.21736468197624936
-USA,baseline,Unmanufactured tobacco,826,2023,LBN,imports_by_farm_origin,t,78.86881852239485
-USA,baseline,Unmanufactured tobacco,826,2023,LKA,imports_by_farm_origin,t,52.92304150117139
-USA,baseline,Unmanufactured tobacco,826,2023,MAR,imports_by_farm_origin,t,0.03863823129431885
-USA,baseline,Unmanufactured tobacco,826,2023,MDA,imports_by_farm_origin,t,0.09732875610576809
-USA,baseline,Unmanufactured tobacco,826,2023,MEX,imports_by_farm_origin,t,154.93308617433786
-USA,baseline,Unmanufactured tobacco,826,2023,MKD,imports_by_farm_origin,t,1263.9864414983435
-USA,baseline,Unmanufactured tobacco,826,2023,MMR,imports_by_farm_origin,t,3.492030684380125
-USA,baseline,Unmanufactured tobacco,826,2023,MOZ,imports_by_farm_origin,t,1140.687379735531
-USA,baseline,Unmanufactured tobacco,826,2023,MWI,imports_by_farm_origin,t,2629.254386181532
-USA,baseline,Unmanufactured tobacco,826,2023,MYS,imports_by_farm_origin,t,0.0025452666079585733
-USA,baseline,Unmanufactured tobacco,826,2023,NIC,imports_by_farm_origin,t,73.29561760176742
-USA,baseline,Unmanufactured tobacco,826,2023,OMN,imports_by_farm_origin,t,0.0039637424102650825
-USA,baseline,Unmanufactured tobacco,826,2023,PAK,imports_by_farm_origin,t,203.22452714559023
-USA,baseline,Unmanufactured tobacco,826,2023,PAN,imports_by_farm_origin,t,6.833820380121483
-USA,baseline,Unmanufactured tobacco,826,2023,PER,imports_by_farm_origin,t,13.659813069494875
-USA,baseline,Unmanufactured tobacco,826,2023,PHL,imports_by_farm_origin,t,870.1551099893748
-USA,baseline,Unmanufactured tobacco,826,2023,POL,imports_by_farm_origin,t,32.76124395071735
-USA,baseline,Unmanufactured tobacco,826,2023,PRY,imports_by_farm_origin,t,16.018923439295687
-USA,baseline,Unmanufactured tobacco,826,2023,ROU,imports_by_farm_origin,t,0.12347131073766784
-USA,baseline,Unmanufactured tobacco,826,2023,SRB,imports_by_farm_origin,t,29.08458264231439
-USA,baseline,Unmanufactured tobacco,826,2023,THA,imports_by_farm_origin,t,645.2567989736882
-USA,baseline,Unmanufactured tobacco,826,2023,TJK,imports_by_farm_origin,t,0.0010709448130408303
-USA,baseline,Unmanufactured tobacco,826,2023,TUN,imports_by_farm_origin,t,0.051158896177855004
-USA,baseline,Unmanufactured tobacco,826,2023,TUR,imports_by_farm_origin,t,2907.422018030915
-USA,baseline,Unmanufactured tobacco,826,2023,TWN,imports_by_farm_origin,t,0.030573635522028964
-USA,baseline,Unmanufactured tobacco,826,2023,TZA,imports_by_farm_origin,t,668.2245348421133
-USA,baseline,Unmanufactured tobacco,826,2023,UGA,imports_by_farm_origin,t,33.76476617020421
-USA,baseline,Unmanufactured tobacco,826,2023,UKR,imports_by_farm_origin,t,2.6777495034893675
-USA,baseline,Unmanufactured tobacco,826,2023,URY,imports_by_farm_origin,t,2.724372747885278
-USA,baseline,Unmanufactured tobacco,826,2023,UZB,imports_by_farm_origin,t,0.3255328179913486
-USA,baseline,Unmanufactured tobacco,826,2023,VNM,imports_by_farm_origin,t,39.54288201896875
-USA,baseline,Unmanufactured tobacco,826,2023,ZAF,imports_by_farm_origin,t,1.1227070495588785
-USA,baseline,Unmanufactured tobacco,826,2023,ZMB,imports_by_farm_origin,t,306.85245259193175
-USA,baseline,Unmanufactured tobacco,826,2023,ZWE,imports_by_farm_origin,t,3096.7103719061824
 USA,baseline,"Vanilla, raw",692,2023,ARE,imports_reported,t,17.51
 USA,baseline,"Vanilla, raw",692,2023,AUS,imports_reported,t,14.98
 USA,baseline,"Vanilla, raw",692,2023,BIH,imports_reported,t,0.05

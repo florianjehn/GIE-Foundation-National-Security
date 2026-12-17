@@ -3,3 +3,23 @@
 # (docs/model_assumptions.md T16). Key: FAOSTAT item code; value: why.
 aggregates:
   30: "Rice, paddy (rice milled equivalent): total of rice items 27, 28, 29, 31 and 32"
+
+# Crops and animal products that are not eaten. Dropped from trade, so
+# dependency covers food and feed only (docs/model_assumptions.md T19,
+# decided by Florian 2026-12-17). Key: FAOSTAT item code; value: item.
+non_food:
+  754: "Pyrethrum, dried flowers"
+  767: "Cotton lint, ginned"
+  771: "Flax, raw or retted"
+  777: "True hemp, raw or retted"
+  780: "Jute, raw or retted"
+  789: "Sisal, raw"
+  809: "Abaca, manila hemp, raw"
+  813: "Coir, raw"
+  821: "Other fibre crops, raw, n.e.c."
+  826: "Unmanufactured tobacco"
+  836: "Natural rubber in primary forms"
+  987: "Shorn wool, greasy, including fleece-washed shorn wool"
+  1183: "Beeswax"
+  1185: "Silk-worm cocoons suitable for reeling"
+  1186: "Raw silk (not thrown)"

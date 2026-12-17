@@ -35,6 +35,7 @@ from matplotlib import pyplot as plt
 
 from src.commodity_tree import load_tree, parents_of, with_ancestors
 from src.config import (
+    CONFIG_DIR,
     DATA_PROCESSED,
     DATA_RAW,
     FIGURES,
@@ -673,11 +674,26 @@ def production_items():
     return set(load_production()["item_code"]) | set(load_scl_production()["item_code"])
 
 
+def dropped_items(config_dir=CONFIG_DIR):
+    """
+    Lists the trade items left out: totals of other items and items that are
+    not eaten (config/trade_items.yaml).
+
+    Arguments:
+        config_dir (pathlib.Path): the config folder
+
+    Returns:
+        set[int]: FAOSTAT item codes.
+    """
+    items = load_config("trade_items", config_dir)
+    return set(items["aggregates"]) | set(items["non_food"])
+
+
 def load_inputs(years):
     """
     Loads exports and production for the given years, with areas merged into
     the countries they belong to (config/country_merges.yaml) and aggregate
-    trade items dropped (config/trade_items.yaml).
+    and non-food trade items dropped (config/trade_items.yaml).
 
     Arguments:
         years (list[int]): the years to keep
@@ -686,9 +702,8 @@ def load_inputs(years):
         tuple[pandas.DataFrame, pandas.DataFrame]: exports and production.
     """
     merges = load_config("country_merges")
-    aggregates = set(load_config("trade_items")["aggregates"])
     exports = load_exports().query("year in @years")
-    exports = exports[~exports["item_code"].isin(aggregates)]
+    exports = exports[~exports["item_code"].isin(dropped_items())]
     exports = merge_countries(exports, ["exporter", "importer"], merges)
     production = combine_production(load_production(), load_scl_production())
     production = production.query("year in @years")

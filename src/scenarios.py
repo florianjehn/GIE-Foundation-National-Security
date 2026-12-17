@@ -6,6 +6,7 @@ problems are reported at once, with file, row and column, before the model
 runs. config/scenarios/README.md documents the columns.
 """
 
+import csv
 import re
 
 import pandas as pd
@@ -21,6 +22,7 @@ COLUMNS = {
         "share",
         "reference",
         "include_aquatic",
+        "mix",
         "description",
         "source",
     ],
@@ -34,8 +36,11 @@ COLUMNS = {
         "note",
     ],
     "guideline_diets": ["diet", "food_group", "g_per_day", "source"],
-    "share_sweep": ["share", "include_aquatic"],
+    "share_sweep": ["share", "include_aquatic", "mix"],
+    "substitute_mixes": ["mix", "group", "g_per_day", "source", "note"],
 }
+CURRENT_MIX = "current"
+FBS_GROUPS = CONFIG_DIR / "fbs_groups.csv"
 BOOLEAN_COLUMNS = {"scenarios": ["include_aquatic"], "share_sweep": ["include_aquatic"]}
 REFERENCE_TABLES = {"guideline_diet": ("guideline_diets", "diet")}
 REFERENCE_TABLES["policy_lever"] = ("policy_levers", "id")
@@ -45,8 +50,30 @@ NUMERIC_COLUMNS = {
     "policy_levers": ["meals_per_year", "animal_protein_g_per_meal", "shift_share"],
     "guideline_diets": ["g_per_day"],
     "share_sweep": ["share"],
+    "substitute_mixes": ["g_per_day"],
 }
 ID_PATTERN = re.compile(r"[a-z][a-z0-9_]*")
+
+
+def check_cell_counts(path):
+    """
+    Stops with a clear message if a row has more cells than the header, e.g.
+    a comma inside an unquoted cell.
+
+    Arguments:
+        path (pathlib.Path): a scenario CSV
+
+    Returns:
+        None
+    """
+    with open(path, newline="", encoding="utf-8") as file:
+        rows = list(csv.reader(file))
+    bad = [i + 1 for i, row in enumerate(rows[1:], 1) if len(row) > len(rows[0])]
+    if bad:
+        raise ValueError(
+            f"{path.name} rows {bad}: more cells than columns; "
+            "put cells that contain commas in double quotes"
+        )
 
 
 def read_table(name, folder=SCENARIO_DIR):
@@ -60,9 +87,9 @@ def read_table(name, folder=SCENARIO_DIR):
     Returns:
         pandas.DataFrame: the table, all cells stripped strings.
     """
-    table = pd.read_csv(
-        folder / f"{name}.csv", dtype=str, keep_default_na=False, encoding="utf-8"
-    )
+    path = folder / f"{name}.csv"
+    check_cell_counts(path)
+    table = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8")
     table.columns = table.columns.str.strip()
     return table.apply(lambda column: column.str.strip())
 
@@ -219,6 +246,51 @@ def check_booleans(tables, name, column):
     ]
 
 
+def plant_protein_groups(path=FBS_GROUPS):
+    """
+    Lists the food groups of the substitute mix, from the food grouping.
+
+    Arguments:
+        path (pathlib.Path): config/fbs_groups.csv
+
+    Returns:
+        set[str]: the groups in category plant_protein.
+    """
+    groups = pd.read_csv(path, keep_default_na=False)
+    return set(groups.loc[groups["category"] == "plant_protein", "group"])
+
+
+def check_mixes(tables):
+    """
+    Checks the substitute mix table and that scenarios and slider rows name a
+    mix that exists ("current" or one defined in substitute_mixes.csv).
+
+    Arguments:
+        tables (dict[str, pandas.DataFrame]): the scenario tables
+
+    Returns:
+        list[str]: the problems found.
+    """
+    name = "substitute_mixes"
+    problems = check_required(tables, name, ["mix", "group", "source"])
+    problems += check_unique(tables, name, ["mix", "group"])
+    problems += check_numbers(tables, name, "g_per_day", 0)
+    allowed = plant_protein_groups()
+    for i, row in tables[name].iterrows():
+        if row["group"] not in allowed:
+            problems.append(f"{where(name, i, 'group')}: not a plant_protein group")
+        if row["mix"] == CURRENT_MIX:
+            problems.append(f"{where(name, i, 'mix')}: '{CURRENT_MIX}' is reserved")
+    mixes = {CURRENT_MIX} | set(tables[name]["mix"])
+    for table in ["scenarios", "share_sweep"]:
+        problems += [
+            f"{where(table, i, 'mix')}: '{value}' is not a mix"
+            for i, value in tables[table]["mix"].items()
+            if value not in mixes
+        ]
+    return problems
+
+
 def check_scenario_row(tables, i, row):
     """
     Checks the type-specific fields of one row of scenarios.csv.
@@ -279,7 +351,8 @@ def find_scenario_problems(tables):
     problems += check_unique(tables, "guideline_diets", ["diet", "food_group"])
     problems += check_numbers(tables, "guideline_diets", "g_per_day", 0)
     problems += check_numbers(tables, "share_sweep", "share", 0, 1)
-    problems += check_unique(tables, "share_sweep", ["share", "include_aquatic"])
+    problems += check_unique(tables, "share_sweep", ["share", "include_aquatic", "mix"])
+    problems += check_mixes(tables)
     return problems
 
 

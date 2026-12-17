@@ -387,3 +387,13 @@ def test_combine_production_prefers_qcl():
     scl = pd.DataFrame({"item_code": [1, 2], "value": [99.0, 5.0]})
     combined = tn.combine_production(qcl, scl)
     assert combined.set_index("item_code")["value"].to_dict() == {1: 10.0, 2: 5.0}
+
+
+def test_dropped_items_cover_aggregates_and_non_food():
+    """
+    Tests that rice in milled equivalent, tobacco and rubber are dropped and
+    food items are not.
+    """
+    dropped = tn.dropped_items()
+    assert {30, 826, 836} <= dropped
+    assert not {15, 236, 2546} & dropped

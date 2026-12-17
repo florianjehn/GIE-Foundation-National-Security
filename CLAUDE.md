@@ -88,7 +88,7 @@ get end-to-end numbers early, then refine.
 | Topic | Decision |
 |---|---|
 | Diet scenarios | (a) policy levers at realistic shift sizes, (b) guideline diets (EAT-Lancet reference diet, DGA healthy vegetarian pattern), (c) continuous 0–100 % share of animal protein replaced. All defined in editable CSVs in `config/scenarios/` |
-| Substitutes | **One mix only:** the protein-rich plant foods the country already eats (FAOSTAT pulses, soy foods, nuts and seeds; not cereals), in their **current proportions**, replacing on a protein basis, **grown domestically**. No alternative mixes |
+| Substitutes | **Two mixes**, replacing on a protein basis, **grown domestically**: (1) the protein-rich plant foods the country already eats (FAOSTAT pulses, soy foods, groundnuts, tree nuts and seeds; not cereals) in their **current proportions**, with soy protein FAOSTAT misses added from `parameters.yaml`; (2) the **EAT-Lancet** proportions of these foods. Both run the full share sweep (Florian, 2026-12-17). No other mixes |
 | Livestock | Production **falls with domestic demand** |
 | Freed land | Grows the substitutes. Anything left over leaves production |
 | Inputs | Fertilizer (N, P, K, plus natural gas for N), pesticides, energy (diesel, power). **No feed additives** |
@@ -240,6 +240,7 @@ config/
   countries.yaml    # per country: ISO3, base years, alignment reference
   hs_codes.yaml     # HS codes for inputs
   commodity_tree.csv  # which crop each processed food is made from
+  fbs_groups.csv    # food group of every FAOSTAT food balance item
   country_merges.yaml trade_items.yaml   # area merges, aggregate items
   README.md         # documents the hand-edited config files
   sources.yaml      # every raw download: URL, file, license, used in
@@ -345,7 +346,7 @@ distance. Use a suitable projection for any spatial calculation.
   grid into `site/data/` at build time). Keep the grid under ~20 MB.
 - Controls: slider for the share replaced (positions from `share_sweep.csv`)
   and buttons for the named scenarios in `scenarios.csv`. There is one
-  substitute mix, so no mix selector.
+  two substitute mixes (current, EAT-Lancet), so add a mix switch.
 - One panel per paper section, in paper order. Each panel links to its section
   and lists its sources.
 - GIE web tokens and rules from style guide section 9: stone background, Roboto,
@@ -433,6 +434,6 @@ Follow the GIE Foundation house voice (style guide section 10). The essentials:
 | Repo | Spec: new `fsns-model/` folder, commit `uv.lock`, `site/`. Template: ignores `uv.lock` and `/site` | This repo, spec layout. Commit `uv.lock` and `site/` (section 6) |
 | Maps | Template: Winkel Tripel. Style guide: Winkel Tripel or Equal Earth | Winkel Tripel only, in GIE colors (section 7) |
 | `assumptions.txt` | Spec points to a file outside the repo | Now in `docs/` |
-| Substitute mix | Spec: three presets (pulse-heavy, balanced, soy-heavy) | One mix: current proportions of protein-rich plant foods in the country (section 3) |
+| Substitute mix | Spec: three presets (pulse-heavy, balanced, soy-heavy) | Current proportions of protein-rich plant foods in the country; EAT-Lancet proportions added 2026-12-17 (section 3) |
 | Scenario format | Spec: `scenarios.yaml` | Editable CSVs in `config/scenarios/` |
 | Scenario notebooks | Not in the spec | One generated notebook per named scenario, plus a sweep notebook (section 4) |

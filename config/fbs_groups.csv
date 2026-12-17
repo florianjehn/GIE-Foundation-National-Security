@@ -1,0 +1,125 @@
+item_code,item,group,category,note
+2501,Population,population,population,the population of the country
+2511,Wheat and products,rest,rest,
+2513,Barley and products,rest,rest,
+2514,Maize and products,rest,rest,
+2515,Rye and products,rest,rest,
+2516,Oats,rest,rest,
+2517,Millet and products,rest,rest,
+2518,Sorghum and products,rest,rest,
+2520,Cereals; other,rest,rest,
+2531,Potatoes and products,rest,rest,
+2532,Cassava and products,rest,rest,
+2533,Sweet potatoes,rest,rest,
+2534,Roots; Other,rest,rest,
+2535,Yams,rest,rest,
+2536,Sugar cane,rest,rest,
+2537,Sugar beet,rest,rest,
+2541,Sugar non-centrifugal,rest,rest,
+2542,Sugar (Raw Equivalent),rest,rest,
+2543,Sweeteners; Other,rest,rest,
+2546,Beans,pulses,plant_protein,
+2547,Peas,pulses,plant_protein,
+2549,Pulses; Other and products,pulses,plant_protein,
+2551,Nuts and products,tree_nuts,plant_protein,
+2552,Groundnuts,groundnuts,plant_protein,decided 2026-12-17 (B2)
+2555,Soyabeans,soybeans,plant_protein,
+2557,Sunflower seed,seeds,plant_protein,decided 2026-12-17 (B3)
+2558,Rape and Mustardseed,seeds,plant_protein,decided 2026-12-17 (B3)
+2559,Cottonseed,rest,rest,
+2560,Coconuts - Incl Copra,rest,rest,coconuts: not a seed (B3)
+2561,Sesame seed,seeds,plant_protein,decided 2026-12-17 (B3)
+2562,Palm kernels,rest,rest,
+2563,Olives (including preserved),rest,rest,olives: not a seed (B3)
+2570,Oilcrops; Other,seeds,plant_protein,decided 2026-12-17 (B3)
+2571,Soyabean Oil,rest,rest,
+2572,Groundnut Oil,rest,rest,
+2573,Sunflowerseed Oil,rest,rest,
+2574,Rape and Mustard Oil,rest,rest,
+2575,Cottonseed Oil,rest,rest,
+2576,Palmkernel Oil,rest,rest,
+2577,Palm Oil,rest,rest,
+2578,Coconut Oil,rest,rest,
+2579,Sesameseed Oil,rest,rest,
+2580,Olive Oil,rest,rest,
+2581,Ricebran Oil,rest,rest,
+2582,Maize Germ Oil,rest,rest,
+2586,Oilcrops Oil; Other,rest,rest,
+2601,Tomatoes and products,rest,rest,
+2602,Onions,rest,rest,
+2605,Vegetables; other,rest,rest,
+2611,Oranges; Mandarines,rest,rest,
+2612,Lemons; Limes and products,rest,rest,
+2613,Grapefruit and products,rest,rest,
+2614,Citrus; Other,rest,rest,
+2615,Bananas,rest,rest,
+2616,Plantains,rest,rest,
+2617,Apples and products,rest,rest,
+2618,Pineapples and products,rest,rest,
+2619,Dates,rest,rest,
+2620,Grapes and products (excl wine),rest,rest,
+2625,Fruits; other,rest,rest,
+2630,Coffee and products,rest,rest,
+2633,Cocoa Beans and products,rest,rest,
+2635,Tea (including mate),rest,rest,
+2640,Pepper,rest,rest,
+2641,Pimento,rest,rest,
+2642,Cloves,rest,rest,
+2645,Spices; Other,rest,rest,
+2655,Wine,rest,rest,
+2656,Beer,rest,rest,
+2657,Beverages; Fermented,rest,rest,
+2658,Beverages; Alcoholic,rest,rest,
+2659,Alcohol; Non-Food,rest,rest,
+2680,Infant food,rest,rest,
+2731,Bovine Meat,bovine_meat,land_animal,
+2732,Mutton & Goat Meat,sheep_goat_meat,land_animal,
+2733,Pigmeat,pig_meat,land_animal,
+2734,Poultry Meat,poultry_meat,land_animal,
+2735,Meat; Other,other_meat,land_animal,
+2736,Offals; Edible,offals,land_animal,
+2737,Fats; Animals; Raw,animal_fats,land_animal,
+2740,Butter; Ghee,animal_fats,land_animal,FAO counts butter under animal fats
+2743,Cream,animal_fats,land_animal,FAO counts cream under animal fats
+2744,Eggs,eggs,land_animal,
+2745,Honey,rest,rest,honey; FAO does not count it in animal products
+2761,Freshwater and Diadromous Fish,aquatic,aquatic,
+2762,Demersal Fish,aquatic,aquatic,
+2763,Pelagic Fish,aquatic,aquatic,
+2764,Marine Fish; Other,aquatic,aquatic,
+2765,Crustaceans,aquatic,aquatic,
+2766,Cephalopods,aquatic,aquatic,
+2767,Molluscs; Other,aquatic,aquatic,
+2768,Meat; Aquatic Mammals,aquatic,aquatic,
+2769,Aquatic Animals; Other,aquatic,aquatic,
+2775,Aquatic Plants,rest,rest,aquatic plants are plants
+2781,Fish; Body Oil,aquatic,aquatic,
+2782,Fish; Liver Oil,aquatic,aquatic,
+2807,Rice and products,rest,rest,
+2848,Milk - Excluding Butter,dairy,land_animal,
+2899,Miscellaneous,rest,rest,
+2901,Grand Total,aggregate,aggregate,FAO total of other items
+2903,Vegetal Products,aggregate,aggregate,FAO total of other items
+2905,Cereals - Excluding Beer,aggregate,aggregate,FAO total of other items
+2907,Starchy Roots,aggregate,aggregate,FAO total of other items
+2908,Sugar Crops,rest,rest,
+2909,Sugar & Sweeteners,aggregate,aggregate,FAO total of other items
+2911,Pulses,aggregate,aggregate,FAO total of other items
+2912,Treenuts,aggregate,aggregate,FAO total of other items
+2913,Oilcrops,aggregate,aggregate,FAO total of other items
+2914,Vegetable Oils,aggregate,aggregate,FAO total of other items
+2918,Vegetables,aggregate,aggregate,FAO total of other items
+2919,Fruits - Excluding Wine,aggregate,aggregate,FAO total of other items
+2920,Fruits and Vegetables - Excluding Wine,aggregate,aggregate,FAO total of other items
+2922,Stimulants,aggregate,aggregate,FAO total of other items
+2923,Spices,aggregate,aggregate,FAO total of other items
+2924,Alcoholic Beverages,aggregate,aggregate,FAO total of other items
+2928,Miscellaneous,aggregate,aggregate,FAO total of other items
+2941,Animal Products,aggregate,aggregate,FAO total of other items
+2943,Meat,aggregate,aggregate,FAO total of other items
+2945,Offals,aggregate,aggregate,FAO total of other items
+2946,Animal fats,aggregate,aggregate,FAO total of other items
+2948,Milk - Excluding Butter,aggregate,aggregate,FAO total of other items
+2949,Eggs,aggregate,aggregate,FAO total of other items
+2960,Aquatic Animals,aggregate,aggregate,FAO total of other items
+2961,Aquatic Products; Other,aggregate,aggregate,FAO total of other items

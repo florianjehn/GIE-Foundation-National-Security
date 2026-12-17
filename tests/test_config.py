@@ -96,7 +96,8 @@ def test_countries_have_required_keys():
     countries = config.load_config("countries")
     for iso3, entry in countries.items():
         assert re.fullmatch(r"[A-Z]{3}", iso3)
-        assert {"name", "m49_code", "base_years", "alignment_reference"} <= set(entry)
+        required = {"name", "m49_code", "base_years", "alignment_reference"}
+        assert required | {"psd_country"} <= set(entry)
 
 
 def test_hs_codes_are_four_digit_strings():

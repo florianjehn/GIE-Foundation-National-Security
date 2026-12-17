@@ -6,8 +6,11 @@
 #   exporters reported as of the December 2025 release).
 # alignment_reference: ISO3 code(s) whose UN General Assembly ideal point is the
 #   "home" position in the alignment risk score.
+# psd_country: the country's name in USDA PSD, for the baseline check against
+#   USDA supply and use (PSD reports the EU as one area: "European Union").
 USA:
   name: United States of America
   m49_code: 840
   base_years: [2021, 2022, 2023]
   alignment_reference: [USA]
+  psd_country: United States
