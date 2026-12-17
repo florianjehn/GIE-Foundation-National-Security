@@ -10,6 +10,7 @@
   --hairline: #D6D6D3;
   --context: #BDBDBA;
   --terracotta: #A8533B;
+  --draft-height: 2rem;
   --font: "Roboto", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -74,6 +75,11 @@ a:hover { color: var(--teal); }
 }
 
 .draft {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--draft-height);
+  line-height: calc(var(--draft-height) - 0.8rem);
   background: var(--terracotta);
   color: var(--white);
   text-align: center;
@@ -96,7 +102,7 @@ header { padding-top: 2rem; }
 
 .controls {
   position: sticky;
-  top: 0;
+  top: var(--draft-height);
   z-index: 10;
   border-bottom: 1px solid var(--hairline);
 }
@@ -186,3 +192,27 @@ footer { padding-bottom: 3rem; color: var(--muted); font-size: 0.9rem; }
 }
 
 .subhead { color: var(--charcoal); font-weight: 400; font-size: 1.05rem; margin: 1.5rem 0 0.25rem; }
+.button.export { margin-top: 0.5rem; padding: 0.45rem 0.8rem; font-size: 0.65rem; }
+
+.pages { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-bottom: 1.5rem; }
+.pages a {
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+.pages a[aria-current="page"] { color: var(--deep-teal); border-bottom: 2px solid var(--teal); }
+.pages a:hover { color: var(--teal); }
+
+.text .card { max-width: 46rem; }
+.text h3 { color: var(--charcoal); font-weight: 400; font-size: 1.1rem; margin: 0 0 0.2rem; }
+.steps { padding-left: 1.3rem; }
+.steps li { margin-bottom: 1rem; }
+.steps li::marker { color: var(--teal); font-weight: 500; }
+.steps p { margin: 0; }
+.steps .coming h3, .steps .coming p { color: var(--muted); }
+.steps .coming .label { margin-left: 0.5rem; font-size: 0.65rem; }
+.assumptions dt { color: var(--charcoal); font-weight: 500; margin-top: 1rem; }
+.assumptions dd { margin: 0.2rem 0 0; }

@@ -79,8 +79,7 @@ One row per diet and food group, e.g. the EAT-Lancet reference diet.
 
 ## `share_sweep.csv`: the web tool slider
 
-One slider position per row. The model runs every row for the web tool and
-the sweep notebook. Add a row to add a slider position.
+One slider position per row. The model runs every row for the web tool. Add a row to add a slider position.
 
 | Column | Meaning |
 |---|---|

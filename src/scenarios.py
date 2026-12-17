@@ -396,3 +396,22 @@ def load_scenarios(folder=SCENARIO_DIR):
     if problems:
         raise ValueError("Invalid scenario files:\n" + "\n".join(problems))
     return convert_types(tables)
+
+
+def model_runs(tables):
+    """
+    Lists every share run the model needs: the slider positions plus the
+    named scenarios of type share, without duplicates. Shares are rounded to
+    whole percent, the resolution of the scenario ids.
+
+    Arguments:
+        tables (dict[str, pandas.DataFrame]): output of load_scenarios
+
+    Returns:
+        pandas.DataFrame: one row per run with the SWEEP_KEY columns.
+    """
+    named = tables["scenarios"]
+    named = named[named["type"] == "share"]
+    runs = pd.concat([tables["share_sweep"][SWEEP_KEY], named[SWEEP_KEY]])
+    runs = runs.assign(share=runs["share"].astype(float).round(2))
+    return runs.drop_duplicates().reset_index(drop=True)

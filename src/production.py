@@ -40,7 +40,7 @@ from src.plot_style import (
     save_figure,
     use_style,
 )
-from src.scenarios import load_scenarios
+from src.scenarios import load_scenarios, model_runs
 from src.trade_network import (
     PRODUCTION_COLUMNS,
     TRADE_COLUMNS,
@@ -758,13 +758,13 @@ def production_id(diet_scenario, stop_exports):
 
 def sweep(iso3, diets, prep, sweep_rows):
     """
-    Runs every slider row of share_sweep.csv.
+    Runs every model run (slider positions and named share scenarios).
 
     Arguments:
         iso3 (str): the country
         diets (pandas.DataFrame): output of load_diets
         prep (dict): output of prepare
-        sweep_rows (pandas.DataFrame): share_sweep.csv
+        sweep_rows (pandas.DataFrame): output of scenarios.model_runs
 
     Returns:
         pandas.DataFrame: the tidy production table.
@@ -903,7 +903,7 @@ def main(iso3="USA"):
 
     parameters = load_parameters()
     prep = prepare(iso3, load_baseline(iso3), parameters)
-    table = sweep(iso3, load_diets(iso3), prep, load_scenarios()["share_sweep"])
+    table = sweep(iso3, load_diets(iso3), prep, model_runs(load_scenarios()))
     path = DATA_PROCESSED / f"production_{iso3}.csv"
     table.to_csv(path, index=False)
     print(f"Wrote {len(table)} rows to {path}")

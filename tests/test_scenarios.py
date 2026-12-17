@@ -257,3 +257,23 @@ def test_unquoted_comma_stops_with_row_number(tmp_path):
     write_tables(tmp_path, substitute_mixes=mixes)
     with pytest.raises(ValueError, match=r"substitute_mixes.csv rows \[2\]"):
         scenarios.read_table("substitute_mixes", tmp_path)
+
+
+def test_model_runs_add_named_share_scenarios_once(tmp_path):
+    """
+    Tests that named share scenarios join the slider runs, guideline and
+    policy rows do not, and a named share already on the slider is not
+    repeated.
+    """
+    named = VALID["scenarios"] + [
+        "again,Half again,share,0.5,,true,current,false,Same as slider,Test"
+    ]
+    tables = scenarios.load_scenarios(write_tables(tmp_path, scenarios=named))
+    runs = scenarios.model_runs(tables)
+    assert len(runs) == 4
+    assert runs.iloc[-1].to_dict() == {
+        "share": 0.5,
+        "include_aquatic": False,
+        "mix": "current",
+        "stop_livestock_exports": False,
+    }

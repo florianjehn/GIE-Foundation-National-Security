@@ -29,7 +29,7 @@ from src.config import (
     print_assumptions,
 )
 from src.plot_style import TEAL, TERRACOTTA, save_figure, use_style
-from src.scenarios import CURRENT_MIX, load_scenarios
+from src.scenarios import CURRENT_MIX, load_scenarios, model_runs
 from src.trade_network import country_name, load_production
 
 ANIMAL = ["land_animal"]
@@ -362,8 +362,9 @@ def to_long(result, iso3, scenario):
 
 def sweep_diets(iso3, baseline, tables, parameters, food_caps):
     """
-    Runs every diet in share_sweep.csv (rows differing only in livestock
-    exports share one diet).
+    Runs every diet the model needs: the slider positions and the named
+    share scenarios (runs differing only in livestock exports share one
+    diet).
 
     Arguments:
         iso3 (str): the country
@@ -373,7 +374,7 @@ def sweep_diets(iso3, baseline, tables, parameters, food_caps):
         food_caps (pandas.Series): extra food allowed by capped group (t/yr)
 
     Returns:
-        pandas.DataFrame: the tidy diet table for all sweep scenarios.
+        pandas.DataFrame: the tidy diet table for all runs.
     """
     items = item_table(baseline)
     persons = population(baseline)
@@ -383,7 +384,7 @@ def sweep_diets(iso3, baseline, tables, parameters, food_caps):
     )
     caps = protein_caps(items, density, persons, food_caps)
     frames = []
-    diets = tables["share_sweep"].drop_duplicates(["share", "include_aquatic", "mix"])
+    diets = model_runs(tables).drop_duplicates(["share", "include_aquatic", "mix"])
     for row in diets.itertuples():
         shares = mix_shares(row.mix, baseline, tables["substitute_mixes"], content)
         result = scenario_items(

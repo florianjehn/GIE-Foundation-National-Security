@@ -35,7 +35,7 @@ const GROUP_LABELS = {
 };
 const ANIMAL = ["land_animal", "aquatic"];
 
-const state = { share: 50, mix: "current", stopExports: false };
+const state = { share: 5, mix: "current", stopExports: false };
 const cache = new Map();
 let index;
 
@@ -263,6 +263,119 @@ function buttons(groupId, onPress) {
   });
 }
 
+// PNG export: the chart's title with the share replaced, the scenario
+// settings, the legend, the chart itself and its sources.
+const EXPORT_SCALE = 2;
+const EXPORT_PAD = 28;
+const EXPORT_FONT = "Roboto, 'Helvetica Neue', Arial, sans-serif";
+
+function scenarioLine() {
+  const mix = index.mixes.find((m) => m.id === state.mix)?.label ?? state.mix;
+  const exports = state.stopExports ? "livestock exports stopped" : "livestock exports kept";
+  return `${mix} · ${exports} · ${index.country_name}, ${index.base_years}`;
+}
+
+function wrapText(context, text, maxWidth) {
+  const lines = [];
+  let line = "";
+  for (const word of text.split(" ")) {
+    const test = line ? `${line} ${word}` : word;
+    if (context.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  }
+  return [...lines, line];
+}
+
+function svgImage(svg) {
+  const copy = svg.cloneNode(true);
+  copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  const box = svg.getBoundingClientRect();
+  copy.setAttribute("width", box.width);
+  copy.setAttribute("height", box.height);
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: "image/svg+xml" }));
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => { URL.revokeObjectURL(url); resolve({ image, width: box.width, height: box.height }); };
+    image.onerror = reject;
+    image.src = url;
+  });
+}
+
+function legendItems(chart) {
+  if (!chart.hasAttribute("data-legend")) return [];
+  return [["Today", COLORS.context], ["Scenario", COLORS.teal]];
+}
+
+function textBlock(context, text, font, color, width) {
+  context.font = font;
+  return { lines: wrapText(context, text, width), font, color };
+}
+
+async function exportChart(chartId) {
+  const chart = document.getElementById(chartId);
+  const svg = chart.querySelector("svg");
+  if (!svg) return;
+  const { image, width, height } = await svgImage(svg);
+  const card = chart.closest(".card");
+  const title = `${document.getElementById(chart.dataset.title).textContent} (${state.share} % of animal protein replaced)`;
+  const sources = [...card.querySelectorAll(".sources li")].map((li) => li.textContent.trim()).join("; ");
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d");
+  const inner = width;
+  const blocks = [
+    textBlock(context, title, `300 22px ${EXPORT_FONT}`, COLORS.charcoal, inner),
+    textBlock(context, scenarioLine(), `400 13px ${EXPORT_FONT}`, COLORS.muted, inner),
+  ];
+  const footer = [
+    textBlock(context, `Source: ${sources}`, `400 11px ${EXPORT_FONT}`, COLORS.muted, inner),
+    textBlock(context, "GIE Foundation model. Draft, not reviewed.", `400 11px ${EXPORT_FONT}`, COLORS.muted, inner),
+  ];
+  const lineHeight = (block) => parseInt(block.font.match(/(\d+)px/)[1], 10) * 1.4;
+  const blockHeight = (list) => list.reduce((sum, b) => sum + b.lines.length * lineHeight(b), 0);
+  const legend = legendItems(chart);
+  const legendHeight = legend.length ? 24 : 0;
+  const total = EXPORT_PAD * 2 + blockHeight(blocks) + 10 + legendHeight + height + 14 + blockHeight(footer);
+  canvas.width = (width + EXPORT_PAD * 2) * EXPORT_SCALE;
+  canvas.height = total * EXPORT_SCALE;
+  context.scale(EXPORT_SCALE, EXPORT_SCALE);
+  context.fillStyle = "#F4F4F3";
+  context.fillRect(0, 0, width + EXPORT_PAD * 2, total);
+  context.textBaseline = "top";
+  let y = EXPORT_PAD;
+  const draw = (block) => {
+    context.font = block.font;
+    context.fillStyle = block.color;
+    for (const line of block.lines) {
+      context.fillText(line, EXPORT_PAD, y);
+      y += lineHeight(block);
+    }
+  };
+  blocks.forEach(draw);
+  y += 10;
+  let x = EXPORT_PAD;
+  context.font = `400 12px ${EXPORT_FONT}`;
+  for (const [name, color] of legend) {
+    context.fillStyle = color;
+    context.fillRect(x, y + 1, 12, 12);
+    context.fillStyle = COLORS.muted;
+    context.fillText(name, x + 17, y);
+    x += 17 + context.measureText(name).width + 18;
+  }
+  y += legendHeight;
+  context.drawImage(image, EXPORT_PAD, y, width, height);
+  y += height + 14;
+  footer.forEach(draw);
+  const link = document.createElement("a");
+  const exports = state.stopExports ? "exports-stopped" : "exports-kept";
+  link.download = `${chartId.replace("-chart", "")}_${index.country}_${state.share}pct_${state.mix}_${exports}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
 async function start() {
   index = await loadJson(`${DATA}/index.json`);
   document.getElementById("country").textContent = `the ${index.country_name}`;
@@ -277,6 +390,9 @@ async function start() {
   }));
   buttons("mix", (value) => { state.mix = value; });
   buttons("exports", (value) => { state.stopExports = value === "true"; });
+  for (const button of document.querySelectorAll(".button.export")) {
+    button.addEventListener("click", () => exportChart(button.dataset.chart));
+  }
   const slider = document.getElementById("share");
   slider.addEventListener("input", () => { state.share = Number(slider.value); render(); });
   state.share = Number(slider.value);

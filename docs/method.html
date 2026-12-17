@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the model works: food security is national security</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="draft" role="note">Draft, not reviewed</div>
+
+  <header>
+    <nav class="pages" aria-label="Pages">
+      <a href="index.html">Explorer</a>
+      <a href="method.html" aria-current="page">How the model works</a>
+    </nav>
+    <div class="label">GIE Foundation · Model explorer</div>
+    <h1>How the model works</h1>
+    <p class="intro">
+      This page explains what the model behind the explorer is for, how it
+      turns a diet change into results, and which assumptions matter most.
+      The model is a draft and still growing; sections marked
+      <em>coming</em> are not in the explorer yet.
+    </p>
+  </header>
+
+  <main class="text">
+    <section class="card">
+      <h2>Why we built it</h2>
+      <p>
+        Food is a security question. A country that imports its fertilizer,
+        its energy or part of its food can be hurt by an export ban, a war or a
+        price spike far away, as the fertilizer price surge after Russia's
+        invasion of Ukraine in 2022 showed. Most security thinking about food
+        looks at supply: reserves, stockpiles, farm support.
+      </p>
+      <p>
+        We look at demand. Animal products need far more land, feed,
+        fertilizer and energy per gram of protein than plant foods. If people
+        get more of their protein from plants grown at home, the country may
+        need fewer of the imported inputs that make it vulnerable. The model
+        tests whether that holds, and by how much, for the United States
+        first, then Germany and the EU.
+      </p>
+      <p>
+        The results feed our white paper <em>Food security is national
+        security: increasing resilience with plant protein</em>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>From a diet change to its effects</h2>
+      <ol class="steps">
+        <li>
+          <h3>What the country eats, grows and trades today</h3>
+          <p>Food supply, production and trade per food item, averaged over
+          2021–2023, from the FAOSTAT food balances. Every food is sorted into
+          a group: meat, dairy, eggs, fish, the protein-rich plant foods
+          (pulses, soybeans, peanuts, tree nuts, seeds) and all other plant
+          foods.</p>
+        </li>
+        <li>
+          <h3>The diet change</h3>
+          <p>A share of the protein from meat, dairy, eggs and fish, from 0 to
+          100 %, is replaced gram for gram by protein-rich plant foods. Total
+          protein stays the same. The plant foods come in one of two mixes:
+          the proportions people eat today, or the proportions of the
+          EAT-Lancet reference diet.</p>
+        </li>
+        <li>
+          <h3>Livestock and feed</h3>
+          <p>Less demand for animal products means less livestock production
+          and fewer animal-product imports. Less livestock needs less feed:
+          maize, soybean meal, hay and other feeds.</p>
+        </li>
+        <li>
+          <h3>Land</h3>
+          <p>Feed that is no longer needed frees cropland. The plant foods that
+          replace animal protein are grown on that land at today's yields.
+          What is left over leaves production. Grazing land falls with cattle,
+          sheep and goat numbers.</p>
+        </li>
+        <li class="coming">
+          <h3>Inputs <span class="label">coming</span></h3>
+          <p>Fertilizer (nitrogen, phosphorus, potassium, and the natural gas
+          behind nitrogen), pesticides and energy needed by the food system,
+          and where they come from.</p>
+        </li>
+        <li class="coming">
+          <h3>Trade and dependency <span class="label">coming</span></h3>
+          <p>Imports of food and inputs by the country that produced them, and
+          how risky those suppliers are: political stability from the World
+          Bank governance indicators, combined with distance from the home
+          country in UN General Assembly voting.</p>
+        </li>
+        <li class="coming">
+          <h3>Stress tests <span class="label">coming</span></h3>
+          <p>Three shocks under every diet: fertilizer exports from Russia,
+          Belarus and China stop; natural gas prices spike; Brazil stops
+          exporting soy. We also test whether livestock works as a food
+          buffer in a crisis.</p>
+        </li>
+        <li class="coming">
+          <h3>Money and health <span class="label">coming</span></h3>
+          <p>Import bill, food spending, healthcare costs, climate damages,
+          and health effects scaled from published studies.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>The assumptions that matter most</h2>
+      <dl class="assumptions">
+        <dt>Protein is replaced gram for gram</dt>
+        <dd>The diet change keeps protein constant, not calories, because
+        protein is what the policy debate is about. Food energy changes a
+        little as a result, because plant foods carry different energy per
+        gram of protein; the explorer reports the change.</dd>
+
+        <dt>Two plant food mixes</dt>
+        <dd>The first mix follows what people eat today. FAOSTAT misses most
+        soy foods (tofu, soy milk, soy protein in processed foods), so we add
+        1.5 g of soy protein per person and day for the United States, the
+        middle of the Soy Nutrition Institute's estimate of 1–2 g. The second
+        mix follows the EAT-Lancet reference diet (Rockström et al. 2025,
+        split as in Willett et al. 2019). Cereals are not part of either
+        mix.</dd>
+
+        <dt>Substitutes are grown at home</dt>
+        <dd>The point is to see whether the shift reduces exposure to foreign
+        supply, so the plant foods are not imported.</dd>
+
+        <dt>Tree nuts and peanuts are capped</dt>
+        <dd>They may grow at most to their largest harvested area on record
+        (US peanuts: 1943; tree nuts: 2024). Without the cap the model would
+        need many times today's California orchards, while the freed land is
+        mostly Midwest feed land. The remaining protein comes from pulses,
+        soybeans and seeds, which grow near that land.</dd>
+
+        <dt>Fish counts as animal protein</dt>
+        <dd>Fish and seafood are replaced like meat, dairy and eggs. Replacing
+        wild-caught fish frees no cropland, so its effect shows in trade.</dd>
+
+        <dt>Livestock falls with demand</dt>
+        <dd>Every domestic use of animal products falls with the share
+        replaced, including milk for butter, animal fats used in industry, and
+        pet food. Domestic production and imports fall in proportion to their
+        current shares. Exports stay at today's level unless the export
+        switch stops them.</dd>
+
+        <dt>Feed and the land behind it</dt>
+        <dd>Feed falls in proportion to livestock production, measured by
+        protein. Feed crops free land at today's yields. Oilseed meals free
+        only part of the oilseed's land, split by the value of meal and oil,
+        because soybeans are also crushed for oil. Processing leftovers such
+        as bran, whey and gluten feed free no land.</dd>
+
+        <dt>Grazing land is counted but not cropped</dt>
+        <dd>Most US grazing land is dry rangeland where pulses or soy cannot
+        grow, so the substitutes grow only on freed cropland: feed crops, the
+        meal share of oilseeds and hay land.</dd>
+
+        <dt>National averages, no price model</dt>
+        <dd>The model works with national totals and physical quantities.
+        Prices enter only in the stress tests, through elasticities
+        set out in the model's parameter file.</dd>
+      </dl>
+      <p>
+        Every assumption, the options we weighed and the reasons for our
+        choice are listed in the model's
+        <a href="https://github.com/florianjehn/GIE-Foundation-National-Security/blob/main/context/model_assumptions.md">assumptions register</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>What the model does not capture</h2>
+      <ul>
+        <li>How fast people would change their diets, and what it would take.
+        The model shows the effects of a change, not how likely it is.</li>
+        <li>Regional differences within a country: soils, climate and where
+        each crop can grow.</li>
+        <li>Price effects on farmers and trade partners outside the stress
+        tests.</li>
+        <li>Horses still eat hay and fish farms still use feed; the model does
+        not reduce either, so it overstates freed hay land slightly and
+        leaves aquaculture feed as it is.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Data</h2>
+      <p>
+        The model uses open data only, so anyone can check it: FAOSTAT (food
+        balances, crops, trade, land use; FAO, CC BY 4.0), USDA (NASS hay
+        area, FoodData Central protein contents, ERS historical acreage), the
+        World Bank governance indicators and UN General Assembly voting data.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Draft results from the GIE Foundation model, not reviewed.</p>
+  </footer>
+</body>
+</html>
