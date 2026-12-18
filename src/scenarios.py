@@ -11,12 +11,13 @@ import re
 
 import pandas as pd
 
-from src.config import CONFIG_DIR
+from src.config import CONFIG_DIR, load_config
 
 SCENARIO_DIR = CONFIG_DIR / "scenarios"
 COLUMNS = {
     "scenarios": [
         "id",
+        "country",
         "name",
         "type",
         "share",
@@ -294,6 +295,24 @@ def check_mixes(tables):
     return problems
 
 
+def check_countries(tables, countries):
+    """
+    Lists named scenarios whose country is not set up in countries.yaml.
+
+    Arguments:
+        tables (dict[str, pandas.DataFrame]): the scenario tables
+        countries (set[str]): ISO3 codes in config/countries.yaml
+
+    Returns:
+        list[str]: one message per unknown country.
+    """
+    return [
+        f"{where('scenarios', i, 'country')}: '{value}' is not in countries.yaml"
+        for i, value in tables["scenarios"]["country"].items()
+        if value and value not in countries
+    ]
+
+
 def check_scenario_row(tables, i, row):
     """
     Checks the type-specific fields of one row of scenarios.csv.
@@ -324,12 +343,13 @@ def check_scenario_row(tables, i, row):
     return problems
 
 
-def find_scenario_problems(tables):
+def find_scenario_problems(tables, countries):
     """
     Runs every check on the scenario tables.
 
     Arguments:
         tables (dict[str, pandas.DataFrame]): the scenario tables
+        countries (set[str]): ISO3 codes in config/countries.yaml
 
     Returns:
         list[str]: all problems found; empty if the tables are valid.
@@ -337,7 +357,9 @@ def find_scenario_problems(tables):
     problems = check_columns(tables)
     if problems:
         return problems
-    problems += check_required(tables, "scenarios", ["id", "name", "type", "source"])
+    required = ["id", "country", "name", "type", "source"]
+    problems += check_required(tables, "scenarios", required)
+    problems += check_countries(tables, countries)
     problems += check_ids(tables, "scenarios") + check_ids(tables, "policy_levers")
     problems += check_unique(tables, "scenarios", ["id"])
     for name, columns in BOOLEAN_COLUMNS.items():
@@ -392,25 +414,42 @@ def load_scenarios(folder=SCENARIO_DIR):
         dict[str, pandas.DataFrame]: table name to typed table.
     """
     tables = {name: read_table(name, folder) for name in COLUMNS}
-    problems = find_scenario_problems(tables)
+    problems = find_scenario_problems(tables, set(load_config("countries")))
     if problems:
         raise ValueError("Invalid scenario files:\n" + "\n".join(problems))
     return convert_types(tables)
 
 
-def model_runs(tables):
+def named_scenarios(tables, iso3):
     """
-    Lists every share run the model needs: the slider positions plus the
-    named scenarios of type share, without duplicates. Shares are rounded to
-    whole percent, the resolution of the scenario ids.
+    Selects the named scenarios of one country.
 
     Arguments:
         tables (dict[str, pandas.DataFrame]): output of load_scenarios
+        iso3 (str): the country
+
+    Returns:
+        pandas.DataFrame: the country's rows of scenarios.csv.
+    """
+    named = tables["scenarios"]
+    return named[named["country"] == iso3]
+
+
+def model_runs(tables, iso3):
+    """
+    Lists every share run the model needs for one country: the slider
+    positions plus the country's named scenarios of type share, without
+    duplicates. Shares are rounded to whole percent, the resolution of the
+    scenario ids.
+
+    Arguments:
+        tables (dict[str, pandas.DataFrame]): output of load_scenarios
+        iso3 (str): the country
 
     Returns:
         pandas.DataFrame: one row per run with the SWEEP_KEY columns.
     """
-    named = tables["scenarios"]
+    named = named_scenarios(tables, iso3)
     named = named[named["type"] == "share"]
     runs = pd.concat([tables["share_sweep"][SWEEP_KEY], named[SWEEP_KEY]])
     runs = runs.assign(share=runs["share"].astype(float).round(2))

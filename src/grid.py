@@ -1,7 +1,10 @@
 """
-Precomputes the web tool's data: one small JSON per slider position and an
-index with the controls, the baseline and the headline curves. Writes to
-results/grid/ and copies the grid into docs/data/.
+Precomputes the web tool's data: one small JSON per model run (slider
+positions and the country's named scenarios) and an index with the controls,
+the named scenarios, the baseline and the headline curves. Writes to
+results/grid/ and copies the grid into docs/data/. Also writes the world map
+of the country picker (docs/data/world.json) and the list of countries with
+results (docs/data/countries.json).
 
 Usage:
     uv run python src/grid.py [ISO3]
@@ -11,12 +14,13 @@ import json
 import shutil
 import sys
 
+import geopandas as gpd
 import pandas as pd
 
-from src.config import DATA_PROCESSED, REPO_ROOT, RESULTS, load_config
+from src.config import DATA_PROCESSED, DATA_RAW, REPO_ROOT, RESULTS, load_config
 from src.diet import scenario_id
 from src.production import production_id, totals_table
-from src.scenarios import load_scenarios
+from src.scenarios import load_scenarios, model_runs, named_scenarios
 from src.trade_network import country_name
 
 GRID = RESULTS / "grid"
@@ -37,6 +41,13 @@ HEADLINES = {
     "ruminant_fall_fraction": "fraction",
 }
 SIGNIFICANT = 4
+WINKEL_TRIPEL = "+proj=wintri"
+COUNTRY_SHAPES = DATA_RAW / "ne_110m_admin_0_countries.zip"
+MAP_BORDER = REPO_ROOT / "data" / "border.geojson"
+MAP_WIDTH = 1000
+MAP_SIMPLIFY_M = 15000
+MAP_DIGITS = 1
+NO_ISO = "-99"
 
 
 def rounded(value):
@@ -134,7 +145,7 @@ def scenario_record(diets, production, row):
     Arguments:
         diets (pandas.DataFrame): diet_<ISO3>.csv
         production (pandas.DataFrame): production_<ISO3>.csv
-        row: a share_sweep.csv row
+        row: a row of scenarios.model_runs
 
     Returns:
         tuple[str, dict]: the scenario id and its record.
@@ -151,28 +162,30 @@ def scenario_record(diets, production, row):
     return prod_id, record
 
 
-def curves(production, sweep):
+def curves(production, runs):
     """
-    Headline numbers of every slider position, for the curves in the tool.
+    Headline numbers of every model run, for the curves in the tool.
 
     Arguments:
         production (pandas.DataFrame): production_<ISO3>.csv
-        sweep (pandas.DataFrame): share_sweep.csv
+        runs (pandas.DataFrame): output of scenarios.model_runs
 
     Returns:
-        list[dict]: one record per slider position.
+        list[dict]: one record per run.
     """
     wide = totals_table(production)
     records = []
-    for row in sweep.itertuples():
+    for row in runs.itertuples():
         diet_id = scenario_id(row.share, row.mix, row.include_aquatic)
         prod_id = production_id(diet_id, row.stop_livestock_exports)
         values = {k: rounded(wide.loc[prod_id, k]) for k in HEADLINES}
         records.append(
             {
                 "id": prod_id,
+                "diet": diet_id,
                 "share": round(100 * row.share),
                 "mix": row.mix,
+                "include_aquatic": bool(row.include_aquatic),
                 "stop_exports": bool(row.stop_livestock_exports),
                 **values,
             }
@@ -180,13 +193,12 @@ def curves(production, sweep):
     return records
 
 
-def kcal_curve(diets, sweep):
+def kcal_curve(diets):
     """
     Food energy per person and day of every diet, for the curves.
 
     Arguments:
         diets (pandas.DataFrame): diet_<ISO3>.csv
-        sweep (pandas.DataFrame): share_sweep.csv
 
     Returns:
         dict[str, float]: kcal by diet scenario id.
@@ -212,21 +224,56 @@ def animal_production(baseline):
     return {g: rounded(v) for g, v in rows.groupby("group")["value"].sum().items()}
 
 
-def build_index(iso3, diets, production, sweep):
+def named_records(named):
     """
-    Builds the index: country, controls, baseline diet and curves.
+    Lists the named scenarios the web tool can show as presets. Only share
+    scenarios have results until guideline diets and policy levers run
+    (step 6).
+
+    Arguments:
+        named (pandas.DataFrame): the country's rows of scenarios.csv
+
+    Returns:
+        list[dict]: one record per preset, in file order.
+    """
+    rows = named[named["type"] == "share"]
+    return [
+        {
+            "id": row.id,
+            "name": row.name,
+            "type": row.type,
+            "share": round(100 * row.share),
+            "mix": row.mix,
+            "include_aquatic": bool(row.include_aquatic),
+            "stop_exports": bool(row.stop_livestock_exports),
+            "scenario": production_id(
+                scenario_id(row.share, row.mix, row.include_aquatic),
+                row.stop_livestock_exports,
+            ),
+            "description": row.description,
+            "source": row.source,
+        }
+        for row in rows.itertuples()
+    ]
+
+
+def build_index(iso3, diets, production, tables):
+    """
+    Builds the index: country, controls, named scenarios, baseline diet and
+    curves.
 
     Arguments:
         iso3 (str): the country
         diets (pandas.DataFrame): diet_<ISO3>.csv
         production (pandas.DataFrame): production_<ISO3>.csv
-        sweep (pandas.DataFrame): share_sweep.csv
+        tables (dict[str, pandas.DataFrame]): output of load_scenarios
 
     Returns:
         dict: the index.
     """
     country = load_config("countries")[iso3]
     years = country["base_years"]
+    sweep = tables["share_sweep"]
     baseline_id = scenario_id(0.0, "current", True)
     return {
         "country": iso3,
@@ -236,12 +283,13 @@ def build_index(iso3, diets, production, sweep):
         "mixes": [
             {"id": m, "label": MIX_LABELS.get(m, m)} for m in sweep["mix"].unique()
         ],
+        "named": named_records(named_scenarios(tables, iso3)),
         "baseline": group_totals(diets, baseline_id),
         "animal_production": animal_production(
             pd.read_csv(DATA_PROCESSED / f"baseline_{iso3}.csv")
         ),
-        "curves": curves(production, sweep),
-        "kcal": kcal_curve(diets, sweep),
+        "curves": curves(production, model_runs(tables, iso3)),
+        "kcal": kcal_curve(diets),
         "files": "scenarios/{id}.json",
     }
 
@@ -259,18 +307,162 @@ def write_grid(iso3):
     """
     diets = pd.read_csv(DATA_PROCESSED / f"diet_{iso3}.csv")
     production = pd.read_csv(DATA_PROCESSED / f"production_{iso3}.csv")
-    sweep = load_scenarios()["share_sweep"]
+    tables = load_scenarios()
     folder = GRID / iso3
     shutil.rmtree(folder, ignore_errors=True)
     (folder / "scenarios").mkdir(parents=True)
-    index = build_index(iso3, diets, production, sweep)
+    index = build_index(iso3, diets, production, tables)
     dump(index, folder / "index.json")
-    for row in sweep.itertuples():
+    for row in model_runs(tables, iso3).itertuples():
         scenario, record = scenario_record(diets, production, row)
         dump(record, folder / "scenarios" / f"{scenario}.json")
     shutil.rmtree(SITE_DATA / iso3, ignore_errors=True)
     shutil.copytree(folder, SITE_DATA / iso3)
     return sum(f.stat().st_size for f in folder.rglob("*.json"))
+
+
+def map_frame(bounds, width=MAP_WIDTH):
+    """
+    Scales projected map coordinates to SVG units: x from the left edge,
+    y down from the top edge.
+
+    Arguments:
+        bounds (tuple[float, float, float, float]): xmin, ymin, xmax, ymax of
+            the map in projected units
+        width (float): SVG width of the map
+
+    Returns:
+        dict: scale, origin (xmin, ymax), and SVG width and height.
+    """
+    xmin, ymin, xmax, ymax = bounds
+    scale = width / (xmax - xmin)
+    return {
+        "scale": scale,
+        "x0": xmin,
+        "y0": ymax,
+        "width": width,
+        "height": round((ymax - ymin) * scale, MAP_DIGITS),
+    }
+
+
+def ring_path(coordinates, frame):
+    """
+    Writes one polygon ring as an SVG path segment.
+
+    Arguments:
+        coordinates (iterable[tuple[float, float]]): the ring's points in
+            projected units
+        frame (dict): output of map_frame
+
+    Returns:
+        str: e.g. "M0,0L10,0L10,10Z".
+    """
+    points = [
+        (
+            round((x - frame["x0"]) * frame["scale"], MAP_DIGITS),
+            round((frame["y0"] - y) * frame["scale"], MAP_DIGITS),
+        )
+        for x, y in coordinates
+    ]
+    text = "L".join(f"{x:g},{y:g}" for x, y in points)
+    return f"M{text}Z"
+
+
+def svg_path(geometry, frame):
+    """
+    Writes a polygon or multipolygon, holes included, as SVG path data.
+
+    Arguments:
+        geometry (shapely.Geometry): a Polygon or MultiPolygon
+        frame (dict): output of map_frame
+
+    Returns:
+        str: the path data.
+    """
+    polygons = getattr(geometry, "geoms", [geometry])
+    rings = [r for p in polygons for r in [p.exterior, *p.interiors]]
+    return "".join(ring_path(r.coords, frame) for r in rings)
+
+
+def shape_iso3(row):
+    """
+    The ISO3 code of a Natural Earth country, falling back to its admin code
+    where Natural Earth has no ISO code (e.g. Kosovo).
+
+    Arguments:
+        row (pandas.Series): a Natural Earth record
+
+    Returns:
+        str: the code.
+    """
+    return row["ADM0_A3"] if row["ISO_A3_EH"] == NO_ISO else row["ISO_A3_EH"]
+
+
+def world_map(shapes_path=COUNTRY_SHAPES, border_path=MAP_BORDER):
+    """
+    Projects Natural Earth countries to Winkel Tripel and writes them, with
+    the map border, as SVG path data for the country picker.
+
+    Arguments:
+        shapes_path (pathlib.Path): the Natural Earth country zip
+        border_path (pathlib.Path): data/border.geojson (Winkel Tripel)
+
+    Returns:
+        dict: width, height, border path and one record per country.
+    """
+    border = gpd.read_file(border_path).set_crs(WINKEL_TRIPEL, allow_override=True)
+    frame = map_frame(border.total_bounds)
+    shapes = gpd.read_file(f"zip://{shapes_path}").to_crs(WINKEL_TRIPEL)
+    shapes["geometry"] = shapes.simplify(MAP_SIMPLIFY_M)
+    return {
+        "width": frame["width"],
+        "height": frame["height"],
+        "border": svg_path(border.geometry.iloc[0], frame),
+        "countries": [
+            {
+                "iso3": shape_iso3(row),
+                "name": row["NAME"],
+                "d": svg_path(row.geometry, frame),
+            }
+            for _, row in shapes.iterrows()
+        ],
+    }
+
+
+def country_list(site_data=SITE_DATA):
+    """
+    Lists the countries the web tool has results for, from their index files.
+
+    Arguments:
+        site_data (pathlib.Path): docs/data/
+
+    Returns:
+        list[dict]: ISO3, name and number of named scenarios per country.
+    """
+    records = []
+    for path in sorted(site_data.glob("*/index.json")):
+        index = json.loads(path.read_text(encoding="utf-8"))
+        records.append(
+            {
+                "iso3": index["country"],
+                "name": index["country_name"],
+                "named": len(index.get("named", [])),
+            }
+        )
+    return records
+
+
+def write_site_files():
+    """
+    Writes the picker map and the country list into docs/data/.
+
+    Returns:
+        list[dict]: the country list.
+    """
+    dump(world_map(), SITE_DATA / "world.json")
+    countries = country_list()
+    dump(countries, SITE_DATA / "countries.json")
+    return countries
 
 
 def dump(data, path):
@@ -301,6 +493,11 @@ def main(iso3="USA"):
     files = len(list((GRID / iso3 / "scenarios").glob("*.json")))
     print(f"Wrote {files} scenario files and index.json, {size / 1e6:.2f} MB")
     print(f"Copied to {SITE_DATA / iso3}")
+    countries = write_site_files()
+    world = (SITE_DATA / "world.json").stat().st_size
+    print(f"Map: world.json, {world / 1e3:.0f} kB")
+    for country in countries:
+        print(f"Results for {country['iso3']}: {country['named']} named scenarios")
     return GRID / iso3
 
 

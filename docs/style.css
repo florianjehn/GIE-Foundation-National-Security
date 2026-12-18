@@ -185,6 +185,60 @@ input[type="range"] {
 
 footer { padding-bottom: 3rem; color: var(--muted); font-size: 0.9rem; }
 
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.toggle {
+  border: none;
+  background: none;
+  padding: 0.2rem 0;
+  margin-top: 0.25rem;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--deep-teal);
+  cursor: pointer;
+}
+.toggle::before { content: "+ "; }
+.toggle[aria-expanded="true"]::before { content: "− "; }
+.toggle:hover { color: var(--teal); }
+#extended { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--hairline); }
+
+.controls.open { position: static; }
+
+.map svg { display: block; width: 100%; max-width: 44rem; height: auto; margin: 0 auto; }
+.map path.active { cursor: pointer; }
+.map path.active:hover, .map path.active:focus { fill: var(--deep-teal); outline: none; }
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0;
+  margin: 0.75rem 0 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.map-legend .swatch { margin-left: 0; }
+.map-legend > span { margin-right: 1.2rem; }
+
+select {
+  display: block;
+  margin-top: 0.3rem;
+  min-width: 16rem;
+  max-width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--deep-teal);
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font);
+  font-size: 1rem;
+}
+
 @media (max-width: 40rem) {
   h1 { font-size: 1.7rem; }
   .card { padding: 1.1rem; }
@@ -192,7 +246,8 @@ footer { padding-bottom: 3rem; color: var(--muted); font-size: 0.9rem; }
 }
 
 .subhead { color: var(--charcoal); font-weight: 400; font-size: 1.05rem; margin: 1.5rem 0 0.25rem; }
-.button.export { margin-top: 0.5rem; padding: 0.45rem 0.8rem; font-size: 0.65rem; }
+.downloads { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.button.export { padding: 0.45rem 0.8rem; font-size: 0.65rem; }
 
 .pages { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-bottom: 1.5rem; }
 .pages a {

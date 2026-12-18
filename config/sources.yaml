@@ -80,7 +80,7 @@ natural_earth_countries:
   file: ne_110m_admin_0_countries.zip
   description: Natural Earth 1:110m country polygons, for maps
   license: Public domain
-  used_in: [figures]
+  used_in: [figures, grid]
 
 fao_tcf:
   url: https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf

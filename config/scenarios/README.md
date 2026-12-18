@@ -37,11 +37,14 @@ and uses the protein shares as the mix.
 
 ## `scenarios.csv`: the named scenarios
 
-One row per scenario. Each row gets its own notebook in `notebooks/scenarios/`.
+One row per scenario. Each row belongs to one country, gets its own notebook
+in `notebooks/scenarios/` and appears as a button above the slider in the web
+tool when that country is shown. A country without rows shows only the slider.
 
 | Column | Meaning |
 |---|---|
 | `id` | short unique name, lowercase with underscores, e.g. `half_replaced` |
+| `country` | ISO3 code of the country the scenario is for, e.g. `USA`; must be in `config/countries.yaml` |
 | `name` | readable name for figures and the web tool |
 | `type` | `share`, `guideline_diet` or `policy_lever` |
 | `share` | for `share` only: fraction of animal protein replaced, 0 to 1 |
@@ -79,7 +82,10 @@ One row per diet and food group, e.g. the EAT-Lancet reference diet.
 
 ## `share_sweep.csv`: the web tool slider
 
-One slider position per row. The model runs every row for the web tool. Add a row to add a slider position.
+One slider position per row. The model runs every row for the web tool. Add a
+row to add a slider position. The sweep covers 0–100 % in 1 % steps: the
+slider shows 1–10 % by default and 1–100 % under the extended options
+(Florian, 2026-12-18); 0 % is today's diet.
 
 | Column | Meaning |
 |---|---|

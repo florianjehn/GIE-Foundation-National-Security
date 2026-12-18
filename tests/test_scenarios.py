@@ -6,11 +6,11 @@ from src import scenarios
 
 VALID = {
     "scenarios": [
-        "id,name,type,share,reference,include_aquatic,mix,stop_livestock_exports,"
-        "description,source",
-        "half,Half replaced,share,0.5,,false,current,false,Half of land animals,Test",
-        "eat,EAT-Lancet,guideline_diet,,eat_lancet,false,current,false,Reference,Test",
-        "meals,Federal meals,policy_lever,,federal,TRUE,eat_lancet,false,Lever,Test",
+        "id,country,name,type,share,reference,include_aquatic,mix,"
+        "stop_livestock_exports,description,source",
+        "half,USA,Half replaced,share,0.5,,false,current,false,Half of land,Test",
+        "eat,USA,EAT-Lancet,guideline_diet,,eat_lancet,false,current,false,Ref,Test",
+        "meals,USA,Federal meals,policy_lever,,federal,TRUE,eat_lancet,false,L,Test",
     ],
     "policy_levers": [
         "id,name,meals_per_year,animal_protein_g_per_meal,shift_share,source,note",
@@ -64,7 +64,7 @@ def problems_for(folder, **changes):
     """
     write_tables(folder, **changes)
     tables = {name: scenarios.read_table(name, folder) for name in scenarios.COLUMNS}
-    return scenarios.find_scenario_problems(tables)
+    return scenarios.find_scenario_problems(tables, {"USA", "DEU"})
 
 
 def test_valid_tables_load_with_types(tmp_path):
@@ -118,7 +118,7 @@ def test_bad_share_reports_spreadsheet_row(tmp_path):
     Tests that an out-of-range share is located by spreadsheet row number.
     """
     rows = VALID["scenarios"][:1] + [
-        "big,Too big,share,1.5,,false,current,false,Wrong,Test",
+        "big,USA,Too big,share,1.5,,false,current,false,Wrong,Test",
     ]
     assert problems_for(tmp_path, scenarios=rows) == [
         "scenarios.csv row 2, column share: needs a number 0 to 1"
@@ -130,8 +130,8 @@ def test_unknown_reference_and_type_are_reported(tmp_path):
     Tests that references to missing diets and unknown types are caught.
     """
     rows = VALID["scenarios"][:1] + [
-        "a,A,guideline_diet,,keto,false,current,false,Missing diet,Test",
-        "b,B,magic,,,false,current,false,Unknown type,Test",
+        "a,USA,A,guideline_diet,,keto,false,current,false,Missing diet,Test",
+        "b,USA,B,magic,,,false,current,false,Unknown type,Test",
     ]
     problems = problems_for(tmp_path, scenarios=rows)
     assert "scenarios.csv row 2, column reference: 'keto' not found" in problems[0]
@@ -143,9 +143,9 @@ def test_all_problems_are_reported_together(tmp_path):
     Tests that several problems in one file come back in one list.
     """
     rows = VALID["scenarios"][:1] + [
-        "Bad Id,,share,2,,maybe,current,false,No name,",
-        "half,Half,share,0.5,,false,current,false,Dup,Test",
-        "half,Half,share,0.5,,false,current,false,Dup,Test",
+        "Bad Id,USA,,share,2,,maybe,current,false,No name,",
+        "half,USA,Half,share,0.5,,false,current,false,Dup,Test",
+        "half,USA,Half,share,0.5,,false,current,false,Dup,Test",
     ]
     problems = problems_for(tmp_path, scenarios=rows)
     assert "scenarios.csv row 2, column name: empty" in problems
@@ -223,8 +223,10 @@ def test_repo_scenarios_are_valid():
     tables = scenarios.load_scenarios()
     sweep = tables["share_sweep"]
     assert sweep["share"].min() == 0 and sweep["share"].max() == 1
-    assert len(sweep) == 84
-    assert sweep.groupby("mix").size().to_dict() == {"current": 42, "eat_lancet": 42}
+    assert len(sweep) == 404
+    assert sweep.groupby("mix").size().to_dict() == {"current": 202, "eat_lancet": 202}
+    percents = sorted(set((100 * sweep["share"]).round().astype(int)))
+    assert percents == list(range(101))
 
 
 def test_unknown_mix_and_bad_mix_group_are_reported(tmp_path):
@@ -266,10 +268,10 @@ def test_model_runs_add_named_share_scenarios_once(tmp_path):
     repeated.
     """
     named = VALID["scenarios"] + [
-        "again,Half again,share,0.5,,true,current,false,Same as slider,Test"
+        "again,USA,Half again,share,0.5,,true,current,false,Same as slider,Test"
     ]
     tables = scenarios.load_scenarios(write_tables(tmp_path, scenarios=named))
-    runs = scenarios.model_runs(tables)
+    runs = scenarios.model_runs(tables, "USA")
     assert len(runs) == 4
     assert runs.iloc[-1].to_dict() == {
         "share": 0.5,
@@ -277,3 +279,30 @@ def test_model_runs_add_named_share_scenarios_once(tmp_path):
         "mix": "current",
         "stop_livestock_exports": False,
     }
+
+
+def test_unknown_country_is_reported(tmp_path):
+    """
+    Tests that a named scenario for a country without config is caught.
+    """
+    rows = VALID["scenarios"][:1] + [
+        "fr,FRA,France half,share,0.5,,true,current,false,Half,Test",
+    ]
+    assert problems_for(tmp_path, scenarios=rows) == [
+        "scenarios.csv row 2, column country: 'FRA' is not in countries.yaml"
+    ]
+
+
+def test_model_runs_and_named_scenarios_keep_one_country(tmp_path):
+    """
+    Tests that named scenarios of another country neither run nor list.
+    """
+    named = VALID["scenarios"] + [
+        "de,DEU,German third,share,0.33,,true,current,false,A third,Test"
+    ]
+    write_tables(tmp_path, scenarios=named)
+    tables = {name: scenarios.read_table(name, tmp_path) for name in scenarios.COLUMNS}
+    tables = scenarios.convert_types(tables)
+    assert 0.33 not in scenarios.model_runs(tables, "USA")["share"].tolist()
+    assert 0.33 in scenarios.model_runs(tables, "DEU")["share"].tolist()
+    assert list(scenarios.named_scenarios(tables, "DEU")["id"]) == ["de"]

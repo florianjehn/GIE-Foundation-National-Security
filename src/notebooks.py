@@ -28,7 +28,7 @@ from src.plot_style import (
     use_style,
 )
 from src.production import production_id, totals_table
-from src.scenarios import CURRENT_MIX, load_scenarios
+from src.scenarios import CURRENT_MIX, load_scenarios, named_scenarios
 from src.trade_network import country_name
 
 TEMPLATE = REPO_ROOT / "notebooks" / "templates" / "Scenario Template.ipynb"
@@ -523,7 +523,8 @@ def scenario_parameters(iso3, row):
 
 def notebook_jobs(iso3, tables):
     """
-    Lists the notebooks to generate, one per named scenario. Guideline diet
+    Lists the notebooks to generate, one per named scenario of the country.
+    Guideline diet
     and policy lever scenarios are skipped until the model runs them
     (step 6).
 
@@ -535,7 +536,7 @@ def notebook_jobs(iso3, tables):
         list[tuple[str, dict]]: file name and parameters per notebook.
     """
     jobs = []
-    for row in tables["scenarios"].itertuples():
+    for row in named_scenarios(tables, iso3).itertuples():
         if row.type != "share":
             print(f"Skipped {row.id}: {row.type} scenarios run from step 6")
             continue

@@ -384,7 +384,9 @@ def sweep_diets(iso3, baseline, tables, parameters, food_caps):
     )
     caps = protein_caps(items, density, persons, food_caps)
     frames = []
-    diets = model_runs(tables).drop_duplicates(["share", "include_aquatic", "mix"])
+    diets = model_runs(tables, iso3).drop_duplicates(
+        ["share", "include_aquatic", "mix"]
+    )
     for row in diets.itertuples():
         shares = mix_shares(row.mix, baseline, tables["substitute_mixes"], content)
         result = scenario_items(

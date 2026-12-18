@@ -903,7 +903,7 @@ def main(iso3="USA"):
 
     parameters = load_parameters()
     prep = prepare(iso3, load_baseline(iso3), parameters)
-    table = sweep(iso3, load_diets(iso3), prep, model_runs(load_scenarios()))
+    table = sweep(iso3, load_diets(iso3), prep, model_runs(load_scenarios(), iso3))
     path = DATA_PROCESSED / f"production_{iso3}.csv"
     table.to_csv(path, index=False)
     print(f"Wrote {len(table)} rows to {path}")
