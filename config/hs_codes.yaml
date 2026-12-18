@@ -1,4 +1,4 @@
-# HS codes (4-digit) for farm inputs traded in CEPII BACI, from
+# HS codes (4- or 6-digit) for farm inputs traded in CEPII BACI, from
 # repo_build_spec.md 5.6. To be checked against the BACI product list in
 # inputs.py (step 3). 2710 covers all petroleum oils, not only diesel.
 
@@ -18,3 +18,8 @@ natural_gas:
   "2711": Petroleum gases, including natural gas
 petroleum_oils:
   "2710": Petroleum oils, including diesel
+# Feed additives (6-digit codes; S4, I4). 292241 mixes lysine HCl and lysine
+# sulfate; the liquid methionine analogue (MHA, in 293090) is not counted.
+feed_additives:
+  "292241": Lysine and its esters, salts thereof
+  "293040": Methionine

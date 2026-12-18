@@ -140,3 +140,30 @@ def test_area_range_switches_to_hectares_for_small_areas():
     """
     assert notebooks.area_range([19.61, 25.6]) == "19.6–25.6 Mha"
     assert notebooks.area_range([0.00322]) == "3,220 ha"
+
+
+def test_additive_table_scales_each_supplier():
+    """
+    Tests that a 25 % fall leaves 30 of 40 t from China and that suppliers
+    sort by size within an additive.
+    """
+    inputs = pd.DataFrame(
+        {
+            "scenario": ["baseline"] * 3,
+            "item": ["Lysine and its esters"] * 2 + ["Methionine"],
+            "partner": ["KOR", "CHN", "MYS"],
+            "unit": ["t"] * 3,
+            "value": [4.0, 40.0, 8.0],
+        }
+    )
+    _, scenario = notebooks.run_ids(5, "current", True, False)
+    totals = pd.DataFrame({"monogastric_fall_fraction": [0.25]}, index=[scenario])
+    results = {"inputs": inputs, "totals": totals}
+    table = notebooks.additive_table(results, [5], ["current"], [False], True)
+    values = table.iloc[:, 0]
+    assert values.index.tolist() == [
+        ("Lysine", "China"),
+        ("Lysine", "South Korea"),
+        ("Methionine", "Malaysia"),
+    ]
+    assert values.tolist() == [30.0, 3.0, 6.0]

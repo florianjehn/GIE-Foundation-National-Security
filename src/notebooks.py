@@ -98,6 +98,9 @@ def load_results(iso3):
         "production": production,
         "totals": totals_table(production),
         "animal": animal_production(baseline),
+        "inputs": pd.read_csv(
+            DATA_PROCESSED / f"inputs_{iso3}.csv", dtype={"item_code": str}
+        ),
     }
 
 
@@ -279,6 +282,42 @@ def land_table(results, shares, mixes, exports, include_aquatic):
         data[(mix, stop, share)] = row.rename(LAND_ROWS)
     table = frame(data, keys)
     table.index.name = "Land"
+    return significant(table.astype(float))
+
+
+def additive_table(results, shares, mixes, exports, include_aquatic):
+    """
+    Feed additive imports by supplier today and in each run: every
+    supplier's imports fall with pig, poultry and egg production (I4).
+
+    Arguments:
+        results (dict): output of load_results
+        shares (list[int]): percent replaced
+        mixes (list[str]): substitute mixes
+        exports (list[bool]): export settings
+        include_aquatic (bool): whether fish is replaced too
+
+    Returns:
+        pandas.DataFrame: imports in tonnes per year, as traded.
+    """
+    inputs = results["inputs"]
+    rows = inputs[(inputs["scenario"] == "baseline") & (inputs["unit"] == "t")]
+    today = rows.set_index(
+        [rows["item"].str.split(" and ").str[0], rows["partner"].map(country_name)]
+    )["value"]
+    today = (
+        today.sort_index(level=0)
+        .groupby(level=0, group_keys=False)
+        .apply(lambda s: s.sort_values(ascending=False))
+    )
+    keys = columns(shares, mixes, exports)
+    data = {}
+    for mix, stop, share in keys:
+        _, scenario = run_ids(share, mix, include_aquatic, stop)
+        fall = results["totals"].loc[scenario, "monogastric_fall_fraction"]
+        data[(mix, stop, share)] = today * (1 - fall)
+    table = frame(data, keys)
+    table.index.names = ["Additive", "Supplier"]
     return significant(table.astype(float))
 
 

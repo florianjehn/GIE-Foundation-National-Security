@@ -140,13 +140,13 @@ function comparisonTable(rows, unit) {
   return groups.map((group) => ({ food_group: group, today: value(group, "Today"), scenario: value(group, "Scenario"), unit }));
 }
 
-function groupedBars(id, rows, xLabel, unit) {
+function groupedBars(id, rows, xLabel, unit, table = comparisonTable(rows, unit), marginLeft = 130) {
   const element = document.getElementById(id);
   const groups = [...new Set(rows.sort((a, b) => b.order - a.order).map((r) => r.group))];
   setChart(id, Plot.plot({
     width: width(element),
     height: 34 * groups.length + 40,
-    marginLeft: 130,
+    marginLeft,
     marginBottom: 48,
     style: plotStyle(),
     x: { label: xLabel, labelAnchor: "center", labelOffset: 38, labelArrow: "none", grid: true, nice: true },
@@ -157,7 +157,7 @@ function groupedBars(id, rows, xLabel, unit) {
       Plot.barX(rows, { x: "value", y: "when", fy: "group", fill: "when" }),
       Plot.ruleX([0], { stroke: COLORS.hairline }),
     ],
-  }), comparisonTable(rows, unit));
+  }), table);
 }
 
 function proteinPanel(scenario) {
@@ -294,6 +294,38 @@ function freedPanel(scenario, curve) {
   ]);
 }
 
+const ADDITIVE_PARTNERS = 3;
+
+function additiveRows(item) {
+  const rows = index.additives.filter((r) => r.item === item);
+  const tops = rows.slice(0, ADDITIVE_PARTNERS).map((r) => ({ name: r.partner_name, tonnes: r.tonnes }));
+  const rest = rows.slice(ADDITIVE_PARTNERS).reduce((s, r) => s + r.tonnes, 0);
+  return rest > 0 ? [...tops, { name: "Other", tonnes: rest }] : tops;
+}
+
+function additivesPanel(curve) {
+  const keep = 1 - curve.monogastric_fall_fraction;
+  const items = [...new Set(index.additives.map((r) => r.item))];
+  const parts = items.flatMap((item, i) => additiveRows(item).map((r) => ({
+    item, ...r, order: (items.length - i) * 1e9 + (r.name === "Other" ? 0 : r.tonnes),
+  })));
+  const rows = parts.flatMap((r) => {
+    const group = `${r.item}: ${r.name}`;
+    return [
+      { group, when: "Today", value: r.tonnes / 1e3, order: r.order },
+      { group, when: "Scenario", value: (keep * r.tonnes) / 1e3, order: r.order },
+    ];
+  });
+  const table = parts.map((r) => ({
+    additive: r.item, supplier: r.name, today_kt: r.tonnes / 1e3, scenario_kt: (keep * r.tonnes) / 1e3, unit: "thousand t per year, as traded",
+  }));
+  groupedBars("additives-chart", rows, "Imports (kt per year)", "kt per year", table, 175);
+  const lysine = index.additives.filter((r) => r.item === "Lysine");
+  const total = lysine.reduce((s, r) => s + r.tonnes, 0);
+  document.getElementById("additives-title").textContent =
+    `${lysine[0].partner_name} supplies ${fmt((100 * lysine[0].tonnes) / total)} % of lysine imports; feed additive imports fall by ${fmt(100 * curve.monogastric_fall_fraction, 1)} %`;
+}
+
 function animalsPanel(scenario) {
   const panel = document.getElementById("panel-animals");
   panel.hidden = !state.showAnimals;
@@ -377,6 +409,7 @@ async function render() {
   substitutesPanel(scenario);
   livestockPanel(scenario, curve);
   landPanel(scenario, curve);
+  additivesPanel(curve);
   animalsPanel(scenario);
   const { change } = kcalChange(curve);
   document.getElementById("kcal-note").textContent =

@@ -43,7 +43,10 @@ in six steps, for any country (US first, then Germany and the EU).
    production. A switch also stops all livestock exports, so production falls
    further. From
    the new crop and livestock mix we compute the fertilizer (N, P, K and the
-   natural gas behind N), pesticides and energy the food system needs.
+   natural gas behind N), pesticides and energy the food system needs. Feed
+   additives (lysine and methionine) are counted as imports by supplier
+   (CEPII BACI), which fall with pig and poultry production; the US also
+   makes and exports both, so the model does not estimate their use.
 4. **Trade and dependency.** Imports of food and inputs by partner country,
    corrected for re-exports so they point to the country that actually
    produced them. Processed foods are traced one step further, to the
@@ -120,7 +123,7 @@ flowchart TD
         baseline["baseline.py<br/>what the country eats, produces, imports<br/>+ food groups, checked against USDA"]
         diet["diet.py<br/>scenario demand per food item<br/>(share sweep and policy levers built;<br/>guideline diets: step 6)"]
         production["production.py<br/>livestock, feed, freed land, substitutes"]
-        inputs["inputs.py<br/>N, P, K, gas, pesticides, energy"]
+        inputs["inputs.py<br/>feed additives built;<br/>N, P, K, gas, pesticides, energy to do"]
         trade["trade.py<br/>imports by partner country"]
         dependency["dependency.py<br/>IDR, HHI, risk-weighted imports"]
         shocks["shocks.py<br/>fertilizer cutoff, gas spike, Brazil soy"]
@@ -167,6 +170,7 @@ flowchart TD
     production --> impacts
     production --> animals
     download --> animals
+    download -->|BACI input trade| inputs
     animals --> grid
     trade --> impacts
     diet -->|health| impacts
@@ -191,7 +195,8 @@ flowchart TD
     class diet progress
     class production built
     class grid,site,notebooks progress
-    class run_all,inputs,trade,dependency,shocks,buffer,impacts,figures todo
+    class inputs progress
+    class run_all,trade,dependency,shocks,buffer,impacts,figures todo
 ```
 
 The modules and steps are specified in `context/repo_build_spec.md`.

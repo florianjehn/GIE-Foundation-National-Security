@@ -39,7 +39,9 @@ HEADLINES = {
     "grassland_freed": "ha",
     "feed_fall_fraction": "fraction",
     "ruminant_fall_fraction": "fraction",
+    "monogastric_fall_fraction": "fraction",
 }
+ADDITIVE_NAMES = {"292241": "Lysine", "293040": "Methionine"}
 SIGNIFICANT = 4
 ANIMAL_VARIABLES = ["animals_spared_domestic", "animals_spared_abroad"]
 WINKEL_TRIPEL = "+proj=wintri"
@@ -286,6 +288,34 @@ def named_records(named):
     ]
 
 
+def additive_imports(inputs):
+    """
+    Base-year feed additive imports by product and partner, largest first.
+
+    Arguments:
+        inputs (pandas.DataFrame): inputs_<ISO3>.csv
+
+    Returns:
+        list[dict]: item, partner (ISO3), partner_name, tonnes, value (USD).
+    """
+    rows = inputs[inputs["scenario"] == "baseline"]
+    wide = rows.pivot_table(
+        index=["item_code", "partner"], columns="unit", values="value", aggfunc="sum"
+    ).reset_index()
+    wide = wide.sort_values(["item_code", "t"], ascending=[True, False])
+    return [
+        {
+            "item": ADDITIVE_NAMES.get(str(r.item_code).zfill(6), r.item_code),
+            "partner": r.partner,
+            "partner_name": country_name(r.partner),
+            "tonnes": rounded(r.t),
+            "value": rounded(r.USD),
+        }
+        for r in wide.itertuples()
+        if r.t > 0
+    ]
+
+
 def build_index(iso3, diets, production, tables):
     """
     Builds the index: country, controls, named scenarios, baseline diet and
@@ -319,6 +349,9 @@ def build_index(iso3, diets, production, tables):
         ),
         "curves": curves(production, model_runs(tables, iso3)),
         "kcal": kcal_curve(diets),
+        "additives": additive_imports(
+            pd.read_csv(DATA_PROCESSED / f"inputs_{iso3}.csv", dtype={"item_code": str})
+        ),
         "files": "scenarios/{id}.json",
     }
 

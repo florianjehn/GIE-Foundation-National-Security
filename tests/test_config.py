@@ -100,11 +100,12 @@ def test_countries_have_required_keys():
         assert required | {"psd_country"} <= set(entry)
 
 
-def test_hs_codes_are_four_digit_strings():
+def test_hs_codes_are_digit_strings():
     """
-    Tests that every HS code is a quoted 4-digit string with a description.
+    Tests that every HS code is a quoted 4- or 6-digit string with a
+    description.
     """
     for group in config.load_config("hs_codes").values():
         for code, description in group.items():
-            assert isinstance(code, str) and re.fullmatch(r"\d{4}", code)
+            assert isinstance(code, str) and re.fullmatch(r"\d{4}|\d{6}", code)
             assert description

@@ -60,6 +60,7 @@ from src.trade_network import (
 
 LAND_ANIMAL = "land_animal"
 RUMINANT_GROUPS = ["bovine_meat", "dairy", "sheep_goat_meat"]
+MONOGASTRIC_GROUPS = ["pig_meat", "poultry_meat", "eggs"]
 MIX_CATEGORY = "plant_protein"
 OILSEED_CPC = "014"
 MEAL_PREFIX = "Cake of"
@@ -615,6 +616,9 @@ def run_scenario(prep, scenario_table, stop_exports):
     rum_fall = protein_fall(
         base, persons, production, animals["production"], RUMINANT_GROUPS
     )
+    mono_fall = protein_fall(
+        base, persons, production, animals["production"], MONOGASTRIC_GROUPS
+    )
     mix = base.index[base["category"] == MIX_CATEGORY]
     substitutes = scenario_table.loc[mix, "food"] - base.loc[mix, "food"]
     land = scenario_land(
@@ -630,6 +634,7 @@ def run_scenario(prep, scenario_table, stop_exports):
         "substitutes": substitutes,
         "feed_fall": feed_fall,
         "rum_fall": rum_fall,
+        "mono_fall": mono_fall,
         **land,
     }
 
@@ -663,6 +668,7 @@ def summary_rows(result):
     return {
         "feed_fall_fraction": (result["feed_fall"], "fraction"),
         "ruminant_fall_fraction": (result["rum_fall"], "fraction"),
+        "monogastric_fall_fraction": (result["mono_fall"], "fraction"),
         "cropland_freed_feed": (result["freed"].sum(), "ha"),
         "cropland_freed_hay": (result["hay"], "ha"),
         "cropland_freed": (freed, "ha"),

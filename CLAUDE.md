@@ -93,7 +93,7 @@ get end-to-end numbers early, then refine.
 | Substitutes | **Two mixes**, replacing on a protein basis, **grown domestically**: (1) the protein-rich plant foods the country already eats (FAOSTAT pulses, soy foods, groundnuts, tree nuts and seeds; not cereals) in their **current proportions**, with soy protein FAOSTAT misses added from `parameters.yaml`; (2) the **EAT-Lancet** proportions of these foods. Both run the full share sweep (Florian, 2026-12-17). No other mixes |
 | Livestock | Production **falls with domestic demand** |
 | Freed land | Grows the substitutes. Anything left over leaves production |
-| Inputs | Fertilizer (N, P, K, plus natural gas for N), pesticides, energy (diesel, power), and **feed additives**: lysine and methionine, plus vitamins only where good global data on their feed share exists; use = net imports (Florian, 2026-12-18, reversing the earlier exclusion). No veterinary drugs |
+| Inputs | Fertilizer (N, P, K, plus natural gas for N), pesticides, energy (diesel, power), and **feed additives**: lysine and methionine, counted as gross imports by partner, falling with pig and poultry production (Florian, 2026-12-18, reversing the earlier exclusion; vitamins left out, no open feed-share data). No veterinary drugs |
 | Dependency | Import dependency ratio, supplier concentration (HHI), import share weighted by geopolitical risk |
 | Trade data | **Exporter-reported** FAOSTAT bilateral trade, re-export corrected (Croft et al. 2018). Dependency headline uses imports **consumed in the country** by producing country; gross imports reported beside it. Base years 2021–2023 |
 | Geopolitical risk | **WGI Political Stability** (main) combined with **UN General Assembly voting distance** to the home country. IFPRI export restriction tracker for validation only |
@@ -113,8 +113,7 @@ get end-to-end numbers early, then refine.
 - No full economic equilibrium model. Prices only enter through the
   parameterized elasticities in `shocks.py`.
 - No sub-national modelling yet.
-- No veterinary drugs. Feed additives are limited to lysine, methionine and,
-  with good feed-share data, vitamins.
+- No veterinary drugs. Feed additives are limited to lysine and methionine.
 - Don't use the Caldara & Iacoviello GPR index in the risk weighting. It is only
   a candidate for a context figure in section I.
 - Don't hide assumptions in code. If it's a number, it goes in
