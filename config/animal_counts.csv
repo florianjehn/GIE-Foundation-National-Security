@@ -1,0 +1,12 @@
+fbs_code,fbs_item,qcl_code,qcl_item,animal,element,note
+2731,Bovine Meat,867,"Meat of cattle with the bone, fresh or chilled",Cattle,Producing Animals/Slaughtered,dairy calves and culled cows are counted here when slaughtered
+2733,Pigmeat,1035,"Meat of pig with the bone, fresh or chilled",Pigs,Producing Animals/Slaughtered,
+2734,Poultry Meat,1058,"Meat of chickens, fresh or chilled",Chickens,Producing Animals/Slaughtered,
+2734,Poultry Meat,1080,"Meat of turkeys, fresh or chilled",Turkeys,Producing Animals/Slaughtered,
+2734,Poultry Meat,1069,"Meat of ducks, fresh or chilled",Ducks and geese,Producing Animals/Slaughtered,
+2734,Poultry Meat,1073,"Meat of geese, fresh or chilled",Ducks and geese,Producing Animals/Slaughtered,
+2732,Mutton & Goat Meat,977,"Meat of sheep, fresh or chilled",Sheep and goats,Producing Animals/Slaughtered,
+2732,Mutton & Goat Meat,1017,"Meat of goat, fresh or chilled",Sheep and goats,Producing Animals/Slaughtered,
+2744,Eggs,1062,"Hen eggs in shell, fresh",Laying hens,Laying,"hens kept per year, not slaughtered"
+2848,Milk - Excluding Butter,882,Raw milk of cattle,Dairy cows,Milk Animals,"cows kept per year, not slaughtered"
+2848,Milk - Excluding Butter,1020,Raw milk of goats,Dairy goats,Milk Animals,"goats kept per year, not slaughtered"
