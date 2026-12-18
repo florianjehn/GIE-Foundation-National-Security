@@ -124,3 +124,19 @@ def test_item_table_filters_category_and_small_items():
     )
     assert list(table.index) == ["Peas", "Beans"]
     assert table.iloc[:, 0].tolist() == [9.0, 5.0]
+
+
+def test_significant_keeps_small_values_and_drops_negative_zero():
+    """
+    Tests three significant digits for small and large values.
+    """
+    table = pd.DataFrame({"a": [0.0012345, 123456.0, -0.0]})
+    assert notebooks.significant(table)["a"].tolist() == [0.00123, 123000.0, 0.0]
+
+
+def test_area_range_switches_to_hectares_for_small_areas():
+    """
+    Tests Mha for large ranges and hectares below 0.1 Mha.
+    """
+    assert notebooks.area_range([19.61, 25.6]) == "19.6–25.6 Mha"
+    assert notebooks.area_range([0.00322]) == "3,220 ha"

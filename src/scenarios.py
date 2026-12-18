@@ -56,6 +56,8 @@ NUMERIC_COLUMNS = {
     "share_sweep": ["share"],
     "substitute_mixes": ["g_per_day"],
 }
+SHARE_DIGITS = 6
+LEVER_JOIN = "+"
 ID_PATTERN = re.compile(r"[a-z][a-z0-9_]*")
 
 
@@ -313,6 +315,22 @@ def check_countries(tables, countries):
     ]
 
 
+def references(row):
+    """
+    Lists the ids a scenario refers to: one guideline diet, or one or more
+    policy levers joined with "+" (run together).
+
+    Arguments:
+        row (pandas.Series): a scenarios.csv row
+
+    Returns:
+        list[str]: the referenced ids.
+    """
+    if row["type"] == "policy_lever":
+        return [name.strip() for name in row["reference"].split(LEVER_JOIN)]
+    return [row["reference"]]
+
+
 def check_scenario_row(tables, i, row):
     """
     Checks the type-specific fields of one row of scenarios.csv.
@@ -330,11 +348,11 @@ def check_scenario_row(tables, i, row):
         problems.append(f"{where('scenarios', i, 'share')}: needs a number 0 to 1")
     elif row["type"] in REFERENCE_TABLES:
         table, key = REFERENCE_TABLES[row["type"]]
-        if row["reference"] not in set(tables[table][key]):
-            problems.append(
-                f"{where('scenarios', i, 'reference')}: '{row['reference']}' "
-                f"not found in {table}.csv"
-            )
+        problems += [
+            f"{where('scenarios', i, 'reference')}: '{name}' not found in {table}.csv"
+            for name in references(row)
+            if name not in set(tables[table][key])
+        ]
     elif row["type"] != "share":
         allowed = ", ".join(sorted(SCENARIO_TYPES))
         problems.append(
@@ -420,6 +438,49 @@ def load_scenarios(folder=SCENARIO_DIR):
     return convert_types(tables)
 
 
+def lever_share(lever, supply):
+    """
+    Turns a policy lever into a national-equivalent share: meals per year x
+    animal protein per meal x shift share, over the yearly supply of the
+    animal protein replaced.
+
+    Arguments:
+        lever (pandas.Series): a typed policy_levers.csv row
+        supply (float): yearly animal protein supply (g)
+
+    Returns:
+        float: fraction of animal protein replaced.
+    """
+    grams = (
+        lever["meals_per_year"]
+        * lever["animal_protein_g_per_meal"]
+        * lever["shift_share"]
+    )
+    return grams / supply
+
+
+def resolve_levers(tables, supply):
+    """
+    Fills the share of every policy lever scenario from its levers; a
+    scenario naming several levers adds up their shares.
+
+    Arguments:
+        tables (dict[str, pandas.DataFrame]): output of load_scenarios
+        supply (dict[bool, float]): yearly animal protein supply (g), with
+            fish (True) and without (False)
+
+    Returns:
+        dict[str, pandas.DataFrame]: the tables, scenarios with shares filled.
+    """
+    levers = tables["policy_levers"].set_index("id")
+    named = tables["scenarios"].copy()
+    for i, row in named[named["type"] == "policy_lever"].iterrows():
+        total = supply[row["include_aquatic"]]
+        shares = [lever_share(levers.loc[n], total) for n in references(row)]
+        named.loc[i, "share"] = sum(shares)
+    return {**tables, "scenarios": named}
+
+
 def named_scenarios(tables, iso3):
     """
     Selects the named scenarios of one country.
@@ -438,9 +499,9 @@ def named_scenarios(tables, iso3):
 def model_runs(tables, iso3):
     """
     Lists every share run the model needs for one country: the slider
-    positions plus the country's named scenarios of type share, without
-    duplicates. Shares are rounded to whole percent, the resolution of the
-    scenario ids.
+    positions plus the country's named scenarios that have a share (share
+    scenarios and resolved policy levers), without duplicates. Shares are
+    rounded to the resolution of the scenario ids (1e-6).
 
     Arguments:
         tables (dict[str, pandas.DataFrame]): output of load_scenarios
@@ -450,7 +511,7 @@ def model_runs(tables, iso3):
         pandas.DataFrame: one row per run with the SWEEP_KEY columns.
     """
     named = named_scenarios(tables, iso3)
-    named = named[named["type"] == "share"]
+    named = named[named["share"].notna()]
     runs = pd.concat([tables["share_sweep"][SWEEP_KEY], named[SWEEP_KEY]])
-    runs = runs.assign(share=runs["share"].astype(float).round(2))
+    runs = runs.assign(share=runs["share"].astype(float).round(SHARE_DIGITS))
     return runs.drop_duplicates().reset_index(drop=True)

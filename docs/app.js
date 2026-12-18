@@ -37,20 +37,38 @@ const GROUP_LABELS = {
 };
 const ANIMAL = ["land_animal", "aquatic"];
 
-const state = { country: DEFAULT_COUNTRY, range: "narrow", ...DEFAULTS };
+const state = { country: DEFAULT_COUNTRY, range: "narrow", showAnimals: false, ...DEFAULTS };
 const cache = new Map();
 const tables = {};
 let index;
 let countries = [];
 
 const label = (group) => GROUP_LABELS[group] ?? group;
-const fmt = (value, digits = 0) =>
-  value.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: digits });
+// Numbers below 1 keep two significant digits, so small policy levers do
+// not round to zero.
+function fmt(value, digits = 0) {
+  const size = Math.abs(value);
+  const shown = size > 0 && size < 1 ? Math.min(4, Math.max(digits, 1 - Math.floor(Math.log10(size)))) : digits;
+  return value.toLocaleString("en-US", { maximumFractionDigits: shown, minimumFractionDigits: shown });
+}
 const signed = (value, digits = 0) => (value > 0 ? "+" : value < 0 ? "−" : "") + fmt(Math.abs(value), digits);
 const mb = (hectares) => hectares / 1e6;
+// Areas from 0.1 Mha up in Mha, smaller ones in hectares (policy levers).
+const area = (hectares, digits = 1, sign = false) => {
+  const text = Math.abs(hectares) >= 1e5
+    ? `${(sign ? signed : fmt)(mb(hectares), digits)} Mha`
+    : `${(sign ? signed : fmt)(Number(hectares.toPrecision(2)))} ha`;
+  return text;
+};
+
+// Matches diet.share_key: three digits for whole percents, otherwise four
+// decimals with "p" for the point (policy levers far below 1 %).
+function shareKey(share) {
+  return Number.isInteger(share) ? String(share).padStart(3, "0") : share.toFixed(4).replace(".", "p");
+}
 
 function scenarioId() {
-  const share = String(state.share).padStart(3, "0");
+  const share = shareKey(state.share);
   const aquatic = state.aquatic ? "" : "_land_only";
   return `share_${share}_${state.mix}${aquatic}${state.stopExports ? "_no_exports" : ""}`;
 }
@@ -90,8 +108,8 @@ function kcalChange(curve) {
 function headlines(curve) {
   const { base, change } = kcalChange(curve);
   const items = [
-    [`${signed(mb(curve.cropland_left_over), 1)} Mha`, "cropland freed beyond what the plant foods need"],
-    [`${fmt(mb(curve.grassland_freed))} Mha`, "grazing land freed"],
+    [area(curve.cropland_left_over, 1, true), "cropland freed beyond what the plant foods need"],
+    [area(curve.grassland_freed, 0), "grazing land freed"],
     [`−${fmt(100 * curve.feed_fall_fraction)} %`, "livestock production (by protein)"],
     [`${signed(change)} kcal`, `food energy per person and day (today ${fmt(base)})`],
   ];
@@ -235,7 +253,7 @@ function landPanel(scenario, curve) {
     cropland_left_over_mha: mb(p.cropland_left_over),
   })));
   document.getElementById("land-title").textContent =
-    `${fmt(mb(curve.cropland_freed), 1)} Mha of cropland freed, ${fmt(mb(curve.cropland_needed), 1)} Mha needed for the plant foods`;
+    `${area(curve.cropland_freed)} of cropland freed, ${area(curve.cropland_needed)} needed for the plant foods`;
   freedPanel(scenario, curve);
 }
 
@@ -276,6 +294,48 @@ function freedPanel(scenario, curve) {
   ]);
 }
 
+function animalsPanel(scenario) {
+  const panel = document.getElementById("panel-animals");
+  panel.hidden = !state.showAnimals;
+  if (!state.showAnimals) return;
+  const element = document.getElementById("animals-chart");
+  const rows = scenario.animals_spared
+    .map((r) => ({ ...r, total: r.domestic + r.abroad }))
+    .sort((a, b) => b.total - a.total);
+  const all = rows.reduce((s, r) => ({ domestic: s.domestic + r.domestic, abroad: s.abroad + r.abroad }), { domestic: 0, abroad: 0 });
+  const bars = [{ animal: "All animals", ...all, total: all.domestic + all.abroad }, ...rows];
+  const long = bars.flatMap((r) => [
+    { animal: r.animal, where: "In the country", value: r.domestic / 1e6 },
+    { animal: r.animal, where: "Abroad", value: r.abroad / 1e6 },
+  ]);
+  setChart("animals-chart", Plot.plot({
+    width: width(element),
+    height: 30 * bars.length + 50,
+    marginLeft: 120,
+    marginRight: 70,
+    marginBottom: 48,
+    style: plotStyle(),
+    x: { label: "Animals spared per year (million)", labelAnchor: "center", labelOffset: 38, labelArrow: "none", grid: true, nice: true },
+    y: { domain: bars.map((r) => r.animal), label: null, tickSize: 0 },
+    color: { domain: ["In the country", "Abroad"], range: [COLORS.teal, COLORS.paleTeal] },
+    marks: [
+      Plot.barX(long, { x: "value", y: "animal", fill: "where" }),
+      Plot.text(bars, { x: (r) => r.total / 1e6, y: "animal", text: (r) => fmt(r.total / 1e6, 1), textAnchor: "start", dx: 5, fill: COLORS.charcoal }),
+      Plot.ruleX([0], { stroke: COLORS.hairline }),
+    ],
+  }), bars.map((r) => ({
+    animal: r.animal,
+    spared_in_country: Math.round(r.domestic),
+    spared_abroad: Math.round(r.abroad),
+    spared_total: Math.round(r.total),
+    unit: "animals per year",
+  })));
+  const total = all.domestic + all.abroad;
+  document.getElementById("animals-title").textContent = total >= 1e9
+    ? `${fmt(total / 1e9, 1)} billion farm animals spared each year`
+    : `${fmt(total / 1e6, total >= 1e7 ? 0 : 1)} million farm animals spared each year`;
+}
+
 // Controls: every button group and the slider show the state; render()
 // draws the charts for it.
 function setPressed(groupId, value) {
@@ -290,16 +350,20 @@ function syncControls() {
   slider.min = min;
   slider.max = max;
   slider.value = state.share;
-  document.getElementById("share-value").textContent = state.share;
+  document.getElementById("share-value").textContent = fmt(state.share);
   document.getElementById("range-min").textContent = `${min} %`;
   document.getElementById("range-max").textContent = `${max} %`;
   setPressed("range", state.range);
   setPressed("mix", state.mix);
   setPressed("exports", String(state.stopExports));
+  setPressed("animals-toggle", String(state.showAnimals));
   const preset = activePreset();
   const isDefault = !preset && state.share === DEFAULTS.share && state.mix === DEFAULTS.mix
     && state.stopExports === DEFAULTS.stopExports && state.aquatic;
   setPressed("presets", preset ? preset.id : isDefault ? "default" : "");
+  document.getElementById("preset-note").textContent = preset
+    ? `${preset.description}. That is ${fmt(preset.share)} % of the country's animal protein supply. Source: ${preset.source}.`
+    : "";
 }
 
 async function render() {
@@ -313,6 +377,7 @@ async function render() {
   substitutesPanel(scenario);
   livestockPanel(scenario, curve);
   landPanel(scenario, curve);
+  animalsPanel(scenario);
   const { change } = kcalChange(curve);
   document.getElementById("kcal-note").textContent =
     `Protein stays the same. Food energy changes by ${signed(change)} kcal per person and day because plant foods carry different energy per gram of protein. Figures are food supply, including waste (${index.base_years}).`;
@@ -323,6 +388,7 @@ function buttons(groupId, onPress) {
     const button = event.target.closest("button");
     if (!button) return;
     onPress(button.dataset.value);
+    if (!index.curves.some((c) => c.id === scenarioId())) Object.assign(state, { share: DEFAULTS.share, aquatic: true });
     render();
   });
 }
@@ -491,9 +557,14 @@ function svgImage(svg) {
   });
 }
 
+const LEGENDS = {
+  compare: [["Today", COLORS.context], ["Scenario", COLORS.teal]],
+  animals: [["In the country", COLORS.teal], ["Abroad", COLORS.paleTeal]],
+};
+
 function legendItems(chart) {
   if (!chart.hasAttribute("data-legend")) return [];
-  return [["Today", COLORS.context], ["Scenario", COLORS.teal]];
+  return LEGENDS[chart.dataset.legend || "compare"];
 }
 
 function textBlock(context, text, font, color, width) {
@@ -615,6 +686,7 @@ async function start() {
   });
   buttons("mix", (value) => { state.mix = value; });
   buttons("exports", (value) => { state.stopExports = value === "true"; });
+  buttons("animals-toggle", (value) => { state.showAnimals = value === "true"; });
   for (const button of document.querySelectorAll(".button.export")) {
     const save = button.dataset.format === "csv" ? exportCsv : exportPng;
     button.addEventListener("click", () => save(button.dataset.chart));

@@ -267,6 +267,7 @@ select {
 .steps li { margin-bottom: 1rem; }
 .steps li::marker { color: var(--teal); font-weight: 500; }
 .steps p { margin: 0; }
+.steps p + p { margin-top: 0.5rem; }
 .steps .coming h3, .steps .coming p { color: var(--muted); }
 .steps .coming .label { margin-left: 0.5rem; font-size: 0.65rem; }
 .assumptions dt { color: var(--charcoal); font-weight: 500; margin-top: 1rem; }

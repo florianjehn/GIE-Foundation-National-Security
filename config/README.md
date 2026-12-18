@@ -13,6 +13,7 @@ documents the other hand-edited files.
 | `fbs_groups.csv` | the group and category of every FAOSTAT food balance item |
 | `fbs_crops.csv` | which FAOSTAT crops make up each food balance item (for areas and yields) |
 | `commodity_tree.csv` | which crop or livestock product each processed food is made from |
+| `animal_counts.csv` | which FAOSTAT head count (animals slaughtered, laying hens, milk animals) belongs to each livestock food balance item, for the animals spared (`src/animals.py`) |
 | `country_merges.yaml` | areas FAOSTAT reports separately that count as one country |
 | `trade_items.yaml` | FAOSTAT trade items dropped: totals of other items, and items that are not eaten |
 | `scenarios/` | the diet scenarios (own README) |

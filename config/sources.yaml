@@ -17,7 +17,7 @@ fao_qcl:
   file: Production_Crops_Livestock_E_All_Data_(Normalized).zip
   description: FAOSTAT crop and livestock production, area and yields, long format
   license: CC BY 4.0
-  used_in: [trade_network, baseline, diet, production]
+  used_in: [trade_network, baseline, diet, production, animals]
 
 fao_tm:
   url: https://bulks-faostat.fao.org/production/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).zip

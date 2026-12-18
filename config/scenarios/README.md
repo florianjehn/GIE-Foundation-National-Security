@@ -48,7 +48,7 @@ tool when that country is shown. A country without rows shows only the slider.
 | `name` | readable name for figures and the web tool |
 | `type` | `share`, `guideline_diet` or `policy_lever` |
 | `share` | for `share` only: fraction of animal protein replaced, 0 to 1 |
-| `reference` | for `guideline_diet`: a `diet` in `guideline_diets.csv`; for `policy_lever`: an `id` in `policy_levers.csv` |
+| `reference` | for `guideline_diet`: a `diet` in `guideline_diets.csv`; for `policy_lever`: an `id` in `policy_levers.csv`, or several joined with `+` to run them together (their shares add up), e.g. `us_school_lunches+us_military_garrison` |
 | `include_aquatic` | `true` to count fish and seafood as animal protein and replace them too, `false` to replace only land-animal protein |
 | `mix` | the substitute mix: `current` or a mix in `substitute_mixes.csv` |
 | `stop_livestock_exports` | `true` to also stop all exports of land-animal products (domestic production falls by the exports), `false` to keep exports at today's level |
@@ -58,7 +58,12 @@ tool when that country is shown. A country without rows shows only the slider.
 ## `policy_levers.csv`: policy levers
 
 One row per lever. The model turns each into a national-equivalent share:
-meals per year × animal protein per meal × shift share.
+meals per year × animal protein per meal × shift share, divided by the
+country's yearly supply of the animal protein replaced (FAOSTAT food supply).
+A lever runs once a row in `scenarios.csv` of type `policy_lever` names it;
+that row sets the country, mix and the other switches. The current rows are
+placeholders from the GIE Foundation strategy (December 2026) until the
+policy map arrives; the protein per meal is marked `ASSUMPTION, ask Florian`.
 
 | Column | Meaning |
 |---|---|

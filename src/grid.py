@@ -18,9 +18,9 @@ import geopandas as gpd
 import pandas as pd
 
 from src.config import DATA_PROCESSED, DATA_RAW, REPO_ROOT, RESULTS, load_config
-from src.diet import scenario_id
+from src.diet import ID_DECIMALS, country_tables, load_baseline, scenario_id
 from src.production import production_id, totals_table
-from src.scenarios import load_scenarios, model_runs, named_scenarios
+from src.scenarios import model_runs, named_scenarios
 from src.trade_network import country_name
 
 GRID = RESULTS / "grid"
@@ -41,6 +41,7 @@ HEADLINES = {
     "ruminant_fall_fraction": "fraction",
 }
 SIGNIFICANT = 4
+ANIMAL_VARIABLES = ["animals_spared_domestic", "animals_spared_abroad"]
 WINKEL_TRIPEL = "+proj=wintri"
 COUNTRY_SHAPES = DATA_RAW / "ne_110m_admin_0_countries.zip"
 MAP_BORDER = REPO_ROOT / "data" / "border.geojson"
@@ -138,13 +139,39 @@ def animal_groups(production, diets, scenario):
     return [{"group": g, "change_t": rounded(v)} for g, v in change.items()]
 
 
-def scenario_record(diets, production, row):
+def animal_records(animals, scenario):
+    """
+    Animals spared per year in one scenario, by animal, in the country and
+    abroad.
+
+    Arguments:
+        animals (pandas.DataFrame): animals_<ISO3>.csv
+        scenario (str): the production scenario id
+
+    Returns:
+        list[dict]: animal, domestic and abroad records.
+    """
+    rows = animals[animals["scenario"] == scenario]
+    wide = rows.pivot_table(index="item", columns="variable", values="value")
+    wide = wide.reindex(columns=ANIMAL_VARIABLES, fill_value=0.0).fillna(0.0)
+    return [
+        {
+            "animal": name,
+            "domestic": rounded(r["animals_spared_domestic"]),
+            "abroad": rounded(r["animals_spared_abroad"]),
+        }
+        for name, r in wide.iterrows()
+    ]
+
+
+def scenario_record(diets, production, animals, row):
     """
     Builds the JSON record of one slider position.
 
     Arguments:
         diets (pandas.DataFrame): diet_<ISO3>.csv
         production (pandas.DataFrame): production_<ISO3>.csv
+        animals (pandas.DataFrame): animals_<ISO3>.csv
         row: a row of scenarios.model_runs
 
     Returns:
@@ -158,6 +185,7 @@ def scenario_record(diets, production, row):
         "animals": animal_groups(production, diets, prod_id),
         "cropland_freed": land_items(production, prod_id, "cropland_freed"),
         "cropland_needed": land_items(production, prod_id, "cropland_needed"),
+        "animals_spared": animal_records(animals, prod_id),
     }
     return prod_id, record
 
@@ -183,7 +211,7 @@ def curves(production, runs):
             {
                 "id": prod_id,
                 "diet": diet_id,
-                "share": round(100 * row.share),
+                "share": round(100 * row.share, ID_DECIMALS),
                 "mix": row.mix,
                 "include_aquatic": bool(row.include_aquatic),
                 "stop_exports": bool(row.stop_livestock_exports),
@@ -226,23 +254,24 @@ def animal_production(baseline):
 
 def named_records(named):
     """
-    Lists the named scenarios the web tool can show as presets. Only share
-    scenarios have results until guideline diets and policy levers run
-    (step 6).
+    Lists the named scenarios the web tool can show as presets: those with a
+    share (share scenarios and resolved policy levers). Guideline diets wait
+    for step 6.
 
     Arguments:
-        named (pandas.DataFrame): the country's rows of scenarios.csv
+        named (pandas.DataFrame): the country's rows of scenarios.csv, levers
+            resolved
 
     Returns:
         list[dict]: one record per preset, in file order.
     """
-    rows = named[named["type"] == "share"]
+    rows = named[named["share"].notna()]
     return [
         {
             "id": row.id,
             "name": row.name,
             "type": row.type,
-            "share": round(100 * row.share),
+            "share": round(100 * row.share, ID_DECIMALS),
             "mix": row.mix,
             "include_aquatic": bool(row.include_aquatic),
             "stop_exports": bool(row.stop_livestock_exports),
@@ -266,7 +295,7 @@ def build_index(iso3, diets, production, tables):
         iso3 (str): the country
         diets (pandas.DataFrame): diet_<ISO3>.csv
         production (pandas.DataFrame): production_<ISO3>.csv
-        tables (dict[str, pandas.DataFrame]): output of load_scenarios
+        tables (dict[str, pandas.DataFrame]): output of diet.country_tables
 
     Returns:
         dict: the index.
@@ -307,14 +336,15 @@ def write_grid(iso3):
     """
     diets = pd.read_csv(DATA_PROCESSED / f"diet_{iso3}.csv")
     production = pd.read_csv(DATA_PROCESSED / f"production_{iso3}.csv")
-    tables = load_scenarios()
+    animals = pd.read_csv(DATA_PROCESSED / f"animals_{iso3}.csv")
+    tables = country_tables(load_baseline(iso3))
     folder = GRID / iso3
     shutil.rmtree(folder, ignore_errors=True)
     (folder / "scenarios").mkdir(parents=True)
     index = build_index(iso3, diets, production, tables)
     dump(index, folder / "index.json")
     for row in model_runs(tables, iso3).itertuples():
-        scenario, record = scenario_record(diets, production, row)
+        scenario, record = scenario_record(diets, production, animals, row)
         dump(record, folder / "scenarios" / f"{scenario}.json")
     shutil.rmtree(SITE_DATA / iso3, ignore_errors=True)
     shutil.copytree(folder, SITE_DATA / iso3)

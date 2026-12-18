@@ -53327,3 +53327,1059 @@ USA,share_100_eat_lancet,Fish; Liver Oil,2782,aquatic,aquatic,kcal_per_capita_da
 USA,share_100_eat_lancet,Rice and products,2807,rest,rest,kcal_per_capita_day,kcal/cap/d,79.58
 USA,share_100_eat_lancet,Milk - Excluding Butter,2848,dairy,land_animal,kcal_per_capita_day,kcal/cap/d,0.0
 USA,share_100_eat_lancet,Miscellaneous,2899,rest,rest,kcal_per_capita_day,kcal/cap/d,0.7566666666666667
+USA,share_0p0246_current,Wheat and products,2511,rest,rest,food,t,30397333.333333332
+USA,share_0p0246_current,Barley and products,2513,rest,rest,food,t,663333.3333333334
+USA,share_0p0246_current,Maize and products,2514,rest,rest,food,t,3886333.3333333335
+USA,share_0p0246_current,Rye and products,2515,rest,rest,food,t,280666.6666666667
+USA,share_0p0246_current,Oats,2516,rest,rest,food,t,2060000.0
+USA,share_0p0246_current,Sorghum and products,2518,rest,rest,food,t,193333.33333333334
+USA,share_0p0246_current,Cereals; other,2520,rest,rest,food,t,1639666.6666666667
+USA,share_0p0246_current,Potatoes and products,2531,rest,rest,food,t,16830666.666666668
+USA,share_0p0246_current,Cassava and products,2532,rest,rest,food,t,20666.666666666668
+USA,share_0p0246_current,Sweet potatoes,2533,rest,rest,food,t,939666.6666666666
+USA,share_0p0246_current,Roots; Other,2534,rest,rest,food,t,83333.33333333333
+USA,share_0p0246_current,Yams,2535,rest,rest,food,t,38333.333333333336
+USA,share_0p0246_current,Sugar (Raw Equivalent),2542,rest,rest,food,t,11450333.333333334
+USA,share_0p0246_current,Sweeteners; Other,2543,rest,rest,food,t,10543333.333333334
+USA,share_0p0246_current,Beans,2546,pulses,plant_protein,food,t,824476.192530791
+USA,share_0p0246_current,Peas,2547,pulses,plant_protein,food,t,192481.51593636203
+USA,share_0p0246_current,Pulses; Other and products,2549,pulses,plant_protein,food,t,343559.59704971756
+USA,share_0p0246_current,Nuts and products,2551,tree_nuts,plant_protein,food,t,3585652.6427494353
+USA,share_0p0246_current,Groundnuts,2552,groundnuts,plant_protein,food,t,1532315.9070748587
+USA,share_0p0246_current,Soyabeans,2555,soybeans,plant_protein,food,t,10020.188175454154
+USA,share_0p0246_current,Sunflower seed,2557,seeds,plant_protein,food,t,183476.86651779662
+USA,share_0p0246_current,Rape and Mustardseed,2558,seeds,plant_protein,food,t,29075.56901101695
+USA,share_0p0246_current,Coconuts - Incl Copra,2560,rest,rest,food,t,252666.66666666666
+USA,share_0p0246_current,Sesame seed,2561,seeds,plant_protein,food,t,24730.943756497178
+USA,share_0p0246_current,Olives (including preserved),2563,rest,rest,food,t,525000.0
+USA,share_0p0246_current,Oilcrops; Other,2570,seeds,plant_protein,food,t,4010.423311864407
+USA,share_0p0246_current,Soyabean Oil,2571,rest,rest,food,t,4584333.333333333
+USA,share_0p0246_current,Groundnut Oil,2572,rest,rest,food,t,64666.666666666664
+USA,share_0p0246_current,Sunflowerseed Oil,2573,rest,rest,food,t,44000.0
+USA,share_0p0246_current,Rape and Mustard Oil,2574,rest,rest,food,t,694000.0
+USA,share_0p0246_current,Cottonseed Oil,2575,rest,rest,food,t,93333.33333333333
+USA,share_0p0246_current,Palmkernel Oil,2576,rest,rest,food,t,16000.0
+USA,share_0p0246_current,Palm Oil,2577,rest,rest,food,t,0.0
+USA,share_0p0246_current,Coconut Oil,2578,rest,rest,food,t,69333.33333333333
+USA,share_0p0246_current,Olive Oil,2580,rest,rest,food,t,392000.0
+USA,share_0p0246_current,Maize Germ Oil,2582,rest,rest,food,t,825666.6666666666
+USA,share_0p0246_current,Oilcrops Oil; Other,2586,rest,rest,food,t,367333.3333333333
+USA,share_0p0246_current,Tomatoes and products,2601,rest,rest,food,t,10816333.333333334
+USA,share_0p0246_current,Onions,2602,rest,rest,food,t,3226666.6666666665
+USA,share_0p0246_current,Vegetables; other,2605,rest,rest,food,t,28740000.0
+USA,share_0p0246_current,Oranges; Mandarines,2611,rest,rest,food,t,12225666.666666666
+USA,share_0p0246_current,Lemons; Limes and products,2612,rest,rest,food,t,5901000.0
+USA,share_0p0246_current,Grapefruit and products,2613,rest,rest,food,t,320000.0
+USA,share_0p0246_current,Citrus; Other,2614,rest,rest,food,t,71000.0
+USA,share_0p0246_current,Bananas,2615,rest,rest,food,t,3736333.3333333335
+USA,share_0p0246_current,Plantains,2616,rest,rest,food,t,381000.0
+USA,share_0p0246_current,Apples and products,2617,rest,rest,food,t,18187000.0
+USA,share_0p0246_current,Pineapples and products,2618,rest,rest,food,t,6579333.333333333
+USA,share_0p0246_current,Dates,2619,rest,rest,food,t,64000.0
+USA,share_0p0246_current,Grapes and products (excl wine),2620,rest,rest,food,t,2502000.0
+USA,share_0p0246_current,Fruits; other,2625,rest,rest,food,t,9663666.666666666
+USA,share_0p0246_current,Coffee and products,2630,rest,rest,food,t,1590333.3333333333
+USA,share_0p0246_current,Cocoa Beans and products,2633,rest,rest,food,t,931666.6666666666
+USA,share_0p0246_current,Tea (including mate),2635,rest,rest,food,t,157000.0
+USA,share_0p0246_current,Pepper,2640,rest,rest,food,t,72333.33333333333
+USA,share_0p0246_current,Pimento,2641,rest,rest,food,t,160666.66666666666
+USA,share_0p0246_current,Cloves,2642,rest,rest,food,t,2000.0
+USA,share_0p0246_current,Spices; Other,2645,rest,rest,food,t,181000.0
+USA,share_0p0246_current,Wine,2655,rest,rest,food,t,2916333.3333333335
+USA,share_0p0246_current,Beer,2656,rest,rest,food,t,24344333.333333332
+USA,share_0p0246_current,Beverages; Fermented,2657,rest,rest,food,t,122666.66666666667
+USA,share_0p0246_current,Beverages; Alcoholic,2658,rest,rest,food,t,1429333.3333333333
+USA,share_0p0246_current,Infant food,2680,rest,rest,food,t,1000.0
+USA,share_0p0246_current,Bovine Meat,2731,bovine_meat,land_animal,food,t,12772523.852666667
+USA,share_0p0246_current,Mutton & Goat Meat,2732,sheep_goat_meat,land_animal,food,t,219945.88
+USA,share_0p0246_current,Pigmeat,2733,pig_meat,land_animal,food,t,10028865.625333333
+USA,share_0p0246_current,Poultry Meat,2734,poultry_meat,land_animal,food,t,18290832.681333333
+USA,share_0p0246_current,Meat; Other,2735,other_meat,land_animal,food,t,282263.87933333335
+USA,share_0p0246_current,Offals; Edible,2736,offals,land_animal,food,t,151296.10533333334
+USA,share_0p0246_current,Fats; Animals; Raw,2737,animal_fats,land_animal,food,t,1171378.4366666668
+USA,share_0p0246_current,Butter; Ghee,2740,animal_fats,land_animal,food,t,949099.7973333334
+USA,share_0p0246_current,Cream,2743,animal_fats,land_animal,food,t,9664.288666666667
+USA,share_0p0246_current,Eggs,2744,eggs,land_animal,food,t,5353016.167333333
+USA,share_0p0246_current,Honey,2745,rest,rest,food,t,258666.66666666666
+USA,share_0p0246_current,Freshwater and Diadromous Fish,2761,aquatic,aquatic,food,t,1971514.888
+USA,share_0p0246_current,Demersal Fish,2762,aquatic,aquatic,food,t,1443644.776
+USA,share_0p0246_current,Pelagic Fish,2763,aquatic,aquatic,food,t,797803.692
+USA,share_0p0246_current,Marine Fish; Other,2764,aquatic,aquatic,food,t,80980.07400000001
+USA,share_0p0246_current,Crustaceans,2765,aquatic,aquatic,food,t,2648348.346
+USA,share_0p0246_current,Cephalopods,2766,aquatic,aquatic,food,t,179955.72
+USA,share_0p0246_current,Molluscs; Other,2767,aquatic,aquatic,food,t,1014750.31
+USA,share_0p0246_current,Aquatic Animals; Other,2769,aquatic,aquatic,food,t,15996.064
+USA,share_0p0246_current,Aquatic Plants,2775,rest,rest,food,t,0.0
+USA,share_0p0246_current,Fish; Body Oil,2781,aquatic,aquatic,food,t,0.0
+USA,share_0p0246_current,Fish; Liver Oil,2782,aquatic,aquatic,food,t,0.0
+USA,share_0p0246_current,Rice and products,2807,rest,rest,food,t,4037333.3333333335
+USA,share_0p0246_current,Milk - Excluding Butter,2848,dairy,land_animal,food,t,78225418.47866668
+USA,share_0p0246_current,Miscellaneous,2899,rest,rest,food,t,86000.0
+USA,share_0p0246_current,Wheat and products,2511,rest,rest,protein_per_capita_day,g/cap/d,18.26
+USA,share_0p0246_current,Barley and products,2513,rest,rest,protein_per_capita_day,g/cap/d,0.3566666666666667
+USA,share_0p0246_current,Maize and products,2514,rest,rest,protein_per_capita_day,g/cap/d,1.4566666666666668
+USA,share_0p0246_current,Rye and products,2515,rest,rest,protein_per_capita_day,g/cap/d,0.20666666666666667
+USA,share_0p0246_current,Oats,2516,rest,rest,protein_per_capita_day,g/cap/d,1.02
+USA,share_0p0246_current,Sorghum and products,2518,rest,rest,protein_per_capita_day,g/cap/d,0.15666666666666665
+USA,share_0p0246_current,Cereals; other,2520,rest,rest,protein_per_capita_day,g/cap/d,0.2966666666666667
+USA,share_0p0246_current,Potatoes and products,2531,rest,rest,protein_per_capita_day,g/cap/d,2.0433333333333334
+USA,share_0p0246_current,Cassava and products,2532,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Sweet potatoes,2533,rest,rest,protein_per_capita_day,g/cap/d,0.09000000000000001
+USA,share_0p0246_current,Roots; Other,2534,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0246_current,Yams,2535,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0246_current,Sugar (Raw Equivalent),2542,rest,rest,protein_per_capita_day,g/cap/d,0.1366666666666667
+USA,share_0p0246_current,Sweeteners; Other,2543,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0246_current,Beans,2546,pulses,plant_protein,protein_per_capita_day,g/cap/d,1.4270422951384178
+USA,share_0p0246_current,Peas,2547,pulses,plant_protein,protein_per_capita_day,g/cap/d,0.3408859815084746
+USA,share_0p0246_current,Pulses; Other and products,2549,pulses,plant_protein,protein_per_capita_day,g/cap/d,0.6082475356327682
+USA,share_0p0246_current,Nuts and products,2551,tree_nuts,plant_protein,protein_per_capita_day,g/cap/d,1.3735699843135594
+USA,share_0p0246_current,Groundnuts,2552,groundnuts,plant_protein,protein_per_capita_day,g/cap/d,2.2759152294830507
+USA,share_0p0246_current,Soyabeans,2555,soybeans,plant_protein,protein_per_capita_day,g/cap/d,0.023960858508474576
+USA,share_0p0246_current,Sunflower seed,2557,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.23394135985875703
+USA,share_0p0246_current,Rape and Mustardseed,2558,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.056814330251412436
+USA,share_0p0246_current,Coconuts - Incl Copra,2560,rest,rest,protein_per_capita_day,g/cap/d,0.02666666666666667
+USA,share_0p0246_current,Sesame seed,2561,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.04010423311864407
+USA,share_0p0246_current,Olives (including preserved),2563,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0246_current,Oilcrops; Other,2570,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.006684038853107345
+USA,share_0p0246_current,Soyabean Oil,2571,rest,rest,protein_per_capita_day,g/cap/d,0.06666666666666667
+USA,share_0p0246_current,Groundnut Oil,2572,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Sunflowerseed Oil,2573,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Rape and Mustard Oil,2574,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Cottonseed Oil,2575,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Palmkernel Oil,2576,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Palm Oil,2577,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Coconut Oil,2578,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Olive Oil,2580,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Maize Germ Oil,2582,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Oilcrops Oil; Other,2586,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Tomatoes and products,2601,rest,rest,protein_per_capita_day,g/cap/d,0.8033333333333333
+USA,share_0p0246_current,Onions,2602,rest,rest,protein_per_capita_day,g/cap/d,0.37666666666666665
+USA,share_0p0246_current,Vegetables; other,2605,rest,rest,protein_per_capita_day,g/cap/d,2.2866666666666666
+USA,share_0p0246_current,Oranges; Mandarines,2611,rest,rest,protein_per_capita_day,g/cap/d,0.24
+USA,share_0p0246_current,Lemons; Limes and products,2612,rest,rest,protein_per_capita_day,g/cap/d,0.07
+USA,share_0p0246_current,Grapefruit and products,2613,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0246_current,Citrus; Other,2614,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Bananas,2615,rest,rest,protein_per_capita_day,g/cap/d,0.26
+USA,share_0p0246_current,Plantains,2616,rest,rest,protein_per_capita_day,g/cap/d,0.03
+USA,share_0p0246_current,Apples and products,2617,rest,rest,protein_per_capita_day,g/cap/d,0.39999999999999997
+USA,share_0p0246_current,Pineapples and products,2618,rest,rest,protein_per_capita_day,g/cap/d,0.06666666666666667
+USA,share_0p0246_current,Dates,2619,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0246_current,Grapes and products (excl wine),2620,rest,rest,protein_per_capita_day,g/cap/d,0.1366666666666667
+USA,share_0p0246_current,Fruits; other,2625,rest,rest,protein_per_capita_day,g/cap/d,0.44
+USA,share_0p0246_current,Coffee and products,2630,rest,rest,protein_per_capita_day,g/cap/d,0.08666666666666667
+USA,share_0p0246_current,Cocoa Beans and products,2633,rest,rest,protein_per_capita_day,g/cap/d,0.7133333333333334
+USA,share_0p0246_current,Tea (including mate),2635,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Pepper,2640,rest,rest,protein_per_capita_day,g/cap/d,0.06333333333333334
+USA,share_0p0246_current,Pimento,2641,rest,rest,protein_per_capita_day,g/cap/d,0.17333333333333334
+USA,share_0p0246_current,Cloves,2642,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Spices; Other,2645,rest,rest,protein_per_capita_day,g/cap/d,0.11
+USA,share_0p0246_current,Wine,2655,rest,rest,protein_per_capita_day,g/cap/d,0.043333333333333335
+USA,share_0p0246_current,Beer,2656,rest,rest,protein_per_capita_day,g/cap/d,0.7799999999999999
+USA,share_0p0246_current,Beverages; Fermented,2657,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Beverages; Alcoholic,2658,rest,rest,protein_per_capita_day,g/cap/d,0.03333333333333333
+USA,share_0p0246_current,Infant food,2680,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Bovine Meat,2731,bovine_meat,land_animal,protein_per_capita_day,g/cap/d,13.693297286666668
+USA,share_0p0246_current,Mutton & Goat Meat,2732,sheep_goat_meat,land_animal,protein_per_capita_day,g/cap/d,0.28992866
+USA,share_0p0246_current,Pigmeat,2733,pig_meat,land_animal,protein_per_capita_day,g/cap/d,11.18724726
+USA,share_0p0246_current,Poultry Meat,2734,poultry_meat,land_animal,protein_per_capita_day,g/cap/d,24.510635566666668
+USA,share_0p0246_current,Meat; Other,2735,other_meat,land_animal,protein_per_capita_day,g/cap/d,0.42989422
+USA,share_0p0246_current,Offals; Edible,2736,offals,land_animal,protein_per_capita_day,g/cap/d,0.18662074666666667
+USA,share_0p0246_current,Fats; Animals; Raw,2737,animal_fats,land_animal,protein_per_capita_day,g/cap/d,0.17329069333333336
+USA,share_0p0246_current,Butter; Ghee,2740,animal_fats,land_animal,protein_per_capita_day,g/cap/d,0.05998524
+USA,share_0p0246_current,Cream,2743,animal_fats,land_animal,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Eggs,2744,eggs,land_animal,protein_per_capita_day,g/cap/d,4.892129573333333
+USA,share_0p0246_current,Honey,2745,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0246_current,Freshwater and Diadromous Fish,2761,aquatic,aquatic,protein_per_capita_day,g/cap/d,1.3030127133333336
+USA,share_0p0246_current,Demersal Fish,2762,aquatic,aquatic,protein_per_capita_day,g/cap/d,1.0930643733333336
+USA,share_0p0246_current,Pelagic Fish,2763,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.76981058
+USA,share_0p0246_current,Marine Fish; Other,2764,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.06998278000000001
+USA,share_0p0246_current,Crustaceans,2765,aquatic,aquatic,protein_per_capita_day,g/cap/d,1.3963230866666665
+USA,share_0p0246_current,Cephalopods,2766,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.19995080000000004
+USA,share_0p0246_current,Molluscs; Other,2767,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.18995326000000004
+USA,share_0p0246_current,Aquatic Animals; Other,2769,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.009997540000000001
+USA,share_0p0246_current,Aquatic Plants,2775,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Fish; Body Oil,2781,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Fish; Liver Oil,2782,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0246_current,Rice and products,2807,rest,rest,protein_per_capita_day,g/cap/d,1.6266666666666667
+USA,share_0p0246_current,Milk - Excluding Butter,2848,dairy,land_animal,protein_per_capita_day,g/cap/d,22.85437644
+USA,share_0p0246_current,Miscellaneous,2899,rest,rest,protein_per_capita_day,g/cap/d,0.04666666666666667
+USA,share_0p0246_current,Wheat and products,2511,rest,rest,kcal_per_capita_day,kcal/cap/d,601.85
+USA,share_0p0246_current,Barley and products,2513,rest,rest,kcal_per_capita_day,kcal/cap/d,12.290000000000001
+USA,share_0p0246_current,Maize and products,2514,rest,rest,kcal_per_capita_day,kcal/cap/d,84.21
+USA,share_0p0246_current,Rye and products,2515,rest,rest,kcal_per_capita_day,kcal/cap/d,5.919999999999999
+USA,share_0p0246_current,Oats,2516,rest,rest,kcal_per_capita_day,kcal/cap/d,27.953333333333333
+USA,share_0p0246_current,Sorghum and products,2518,rest,rest,kcal_per_capita_day,kcal/cap/d,5.336666666666666
+USA,share_0p0246_current,Cereals; other,2520,rest,rest,kcal_per_capita_day,kcal/cap/d,8.383333333333333
+USA,share_0p0246_current,Potatoes and products,2531,rest,rest,kcal_per_capita_day,kcal/cap/d,84.42333333333333
+USA,share_0p0246_current,Cassava and products,2532,rest,rest,kcal_per_capita_day,kcal/cap/d,0.5833333333333334
+USA,share_0p0246_current,Sweet potatoes,2533,rest,rest,kcal_per_capita_day,kcal/cap/d,8.37
+USA,share_0p0246_current,Roots; Other,2534,rest,rest,kcal_per_capita_day,kcal/cap/d,0.3233333333333333
+USA,share_0p0246_current,Yams,2535,rest,rest,kcal_per_capita_day,kcal/cap/d,0.27666666666666667
+USA,share_0p0246_current,Sugar (Raw Equivalent),2542,rest,rest,kcal_per_capita_day,kcal/cap/d,342.89000000000004
+USA,share_0p0246_current,Sweeteners; Other,2543,rest,rest,kcal_per_capita_day,kcal/cap/d,239.36333333333334
+USA,share_0p0246_current,Beans,2546,pulses,plant_protein,kcal_per_capita_day,kcal/cap/d,20.890963435387008
+USA,share_0p0246_current,Peas,2547,pulses,plant_protein,kcal_per_capita_day,kcal/cap/d,4.975780854674359
+USA,share_0p0246_current,Pulses; Other and products,2549,pulses,plant_protein,kcal_per_capita_day,kcal/cap/d,9.778748842096046
+USA,share_0p0246_current,Nuts and products,2551,tree_nuts,plant_protein,kcal_per_capita_day,kcal/cap/d,44.33522971266102
+USA,share_0p0246_current,Groundnuts,2552,groundnuts,plant_protein,kcal_per_capita_day,kcal/cap/d,54.150740768449154
+USA,share_0p0246_current,Soyabeans,2555,soybeans,plant_protein,kcal_per_capita_day,kcal/cap/d,0.18498808939299977
+USA,share_0p0246_current,Sunflower seed,2557,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,6.790983474757062
+USA,share_0p0246_current,Rape and Mustardseed,2558,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,1.2098110324124296
+USA,share_0p0246_current,Coconuts - Incl Copra,2560,rest,rest,kcal_per_capita_day,kcal/cap/d,2.4933333333333336
+USA,share_0p0246_current,Sesame seed,2561,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,1.1563387215875707
+USA,share_0p0246_current,Olives (including preserved),2563,rest,rest,kcal_per_capita_day,kcal/cap/d,1.79
+USA,share_0p0246_current,Oilcrops; Other,2570,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,0.16041693247457628
+USA,share_0p0246_current,Soyabean Oil,2571,rest,rest,kcal_per_capita_day,kcal/cap/d,558.1133333333333
+USA,share_0p0246_current,Groundnut Oil,2572,rest,rest,kcal_per_capita_day,kcal/cap/d,5.263333333333333
+USA,share_0p0246_current,Sunflowerseed Oil,2573,rest,rest,kcal_per_capita_day,kcal/cap/d,6.6000000000000005
+USA,share_0p0246_current,Rape and Mustard Oil,2574,rest,rest,kcal_per_capita_day,kcal/cap/d,55.35666666666666
+USA,share_0p0246_current,Cottonseed Oil,2575,rest,rest,kcal_per_capita_day,kcal/cap/d,10.216666666666667
+USA,share_0p0246_current,Palmkernel Oil,2576,rest,rest,kcal_per_capita_day,kcal/cap/d,1.1966666666666665
+USA,share_0p0246_current,Palm Oil,2577,rest,rest,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0246_current,Coconut Oil,2578,rest,rest,kcal_per_capita_day,kcal/cap/d,6.223333333333334
+USA,share_0p0246_current,Olive Oil,2580,rest,rest,kcal_per_capita_day,kcal/cap/d,28.293333333333333
+USA,share_0p0246_current,Maize Germ Oil,2582,rest,rest,kcal_per_capita_day,kcal/cap/d,66.45333333333333
+USA,share_0p0246_current,Oilcrops Oil; Other,2586,rest,rest,kcal_per_capita_day,kcal/cap/d,25.313333333333333
+USA,share_0p0246_current,Tomatoes and products,2601,rest,rest,kcal_per_capita_day,kcal/cap/d,19.08
+USA,share_0p0246_current,Onions,2602,rest,rest,kcal_per_capita_day,kcal/cap/d,11.456666666666665
+USA,share_0p0246_current,Vegetables; other,2605,rest,rest,kcal_per_capita_day,kcal/cap/d,44.23666666666667
+USA,share_0p0246_current,Oranges; Mandarines,2611,rest,rest,kcal_per_capita_day,kcal/cap/d,21.283333333333335
+USA,share_0p0246_current,Lemons; Limes and products,2612,rest,rest,kcal_per_capita_day,kcal/cap/d,7.383333333333333
+USA,share_0p0246_current,Grapefruit and products,2613,rest,rest,kcal_per_capita_day,kcal/cap/d,0.6566666666666666
+USA,share_0p0246_current,Citrus; Other,2614,rest,rest,kcal_per_capita_day,kcal/cap/d,0.3233333333333333
+USA,share_0p0246_current,Bananas,2615,rest,rest,kcal_per_capita_day,kcal/cap/d,21.206666666666667
+USA,share_0p0246_current,Plantains,2616,rest,rest,kcal_per_capita_day,kcal/cap/d,2.27
+USA,share_0p0246_current,Apples and products,2617,rest,rest,kcal_per_capita_day,kcal/cap/d,40.916666666666664
+USA,share_0p0246_current,Pineapples and products,2618,rest,rest,kcal_per_capita_day,kcal/cap/d,7.47
+USA,share_0p0246_current,Dates,2619,rest,rest,kcal_per_capita_day,kcal/cap/d,1.0533333333333335
+USA,share_0p0246_current,Grapes and products (excl wine),2620,rest,rest,kcal_per_capita_day,kcal/cap/d,14.676666666666668
+USA,share_0p0246_current,Fruits; other,2625,rest,rest,kcal_per_capita_day,kcal/cap/d,32.086666666666666
+USA,share_0p0246_current,Coffee and products,2630,rest,rest,kcal_per_capita_day,kcal/cap/d,2.223333333333333
+USA,share_0p0246_current,Cocoa Beans and products,2633,rest,rest,kcal_per_capita_day,kcal/cap/d,23.253333333333334
+USA,share_0p0246_current,Tea (including mate),2635,rest,rest,kcal_per_capita_day,kcal/cap/d,0.13333333333333333
+USA,share_0p0246_current,Pepper,2640,rest,rest,kcal_per_capita_day,kcal/cap/d,1.7366666666666666
+USA,share_0p0246_current,Pimento,2641,rest,rest,kcal_per_capita_day,kcal/cap/d,4.113333333333333
+USA,share_0p0246_current,Cloves,2642,rest,rest,kcal_per_capita_day,kcal/cap/d,0.03333333333333333
+USA,share_0p0246_current,Spices; Other,2645,rest,rest,kcal_per_capita_day,kcal/cap/d,3.526666666666667
+USA,share_0p0246_current,Wine,2655,rest,rest,kcal_per_capita_day,kcal/cap/d,18.349999999999998
+USA,share_0p0246_current,Beer,2656,rest,rest,kcal_per_capita_day,kcal/cap/d,85.88333333333333
+USA,share_0p0246_current,Beverages; Fermented,2657,rest,rest,kcal_per_capita_day,kcal/cap/d,0.5133333333333333
+USA,share_0p0246_current,Beverages; Alcoholic,2658,rest,rest,kcal_per_capita_day,kcal/cap/d,32.42333333333333
+USA,share_0p0246_current,Infant food,2680,rest,rest,kcal_per_capita_day,kcal/cap/d,0.023333333333333334
+USA,share_0p0246_current,Bovine Meat,2731,bovine_meat,land_animal,kcal_per_capita_day,kcal/cap/d,124.04947632
+USA,share_0p0246_current,Mutton & Goat Meat,2732,sheep_goat_meat,land_animal,kcal_per_capita_day,kcal/cap/d,3.7190848800000005
+USA,share_0p0246_current,Pigmeat,2733,pig_meat,land_animal,kcal_per_capita_day,kcal/cap/d,159.2108245
+USA,share_0p0246_current,Poultry Meat,2734,poultry_meat,land_animal,kcal_per_capita_day,kcal/cap/d,198.1779029066667
+USA,share_0p0246_current,Meat; Other,2735,other_meat,land_animal,kcal_per_capita_day,kcal/cap/d,3.25919804
+USA,share_0p0246_current,Offals; Edible,2736,offals,land_animal,kcal_per_capita_day,kcal/cap/d,1.5162935666666666
+USA,share_0p0246_current,Fats; Animals; Raw,2737,animal_fats,land_animal,kcal_per_capita_day,kcal/cap/d,65.68717031333334
+USA,share_0p0246_current,Butter; Ghee,2740,animal_fats,land_animal,kcal_per_capita_day,kcal/cap/d,56.56274880666666
+USA,share_0p0246_current,Cream,2743,animal_fats,land_animal,kcal_per_capita_day,kcal/cap/d,0.19661828666666667
+USA,share_0p0246_current,Eggs,2744,eggs,land_animal,kcal_per_capita_day,kcal/cap/d,54.52325064666667
+USA,share_0p0246_current,Honey,2745,rest,rest,kcal_per_capita_day,kcal/cap/d,6.8
+USA,share_0p0246_current,Freshwater and Diadromous Fish,2761,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,9.22772942
+USA,share_0p0246_current,Demersal Fish,2762,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,5.96853138
+USA,share_0p0246_current,Pelagic Fish,2763,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,6.388428060000001
+USA,share_0p0246_current,Marine Fish; Other,2764,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.41323165333333334
+USA,share_0p0246_current,Crustaceans,2765,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,6.455078326666667
+USA,share_0p0246_current,Cephalopods,2766,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,1.0564067266666666
+USA,share_0p0246_current,Molluscs; Other,2767,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,1.1363870466666666
+USA,share_0p0246_current,Aquatic Animals; Other,2769,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.04998770000000001
+USA,share_0p0246_current,Aquatic Plants,2775,rest,rest,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0246_current,Fish; Body Oil,2781,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0246_current,Fish; Liver Oil,2782,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0246_current,Rice and products,2807,rest,rest,kcal_per_capita_day,kcal/cap/d,79.58
+USA,share_0p0246_current,Milk - Excluding Butter,2848,dairy,land_animal,kcal_per_capita_day,kcal/cap/d,398.6652375533333
+USA,share_0p0246_current,Miscellaneous,2899,rest,rest,kcal_per_capita_day,kcal/cap/d,0.7566666666666667
+USA,share_0p0038_current,Wheat and products,2511,rest,rest,food,t,30397333.333333332
+USA,share_0p0038_current,Barley and products,2513,rest,rest,food,t,663333.3333333334
+USA,share_0p0038_current,Maize and products,2514,rest,rest,food,t,3886333.3333333335
+USA,share_0p0038_current,Rye and products,2515,rest,rest,food,t,280666.6666666667
+USA,share_0p0038_current,Oats,2516,rest,rest,food,t,2060000.0
+USA,share_0p0038_current,Sorghum and products,2518,rest,rest,food,t,193333.33333333334
+USA,share_0p0038_current,Cereals; other,2520,rest,rest,food,t,1639666.6666666667
+USA,share_0p0038_current,Potatoes and products,2531,rest,rest,food,t,16830666.666666668
+USA,share_0p0038_current,Cassava and products,2532,rest,rest,food,t,20666.666666666668
+USA,share_0p0038_current,Sweet potatoes,2533,rest,rest,food,t,939666.6666666666
+USA,share_0p0038_current,Roots; Other,2534,rest,rest,food,t,83333.33333333333
+USA,share_0p0038_current,Yams,2535,rest,rest,food,t,38333.333333333336
+USA,share_0p0038_current,Sugar (Raw Equivalent),2542,rest,rest,food,t,11450333.333333334
+USA,share_0p0038_current,Sweeteners; Other,2543,rest,rest,food,t,10543333.333333334
+USA,share_0p0038_current,Beans,2546,pulses,plant_protein,food,t,822664.3441036723
+USA,share_0p0038_current,Peas,2547,pulses,plant_protein,food,t,192074.38051049496
+USA,share_0p0038_current,Pulses; Other and products,2549,pulses,plant_protein,food,t,342804.5990022599
+USA,share_0p0038_current,Nuts and products,2551,tree_nuts,plant_protein,food,t,3577772.90145452
+USA,share_0p0038_current,Groundnuts,2552,groundnuts,plant_protein,food,t,1528948.5276511298
+USA,share_0p0038_current,Soyabeans,2555,soybeans,plant_protein,food,t,8875.747224934652
+USA,share_0p0038_current,Sunflower seed,2557,seeds,plant_protein,food,t,183073.66230762712
+USA,share_0p0038_current,Rape and Mustardseed,2558,seeds,plant_protein,food,t,29011.673261864406
+USA,share_0p0038_current,Coconuts - Incl Copra,2560,rest,rest,food,t,252666.66666666666
+USA,share_0p0038_current,Sesame seed,2561,seeds,plant_protein,food,t,24676.5956480226
+USA,share_0p0038_current,Olives (including preserved),2563,rest,rest,food,t,525000.0
+USA,share_0p0038_current,Oilcrops; Other,2570,seeds,plant_protein,food,t,4001.6101050847456
+USA,share_0p0038_current,Soyabean Oil,2571,rest,rest,food,t,4584333.333333333
+USA,share_0p0038_current,Groundnut Oil,2572,rest,rest,food,t,64666.666666666664
+USA,share_0p0038_current,Sunflowerseed Oil,2573,rest,rest,food,t,44000.0
+USA,share_0p0038_current,Rape and Mustard Oil,2574,rest,rest,food,t,694000.0
+USA,share_0p0038_current,Cottonseed Oil,2575,rest,rest,food,t,93333.33333333333
+USA,share_0p0038_current,Palmkernel Oil,2576,rest,rest,food,t,16000.0
+USA,share_0p0038_current,Palm Oil,2577,rest,rest,food,t,0.0
+USA,share_0p0038_current,Coconut Oil,2578,rest,rest,food,t,69333.33333333333
+USA,share_0p0038_current,Olive Oil,2580,rest,rest,food,t,392000.0
+USA,share_0p0038_current,Maize Germ Oil,2582,rest,rest,food,t,825666.6666666666
+USA,share_0p0038_current,Oilcrops Oil; Other,2586,rest,rest,food,t,367333.3333333333
+USA,share_0p0038_current,Tomatoes and products,2601,rest,rest,food,t,10816333.333333334
+USA,share_0p0038_current,Onions,2602,rest,rest,food,t,3226666.6666666665
+USA,share_0p0038_current,Vegetables; other,2605,rest,rest,food,t,28740000.0
+USA,share_0p0038_current,Oranges; Mandarines,2611,rest,rest,food,t,12225666.666666666
+USA,share_0p0038_current,Lemons; Limes and products,2612,rest,rest,food,t,5901000.0
+USA,share_0p0038_current,Grapefruit and products,2613,rest,rest,food,t,320000.0
+USA,share_0p0038_current,Citrus; Other,2614,rest,rest,food,t,71000.0
+USA,share_0p0038_current,Bananas,2615,rest,rest,food,t,3736333.3333333335
+USA,share_0p0038_current,Plantains,2616,rest,rest,food,t,381000.0
+USA,share_0p0038_current,Apples and products,2617,rest,rest,food,t,18187000.0
+USA,share_0p0038_current,Pineapples and products,2618,rest,rest,food,t,6579333.333333333
+USA,share_0p0038_current,Dates,2619,rest,rest,food,t,64000.0
+USA,share_0p0038_current,Grapes and products (excl wine),2620,rest,rest,food,t,2502000.0
+USA,share_0p0038_current,Fruits; other,2625,rest,rest,food,t,9663666.666666666
+USA,share_0p0038_current,Coffee and products,2630,rest,rest,food,t,1590333.3333333333
+USA,share_0p0038_current,Cocoa Beans and products,2633,rest,rest,food,t,931666.6666666666
+USA,share_0p0038_current,Tea (including mate),2635,rest,rest,food,t,157000.0
+USA,share_0p0038_current,Pepper,2640,rest,rest,food,t,72333.33333333333
+USA,share_0p0038_current,Pimento,2641,rest,rest,food,t,160666.66666666666
+USA,share_0p0038_current,Cloves,2642,rest,rest,food,t,2000.0
+USA,share_0p0038_current,Spices; Other,2645,rest,rest,food,t,181000.0
+USA,share_0p0038_current,Wine,2655,rest,rest,food,t,2916333.3333333335
+USA,share_0p0038_current,Beer,2656,rest,rest,food,t,24344333.333333332
+USA,share_0p0038_current,Beverages; Fermented,2657,rest,rest,food,t,122666.66666666667
+USA,share_0p0038_current,Beverages; Alcoholic,2658,rest,rest,food,t,1429333.3333333333
+USA,share_0p0038_current,Infant food,2680,rest,rest,food,t,1000.0
+USA,share_0p0038_current,Bovine Meat,2731,bovine_meat,land_animal,food,t,12775181.191333333
+USA,share_0p0038_current,Mutton & Goat Meat,2732,sheep_goat_meat,land_animal,food,t,219991.64
+USA,share_0p0038_current,Pigmeat,2733,pig_meat,land_animal,food,t,10030952.142666668
+USA,share_0p0038_current,Poultry Meat,2734,poultry_meat,land_animal,food,t,18294638.110666666
+USA,share_0p0038_current,Meat; Other,2735,other_meat,land_animal,food,t,282322.60466666665
+USA,share_0p0038_current,Offals; Edible,2736,offals,land_animal,food,t,151327.58266666668
+USA,share_0p0038_current,Fats; Animals; Raw,2737,animal_fats,land_animal,food,t,1171622.1433333335
+USA,share_0p0038_current,Butter; Ghee,2740,animal_fats,land_animal,food,t,949297.2586666667
+USA,share_0p0038_current,Cream,2743,animal_fats,land_animal,food,t,9666.299333333332
+USA,share_0p0038_current,Eggs,2744,eggs,land_animal,food,t,5354129.868666667
+USA,share_0p0038_current,Honey,2745,rest,rest,food,t,258666.66666666666
+USA,share_0p0038_current,Freshwater and Diadromous Fish,2761,aquatic,aquatic,food,t,1971925.064
+USA,share_0p0038_current,Demersal Fish,2762,aquatic,aquatic,food,t,1443945.128
+USA,share_0p0038_current,Pelagic Fish,2763,aquatic,aquatic,food,t,797969.676
+USA,share_0p0038_current,Marine Fish; Other,2764,aquatic,aquatic,food,t,80996.922
+USA,share_0p0038_current,Crustaceans,2765,aquatic,aquatic,food,t,2648899.338
+USA,share_0p0038_current,Cephalopods,2766,aquatic,aquatic,food,t,179993.16
+USA,share_0p0038_current,Molluscs; Other,2767,aquatic,aquatic,food,t,1014961.43
+USA,share_0p0038_current,Aquatic Animals; Other,2769,aquatic,aquatic,food,t,15999.392
+USA,share_0p0038_current,Aquatic Plants,2775,rest,rest,food,t,0.0
+USA,share_0p0038_current,Fish; Body Oil,2781,aquatic,aquatic,food,t,0.0
+USA,share_0p0038_current,Fish; Liver Oil,2782,aquatic,aquatic,food,t,0.0
+USA,share_0p0038_current,Rice and products,2807,rest,rest,food,t,4037333.3333333335
+USA,share_0p0038_current,Milk - Excluding Butter,2848,dairy,land_animal,food,t,78241693.36933334
+USA,share_0p0038_current,Miscellaneous,2899,rest,rest,food,t,86000.0
+USA,share_0p0038_current,Wheat and products,2511,rest,rest,protein_per_capita_day,g/cap/d,18.26
+USA,share_0p0038_current,Barley and products,2513,rest,rest,protein_per_capita_day,g/cap/d,0.3566666666666667
+USA,share_0p0038_current,Maize and products,2514,rest,rest,protein_per_capita_day,g/cap/d,1.4566666666666668
+USA,share_0p0038_current,Rye and products,2515,rest,rest,protein_per_capita_day,g/cap/d,0.20666666666666667
+USA,share_0p0038_current,Oats,2516,rest,rest,protein_per_capita_day,g/cap/d,1.02
+USA,share_0p0038_current,Sorghum and products,2518,rest,rest,protein_per_capita_day,g/cap/d,0.15666666666666665
+USA,share_0p0038_current,Cereals; other,2520,rest,rest,protein_per_capita_day,g/cap/d,0.2966666666666667
+USA,share_0p0038_current,Potatoes and products,2531,rest,rest,protein_per_capita_day,g/cap/d,2.0433333333333334
+USA,share_0p0038_current,Cassava and products,2532,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Sweet potatoes,2533,rest,rest,protein_per_capita_day,g/cap/d,0.09000000000000001
+USA,share_0p0038_current,Roots; Other,2534,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0038_current,Yams,2535,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0038_current,Sugar (Raw Equivalent),2542,rest,rest,protein_per_capita_day,g/cap/d,0.1366666666666667
+USA,share_0p0038_current,Sweeteners; Other,2543,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0038_current,Beans,2546,pulses,plant_protein,protein_per_capita_day,g/cap/d,1.423906262392655
+USA,share_0p0038_current,Peas,2547,pulses,plant_protein,protein_per_capita_day,g/cap/d,0.3401368589322034
+USA,share_0p0038_current,Pulses; Other and products,2549,pulses,plant_protein,protein_per_capita_day,g/cap/d,0.606910865937853
+USA,share_0p0038_current,Nuts and products,2551,tree_nuts,plant_protein,protein_per_capita_day,g/cap/d,1.3705514609915255
+USA,share_0p0038_current,Groundnuts,2552,groundnuts,plant_protein,protein_per_capita_day,g/cap/d,2.2709137346355934
+USA,share_0p0038_current,Soyabeans,2555,soybeans,plant_protein,protein_per_capita_day,g/cap/d,0.02061183993220339
+USA,share_0p0038_current,Sunflower seed,2557,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.23342725612994347
+USA,share_0p0038_current,Rape and Mustardseed,2558,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.05668947648870057
+USA,share_0p0038_current,Coconuts - Incl Copra,2560,rest,rest,protein_per_capita_day,g/cap/d,0.02666666666666667
+USA,share_0p0038_current,Sesame seed,2561,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.04001610105084746
+USA,share_0p0038_current,Olives (including preserved),2563,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0038_current,Oilcrops; Other,2570,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.006669350175141244
+USA,share_0p0038_current,Soyabean Oil,2571,rest,rest,protein_per_capita_day,g/cap/d,0.06666666666666667
+USA,share_0p0038_current,Groundnut Oil,2572,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Sunflowerseed Oil,2573,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Rape and Mustard Oil,2574,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Cottonseed Oil,2575,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Palmkernel Oil,2576,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Palm Oil,2577,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Coconut Oil,2578,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Olive Oil,2580,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Maize Germ Oil,2582,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Oilcrops Oil; Other,2586,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Tomatoes and products,2601,rest,rest,protein_per_capita_day,g/cap/d,0.8033333333333333
+USA,share_0p0038_current,Onions,2602,rest,rest,protein_per_capita_day,g/cap/d,0.37666666666666665
+USA,share_0p0038_current,Vegetables; other,2605,rest,rest,protein_per_capita_day,g/cap/d,2.2866666666666666
+USA,share_0p0038_current,Oranges; Mandarines,2611,rest,rest,protein_per_capita_day,g/cap/d,0.24
+USA,share_0p0038_current,Lemons; Limes and products,2612,rest,rest,protein_per_capita_day,g/cap/d,0.07
+USA,share_0p0038_current,Grapefruit and products,2613,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0038_current,Citrus; Other,2614,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Bananas,2615,rest,rest,protein_per_capita_day,g/cap/d,0.26
+USA,share_0p0038_current,Plantains,2616,rest,rest,protein_per_capita_day,g/cap/d,0.03
+USA,share_0p0038_current,Apples and products,2617,rest,rest,protein_per_capita_day,g/cap/d,0.39999999999999997
+USA,share_0p0038_current,Pineapples and products,2618,rest,rest,protein_per_capita_day,g/cap/d,0.06666666666666667
+USA,share_0p0038_current,Dates,2619,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0038_current,Grapes and products (excl wine),2620,rest,rest,protein_per_capita_day,g/cap/d,0.1366666666666667
+USA,share_0p0038_current,Fruits; other,2625,rest,rest,protein_per_capita_day,g/cap/d,0.44
+USA,share_0p0038_current,Coffee and products,2630,rest,rest,protein_per_capita_day,g/cap/d,0.08666666666666667
+USA,share_0p0038_current,Cocoa Beans and products,2633,rest,rest,protein_per_capita_day,g/cap/d,0.7133333333333334
+USA,share_0p0038_current,Tea (including mate),2635,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Pepper,2640,rest,rest,protein_per_capita_day,g/cap/d,0.06333333333333334
+USA,share_0p0038_current,Pimento,2641,rest,rest,protein_per_capita_day,g/cap/d,0.17333333333333334
+USA,share_0p0038_current,Cloves,2642,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Spices; Other,2645,rest,rest,protein_per_capita_day,g/cap/d,0.11
+USA,share_0p0038_current,Wine,2655,rest,rest,protein_per_capita_day,g/cap/d,0.043333333333333335
+USA,share_0p0038_current,Beer,2656,rest,rest,protein_per_capita_day,g/cap/d,0.7799999999999999
+USA,share_0p0038_current,Beverages; Fermented,2657,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Beverages; Alcoholic,2658,rest,rest,protein_per_capita_day,g/cap/d,0.03333333333333333
+USA,share_0p0038_current,Infant food,2680,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Bovine Meat,2731,bovine_meat,land_animal,protein_per_capita_day,g/cap/d,13.696146193333334
+USA,share_0p0038_current,Mutton & Goat Meat,2732,sheep_goat_meat,land_animal,protein_per_capita_day,g/cap/d,0.28998898
+USA,share_0p0038_current,Pigmeat,2733,pig_meat,land_animal,protein_per_capita_day,g/cap/d,11.18957478
+USA,share_0p0038_current,Poultry Meat,2734,poultry_meat,land_animal,protein_per_capita_day,g/cap/d,24.515735033333332
+USA,share_0p0038_current,Meat; Other,2735,other_meat,land_animal,protein_per_capita_day,g/cap/d,0.42998366
+USA,share_0p0038_current,Offals; Edible,2736,offals,land_animal,protein_per_capita_day,g/cap/d,0.18665957333333336
+USA,share_0p0038_current,Fats; Animals; Raw,2737,animal_fats,land_animal,protein_per_capita_day,g/cap/d,0.17332674666666667
+USA,share_0p0038_current,Butter; Ghee,2740,animal_fats,land_animal,protein_per_capita_day,g/cap/d,0.05999772
+USA,share_0p0038_current,Cream,2743,animal_fats,land_animal,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Eggs,2744,eggs,land_animal,protein_per_capita_day,g/cap/d,4.893147386666667
+USA,share_0p0038_current,Honey,2745,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0038_current,Freshwater and Diadromous Fish,2761,aquatic,aquatic,protein_per_capita_day,g/cap/d,1.3032838066666668
+USA,share_0p0038_current,Demersal Fish,2762,aquatic,aquatic,protein_per_capita_day,g/cap/d,1.093291786666667
+USA,share_0p0038_current,Pelagic Fish,2763,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.76997074
+USA,share_0p0038_current,Marine Fish; Other,2764,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.06999734
+USA,share_0p0038_current,Crustaceans,2765,aquatic,aquatic,protein_per_capita_day,g/cap/d,1.3966135933333332
+USA,share_0p0038_current,Cephalopods,2766,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.19999240000000004
+USA,share_0p0038_current,Molluscs; Other,2767,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.18999278000000003
+USA,share_0p0038_current,Aquatic Animals; Other,2769,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.00999962
+USA,share_0p0038_current,Aquatic Plants,2775,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Fish; Body Oil,2781,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Fish; Liver Oil,2782,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0038_current,Rice and products,2807,rest,rest,protein_per_capita_day,g/cap/d,1.6266666666666667
+USA,share_0p0038_current,Milk - Excluding Butter,2848,dairy,land_animal,protein_per_capita_day,g/cap/d,22.85913132
+USA,share_0p0038_current,Miscellaneous,2899,rest,rest,protein_per_capita_day,g/cap/d,0.04666666666666667
+USA,share_0p0038_current,Wheat and products,2511,rest,rest,kcal_per_capita_day,kcal/cap/d,601.85
+USA,share_0p0038_current,Barley and products,2513,rest,rest,kcal_per_capita_day,kcal/cap/d,12.290000000000001
+USA,share_0p0038_current,Maize and products,2514,rest,rest,kcal_per_capita_day,kcal/cap/d,84.21
+USA,share_0p0038_current,Rye and products,2515,rest,rest,kcal_per_capita_day,kcal/cap/d,5.919999999999999
+USA,share_0p0038_current,Oats,2516,rest,rest,kcal_per_capita_day,kcal/cap/d,27.953333333333333
+USA,share_0p0038_current,Sorghum and products,2518,rest,rest,kcal_per_capita_day,kcal/cap/d,5.336666666666666
+USA,share_0p0038_current,Cereals; other,2520,rest,rest,kcal_per_capita_day,kcal/cap/d,8.383333333333333
+USA,share_0p0038_current,Potatoes and products,2531,rest,rest,kcal_per_capita_day,kcal/cap/d,84.42333333333333
+USA,share_0p0038_current,Cassava and products,2532,rest,rest,kcal_per_capita_day,kcal/cap/d,0.5833333333333334
+USA,share_0p0038_current,Sweet potatoes,2533,rest,rest,kcal_per_capita_day,kcal/cap/d,8.37
+USA,share_0p0038_current,Roots; Other,2534,rest,rest,kcal_per_capita_day,kcal/cap/d,0.3233333333333333
+USA,share_0p0038_current,Yams,2535,rest,rest,kcal_per_capita_day,kcal/cap/d,0.27666666666666667
+USA,share_0p0038_current,Sugar (Raw Equivalent),2542,rest,rest,kcal_per_capita_day,kcal/cap/d,342.89000000000004
+USA,share_0p0038_current,Sweeteners; Other,2543,rest,rest,kcal_per_capita_day,kcal/cap/d,239.36333333333334
+USA,share_0p0038_current,Beans,2546,pulses,plant_protein,kcal_per_capita_day,kcal/cap/d,20.845053972403957
+USA,share_0p0038_current,Peas,2547,pulses,plant_protein,kcal_per_capita_day,kcal/cap/d,4.965256121182761
+USA,share_0p0038_current,Pulses; Other and products,2549,pulses,plant_protein,kcal_per_capita_day,kcal/cap/d,9.757259306231639
+USA,share_0p0038_current,Nuts and products,2551,tree_nuts,plant_protein,kcal_per_capita_day,kcal/cap/d,44.237799711711865
+USA,share_0p0038_current,Groundnuts,2552,groundnuts,plant_protein,kcal_per_capita_day,kcal/cap/d,54.03174044390678
+USA,share_0p0038_current,Soyabeans,2555,soybeans,plant_protein,kcal_per_capita_day,kcal/cap/d,0.16385994876802434
+USA,share_0p0038_current,Sunflower seed,2557,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,6.776059777943503
+USA,share_0p0038_current,Rape and Mustardseed,2558,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,1.2071523817005652
+USA,share_0p0038_current,Coconuts - Incl Copra,2560,rest,rest,kcal_per_capita_day,kcal/cap/d,2.4933333333333336
+USA,share_0p0038_current,Sesame seed,2561,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,1.153797580299435
+USA,share_0p0038_current,Olives (including preserved),2563,rest,rest,kcal_per_capita_day,kcal/cap/d,1.79
+USA,share_0p0038_current,Oilcrops; Other,2570,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,0.16006440420338983
+USA,share_0p0038_current,Soyabean Oil,2571,rest,rest,kcal_per_capita_day,kcal/cap/d,558.1133333333333
+USA,share_0p0038_current,Groundnut Oil,2572,rest,rest,kcal_per_capita_day,kcal/cap/d,5.263333333333333
+USA,share_0p0038_current,Sunflowerseed Oil,2573,rest,rest,kcal_per_capita_day,kcal/cap/d,6.6000000000000005
+USA,share_0p0038_current,Rape and Mustard Oil,2574,rest,rest,kcal_per_capita_day,kcal/cap/d,55.35666666666666
+USA,share_0p0038_current,Cottonseed Oil,2575,rest,rest,kcal_per_capita_day,kcal/cap/d,10.216666666666667
+USA,share_0p0038_current,Palmkernel Oil,2576,rest,rest,kcal_per_capita_day,kcal/cap/d,1.1966666666666665
+USA,share_0p0038_current,Palm Oil,2577,rest,rest,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0038_current,Coconut Oil,2578,rest,rest,kcal_per_capita_day,kcal/cap/d,6.223333333333334
+USA,share_0p0038_current,Olive Oil,2580,rest,rest,kcal_per_capita_day,kcal/cap/d,28.293333333333333
+USA,share_0p0038_current,Maize Germ Oil,2582,rest,rest,kcal_per_capita_day,kcal/cap/d,66.45333333333333
+USA,share_0p0038_current,Oilcrops Oil; Other,2586,rest,rest,kcal_per_capita_day,kcal/cap/d,25.313333333333333
+USA,share_0p0038_current,Tomatoes and products,2601,rest,rest,kcal_per_capita_day,kcal/cap/d,19.08
+USA,share_0p0038_current,Onions,2602,rest,rest,kcal_per_capita_day,kcal/cap/d,11.456666666666665
+USA,share_0p0038_current,Vegetables; other,2605,rest,rest,kcal_per_capita_day,kcal/cap/d,44.23666666666667
+USA,share_0p0038_current,Oranges; Mandarines,2611,rest,rest,kcal_per_capita_day,kcal/cap/d,21.283333333333335
+USA,share_0p0038_current,Lemons; Limes and products,2612,rest,rest,kcal_per_capita_day,kcal/cap/d,7.383333333333333
+USA,share_0p0038_current,Grapefruit and products,2613,rest,rest,kcal_per_capita_day,kcal/cap/d,0.6566666666666666
+USA,share_0p0038_current,Citrus; Other,2614,rest,rest,kcal_per_capita_day,kcal/cap/d,0.3233333333333333
+USA,share_0p0038_current,Bananas,2615,rest,rest,kcal_per_capita_day,kcal/cap/d,21.206666666666667
+USA,share_0p0038_current,Plantains,2616,rest,rest,kcal_per_capita_day,kcal/cap/d,2.27
+USA,share_0p0038_current,Apples and products,2617,rest,rest,kcal_per_capita_day,kcal/cap/d,40.916666666666664
+USA,share_0p0038_current,Pineapples and products,2618,rest,rest,kcal_per_capita_day,kcal/cap/d,7.47
+USA,share_0p0038_current,Dates,2619,rest,rest,kcal_per_capita_day,kcal/cap/d,1.0533333333333335
+USA,share_0p0038_current,Grapes and products (excl wine),2620,rest,rest,kcal_per_capita_day,kcal/cap/d,14.676666666666668
+USA,share_0p0038_current,Fruits; other,2625,rest,rest,kcal_per_capita_day,kcal/cap/d,32.086666666666666
+USA,share_0p0038_current,Coffee and products,2630,rest,rest,kcal_per_capita_day,kcal/cap/d,2.223333333333333
+USA,share_0p0038_current,Cocoa Beans and products,2633,rest,rest,kcal_per_capita_day,kcal/cap/d,23.253333333333334
+USA,share_0p0038_current,Tea (including mate),2635,rest,rest,kcal_per_capita_day,kcal/cap/d,0.13333333333333333
+USA,share_0p0038_current,Pepper,2640,rest,rest,kcal_per_capita_day,kcal/cap/d,1.7366666666666666
+USA,share_0p0038_current,Pimento,2641,rest,rest,kcal_per_capita_day,kcal/cap/d,4.113333333333333
+USA,share_0p0038_current,Cloves,2642,rest,rest,kcal_per_capita_day,kcal/cap/d,0.03333333333333333
+USA,share_0p0038_current,Spices; Other,2645,rest,rest,kcal_per_capita_day,kcal/cap/d,3.526666666666667
+USA,share_0p0038_current,Wine,2655,rest,rest,kcal_per_capita_day,kcal/cap/d,18.349999999999998
+USA,share_0p0038_current,Beer,2656,rest,rest,kcal_per_capita_day,kcal/cap/d,85.88333333333333
+USA,share_0p0038_current,Beverages; Fermented,2657,rest,rest,kcal_per_capita_day,kcal/cap/d,0.5133333333333333
+USA,share_0p0038_current,Beverages; Alcoholic,2658,rest,rest,kcal_per_capita_day,kcal/cap/d,32.42333333333333
+USA,share_0p0038_current,Infant food,2680,rest,rest,kcal_per_capita_day,kcal/cap/d,0.023333333333333334
+USA,share_0p0038_current,Bovine Meat,2731,bovine_meat,land_animal,kcal_per_capita_day,kcal/cap/d,124.07528496
+USA,share_0p0038_current,Mutton & Goat Meat,2732,sheep_goat_meat,land_animal,kcal_per_capita_day,kcal/cap/d,3.7198586400000004
+USA,share_0p0038_current,Pigmeat,2733,pig_meat,land_animal,kcal_per_capita_day,kcal/cap/d,159.24394850000002
+USA,share_0p0038_current,Poultry Meat,2734,poultry_meat,land_animal,kcal_per_capita_day,kcal/cap/d,198.21913405333336
+USA,share_0p0038_current,Meat; Other,2735,other_meat,land_animal,kcal_per_capita_day,kcal/cap/d,3.25987612
+USA,share_0p0038_current,Offals; Edible,2736,offals,land_animal,kcal_per_capita_day,kcal/cap/d,1.5166090333333333
+USA,share_0p0038_current,Fats; Animals; Raw,2737,animal_fats,land_animal,kcal_per_capita_day,kcal/cap/d,65.70083660666667
+USA,share_0p0038_current,Butter; Ghee,2740,animal_fats,land_animal,kcal_per_capita_day,kcal/cap/d,56.57451675333333
+USA,share_0p0038_current,Cream,2743,animal_fats,land_animal,kcal_per_capita_day,kcal/cap/d,0.19665919333333332
+USA,share_0p0038_current,Eggs,2744,eggs,land_animal,kcal_per_capita_day,kcal/cap/d,54.53459427333333
+USA,share_0p0038_current,Honey,2745,rest,rest,kcal_per_capita_day,kcal/cap/d,6.8
+USA,share_0p0038_current,Freshwater and Diadromous Fish,2761,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,9.229649259999999
+USA,share_0p0038_current,Demersal Fish,2762,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,5.96977314
+USA,share_0p0038_current,Pelagic Fish,2763,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,6.389757180000001
+USA,share_0p0038_current,Marine Fish; Other,2764,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.41331762666666666
+USA,share_0p0038_current,Crustaceans,2765,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,6.456421313333334
+USA,share_0p0038_current,Cephalopods,2766,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,1.0566265133333332
+USA,share_0p0038_current,Molluscs; Other,2767,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,1.1366234733333331
+USA,share_0p0038_current,Aquatic Animals; Other,2769,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.04999810000000001
+USA,share_0p0038_current,Aquatic Plants,2775,rest,rest,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0038_current,Fish; Body Oil,2781,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0038_current,Fish; Liver Oil,2782,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0038_current,Rice and products,2807,rest,rest,kcal_per_capita_day,kcal/cap/d,79.58
+USA,share_0p0038_current,Milk - Excluding Butter,2848,dairy,land_animal,kcal_per_capita_day,kcal/cap/d,398.74818032666667
+USA,share_0p0038_current,Miscellaneous,2899,rest,rest,kcal_per_capita_day,kcal/cap/d,0.7566666666666667
+USA,share_0p0195_current,Wheat and products,2511,rest,rest,food,t,30397333.333333332
+USA,share_0p0195_current,Barley and products,2513,rest,rest,food,t,663333.3333333334
+USA,share_0p0195_current,Maize and products,2514,rest,rest,food,t,3886333.3333333335
+USA,share_0p0195_current,Rye and products,2515,rest,rest,food,t,280666.6666666667
+USA,share_0p0195_current,Oats,2516,rest,rest,food,t,2060000.0
+USA,share_0p0195_current,Sorghum and products,2518,rest,rest,food,t,193333.33333333334
+USA,share_0p0195_current,Cereals; other,2520,rest,rest,food,t,1639666.6666666667
+USA,share_0p0195_current,Potatoes and products,2531,rest,rest,food,t,16830666.666666668
+USA,share_0p0195_current,Cassava and products,2532,rest,rest,food,t,20666.666666666668
+USA,share_0p0195_current,Sweet potatoes,2533,rest,rest,food,t,939666.6666666666
+USA,share_0p0195_current,Roots; Other,2534,rest,rest,food,t,83333.33333333333
+USA,share_0p0195_current,Yams,2535,rest,rest,food,t,38333.333333333336
+USA,share_0p0195_current,Sugar (Raw Equivalent),2542,rest,rest,food,t,11450333.333333334
+USA,share_0p0195_current,Sweeteners; Other,2543,rest,rest,food,t,10543333.333333334
+USA,share_0p0195_current,Beans,2546,pulses,plant_protein,food,t,824031.9412337571
+USA,share_0p0195_current,Peas,2547,pulses,plant_protein,food,t,192381.6894617504
+USA,share_0p0195_current,Pulses; Other and products,2549,pulses,plant_protein,food,t,343374.4773361582
+USA,share_0p0195_current,Nuts and products,2551,tree_nuts,plant_protein,food,t,3583720.5907973167
+USA,share_0p0195_current,Groundnuts,2552,groundnuts,plant_protein,food,t,1531490.251543079
+USA,share_0p0195_current,Soyabeans,2555,soybeans,plant_protein,food,t,9739.580057778698
+USA,share_0p0195_current,Sunflower seed,2557,seeds,plant_protein,food,t,183378.0039470339
+USA,share_0p0195_current,Rape and Mustardseed,2558,seeds,plant_protein,food,t,29059.902264830507
+USA,share_0p0195_current,Coconuts - Incl Copra,2560,rest,rest,food,t,252666.66666666666
+USA,share_0p0195_current,Sesame seed,2561,seeds,plant_protein,food,t,24717.618018361583
+USA,share_0p0195_current,Olives (including preserved),2563,rest,rest,food,t,525000.0
+USA,share_0p0195_current,Oilcrops; Other,2570,seeds,plant_protein,food,t,4008.262381355932
+USA,share_0p0195_current,Soyabean Oil,2571,rest,rest,food,t,4584333.333333333
+USA,share_0p0195_current,Groundnut Oil,2572,rest,rest,food,t,64666.666666666664
+USA,share_0p0195_current,Sunflowerseed Oil,2573,rest,rest,food,t,44000.0
+USA,share_0p0195_current,Rape and Mustard Oil,2574,rest,rest,food,t,694000.0
+USA,share_0p0195_current,Cottonseed Oil,2575,rest,rest,food,t,93333.33333333333
+USA,share_0p0195_current,Palmkernel Oil,2576,rest,rest,food,t,16000.0
+USA,share_0p0195_current,Palm Oil,2577,rest,rest,food,t,0.0
+USA,share_0p0195_current,Coconut Oil,2578,rest,rest,food,t,69333.33333333333
+USA,share_0p0195_current,Olive Oil,2580,rest,rest,food,t,392000.0
+USA,share_0p0195_current,Maize Germ Oil,2582,rest,rest,food,t,825666.6666666666
+USA,share_0p0195_current,Oilcrops Oil; Other,2586,rest,rest,food,t,367333.3333333333
+USA,share_0p0195_current,Tomatoes and products,2601,rest,rest,food,t,10816333.333333334
+USA,share_0p0195_current,Onions,2602,rest,rest,food,t,3226666.6666666665
+USA,share_0p0195_current,Vegetables; other,2605,rest,rest,food,t,28740000.0
+USA,share_0p0195_current,Oranges; Mandarines,2611,rest,rest,food,t,12225666.666666666
+USA,share_0p0195_current,Lemons; Limes and products,2612,rest,rest,food,t,5901000.0
+USA,share_0p0195_current,Grapefruit and products,2613,rest,rest,food,t,320000.0
+USA,share_0p0195_current,Citrus; Other,2614,rest,rest,food,t,71000.0
+USA,share_0p0195_current,Bananas,2615,rest,rest,food,t,3736333.3333333335
+USA,share_0p0195_current,Plantains,2616,rest,rest,food,t,381000.0
+USA,share_0p0195_current,Apples and products,2617,rest,rest,food,t,18187000.0
+USA,share_0p0195_current,Pineapples and products,2618,rest,rest,food,t,6579333.333333333
+USA,share_0p0195_current,Dates,2619,rest,rest,food,t,64000.0
+USA,share_0p0195_current,Grapes and products (excl wine),2620,rest,rest,food,t,2502000.0
+USA,share_0p0195_current,Fruits; other,2625,rest,rest,food,t,9663666.666666666
+USA,share_0p0195_current,Coffee and products,2630,rest,rest,food,t,1590333.3333333333
+USA,share_0p0195_current,Cocoa Beans and products,2633,rest,rest,food,t,931666.6666666666
+USA,share_0p0195_current,Tea (including mate),2635,rest,rest,food,t,157000.0
+USA,share_0p0195_current,Pepper,2640,rest,rest,food,t,72333.33333333333
+USA,share_0p0195_current,Pimento,2641,rest,rest,food,t,160666.66666666666
+USA,share_0p0195_current,Cloves,2642,rest,rest,food,t,2000.0
+USA,share_0p0195_current,Spices; Other,2645,rest,rest,food,t,181000.0
+USA,share_0p0195_current,Wine,2655,rest,rest,food,t,2916333.3333333335
+USA,share_0p0195_current,Beer,2656,rest,rest,food,t,24344333.333333332
+USA,share_0p0195_current,Beverages; Fermented,2657,rest,rest,food,t,122666.66666666667
+USA,share_0p0195_current,Beverages; Alcoholic,2658,rest,rest,food,t,1429333.3333333333
+USA,share_0p0195_current,Infant food,2680,rest,rest,food,t,1000.0
+USA,share_0p0195_current,Bovine Meat,2731,bovine_meat,land_animal,food,t,12773175.411666667
+USA,share_0p0195_current,Mutton & Goat Meat,2732,sheep_goat_meat,land_animal,food,t,219957.1
+USA,share_0p0195_current,Pigmeat,2733,pig_meat,land_animal,food,t,10029377.223333335
+USA,share_0p0195_current,Poultry Meat,2734,poultry_meat,land_animal,food,t,18291765.743333332
+USA,share_0p0195_current,Meat; Other,2735,other_meat,land_animal,food,t,282278.2783333333
+USA,share_0p0195_current,Offals; Edible,2736,offals,land_animal,food,t,151303.82333333336
+USA,share_0p0195_current,Fats; Animals; Raw,2737,animal_fats,land_animal,food,t,1171438.191666667
+USA,share_0p0195_current,Butter; Ghee,2740,animal_fats,land_animal,food,t,949148.2133333334
+USA,share_0p0195_current,Cream,2743,animal_fats,land_animal,food,t,9664.781666666666
+USA,share_0p0195_current,Eggs,2744,eggs,land_animal,food,t,5353289.238333333
+USA,share_0p0195_current,Honey,2745,rest,rest,food,t,258666.66666666666
+USA,share_0p0195_current,Freshwater and Diadromous Fish,2761,aquatic,aquatic,food,t,1971615.4600000002
+USA,share_0p0195_current,Demersal Fish,2762,aquatic,aquatic,food,t,1443718.4200000002
+USA,share_0p0195_current,Pelagic Fish,2763,aquatic,aquatic,food,t,797844.39
+USA,share_0p0195_current,Marine Fish; Other,2764,aquatic,aquatic,food,t,80984.205
+USA,share_0p0195_current,Crustaceans,2765,aquatic,aquatic,food,t,2648483.4450000003
+USA,share_0p0195_current,Cephalopods,2766,aquatic,aquatic,food,t,179964.90000000002
+USA,share_0p0195_current,Molluscs; Other,2767,aquatic,aquatic,food,t,1014802.0750000001
+USA,share_0p0195_current,Aquatic Animals; Other,2769,aquatic,aquatic,food,t,15996.880000000001
+USA,share_0p0195_current,Aquatic Plants,2775,rest,rest,food,t,0.0
+USA,share_0p0195_current,Fish; Body Oil,2781,aquatic,aquatic,food,t,0.0
+USA,share_0p0195_current,Fish; Liver Oil,2782,aquatic,aquatic,food,t,0.0
+USA,share_0p0195_current,Rice and products,2807,rest,rest,food,t,4037333.3333333335
+USA,share_0p0195_current,Milk - Excluding Butter,2848,dairy,land_animal,food,t,78229408.95666668
+USA,share_0p0195_current,Miscellaneous,2899,rest,rest,food,t,86000.0
+USA,share_0p0195_current,Wheat and products,2511,rest,rest,protein_per_capita_day,g/cap/d,18.26
+USA,share_0p0195_current,Barley and products,2513,rest,rest,protein_per_capita_day,g/cap/d,0.3566666666666667
+USA,share_0p0195_current,Maize and products,2514,rest,rest,protein_per_capita_day,g/cap/d,1.4566666666666668
+USA,share_0p0195_current,Rye and products,2515,rest,rest,protein_per_capita_day,g/cap/d,0.20666666666666667
+USA,share_0p0195_current,Oats,2516,rest,rest,protein_per_capita_day,g/cap/d,1.02
+USA,share_0p0195_current,Sorghum and products,2518,rest,rest,protein_per_capita_day,g/cap/d,0.15666666666666665
+USA,share_0p0195_current,Cereals; other,2520,rest,rest,protein_per_capita_day,g/cap/d,0.2966666666666667
+USA,share_0p0195_current,Potatoes and products,2531,rest,rest,protein_per_capita_day,g/cap/d,2.0433333333333334
+USA,share_0p0195_current,Cassava and products,2532,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Sweet potatoes,2533,rest,rest,protein_per_capita_day,g/cap/d,0.09000000000000001
+USA,share_0p0195_current,Roots; Other,2534,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0195_current,Yams,2535,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0195_current,Sugar (Raw Equivalent),2542,rest,rest,protein_per_capita_day,g/cap/d,0.1366666666666667
+USA,share_0p0195_current,Sweeteners; Other,2543,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0195_current,Beans,2546,pulses,plant_protein,protein_per_capita_day,g/cap/d,1.4262733640324856
+USA,share_0p0195_current,Peas,2547,pulses,plant_protein,protein_per_capita_day,g/cap/d,0.3407023024152543
+USA,share_0p0195_current,Pulses; Other and products,2549,pulses,plant_protein,protein_per_capita_day,g/cap/d,0.6079197945056496
+USA,share_0p0195_current,Nuts and products,2551,tree_nuts,plant_protein,protein_per_capita_day,g/cap/d,1.372829865614407
+USA,share_0p0195_current,Groundnuts,2552,groundnuts,plant_protein,protein_per_capita_day,g/cap/d,2.2746889014194918
+USA,share_0p0195_current,Soyabeans,2555,soybeans,plant_protein,protein_per_capita_day,g/cap/d,0.023139704915254238
+USA,share_0p0195_current,Sunflower seed,2557,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.23381530557909602
+USA,share_0p0195_current,Rape and Mustardseed,2558,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.056783717069209046
+USA,share_0p0195_current,Coconuts - Incl Copra,2560,rest,rest,protein_per_capita_day,g/cap/d,0.02666666666666667
+USA,share_0p0195_current,Sesame seed,2561,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.04008262381355932
+USA,share_0p0195_current,Olives (including preserved),2563,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0195_current,Oilcrops; Other,2570,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.006680437302259887
+USA,share_0p0195_current,Soyabean Oil,2571,rest,rest,protein_per_capita_day,g/cap/d,0.06666666666666667
+USA,share_0p0195_current,Groundnut Oil,2572,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Sunflowerseed Oil,2573,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Rape and Mustard Oil,2574,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Cottonseed Oil,2575,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Palmkernel Oil,2576,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Palm Oil,2577,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Coconut Oil,2578,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Olive Oil,2580,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Maize Germ Oil,2582,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Oilcrops Oil; Other,2586,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Tomatoes and products,2601,rest,rest,protein_per_capita_day,g/cap/d,0.8033333333333333
+USA,share_0p0195_current,Onions,2602,rest,rest,protein_per_capita_day,g/cap/d,0.37666666666666665
+USA,share_0p0195_current,Vegetables; other,2605,rest,rest,protein_per_capita_day,g/cap/d,2.2866666666666666
+USA,share_0p0195_current,Oranges; Mandarines,2611,rest,rest,protein_per_capita_day,g/cap/d,0.24
+USA,share_0p0195_current,Lemons; Limes and products,2612,rest,rest,protein_per_capita_day,g/cap/d,0.07
+USA,share_0p0195_current,Grapefruit and products,2613,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0195_current,Citrus; Other,2614,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Bananas,2615,rest,rest,protein_per_capita_day,g/cap/d,0.26
+USA,share_0p0195_current,Plantains,2616,rest,rest,protein_per_capita_day,g/cap/d,0.03
+USA,share_0p0195_current,Apples and products,2617,rest,rest,protein_per_capita_day,g/cap/d,0.39999999999999997
+USA,share_0p0195_current,Pineapples and products,2618,rest,rest,protein_per_capita_day,g/cap/d,0.06666666666666667
+USA,share_0p0195_current,Dates,2619,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0195_current,Grapes and products (excl wine),2620,rest,rest,protein_per_capita_day,g/cap/d,0.1366666666666667
+USA,share_0p0195_current,Fruits; other,2625,rest,rest,protein_per_capita_day,g/cap/d,0.44
+USA,share_0p0195_current,Coffee and products,2630,rest,rest,protein_per_capita_day,g/cap/d,0.08666666666666667
+USA,share_0p0195_current,Cocoa Beans and products,2633,rest,rest,protein_per_capita_day,g/cap/d,0.7133333333333334
+USA,share_0p0195_current,Tea (including mate),2635,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Pepper,2640,rest,rest,protein_per_capita_day,g/cap/d,0.06333333333333334
+USA,share_0p0195_current,Pimento,2641,rest,rest,protein_per_capita_day,g/cap/d,0.17333333333333334
+USA,share_0p0195_current,Cloves,2642,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Spices; Other,2645,rest,rest,protein_per_capita_day,g/cap/d,0.11
+USA,share_0p0195_current,Wine,2655,rest,rest,protein_per_capita_day,g/cap/d,0.043333333333333335
+USA,share_0p0195_current,Beer,2656,rest,rest,protein_per_capita_day,g/cap/d,0.7799999999999999
+USA,share_0p0195_current,Beverages; Fermented,2657,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Beverages; Alcoholic,2658,rest,rest,protein_per_capita_day,g/cap/d,0.03333333333333333
+USA,share_0p0195_current,Infant food,2680,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Bovine Meat,2731,bovine_meat,land_animal,protein_per_capita_day,g/cap/d,13.693995816666668
+USA,share_0p0195_current,Mutton & Goat Meat,2732,sheep_goat_meat,land_animal,protein_per_capita_day,g/cap/d,0.28994345
+USA,share_0p0195_current,Pigmeat,2733,pig_meat,land_animal,protein_per_capita_day,g/cap/d,11.18781795
+USA,share_0p0195_current,Poultry Meat,2734,poultry_meat,land_animal,protein_per_capita_day,g/cap/d,24.511885916666667
+USA,share_0p0195_current,Meat; Other,2735,other_meat,land_animal,protein_per_capita_day,g/cap/d,0.42991615
+USA,share_0p0195_current,Offals; Edible,2736,offals,land_animal,protein_per_capita_day,g/cap/d,0.18663026666666668
+USA,share_0p0195_current,Fats; Animals; Raw,2737,animal_fats,land_animal,protein_per_capita_day,g/cap/d,0.17329953333333334
+USA,share_0p0195_current,Butter; Ghee,2740,animal_fats,land_animal,protein_per_capita_day,g/cap/d,0.0599883
+USA,share_0p0195_current,Cream,2743,animal_fats,land_animal,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Eggs,2744,eggs,land_animal,protein_per_capita_day,g/cap/d,4.892379133333334
+USA,share_0p0195_current,Honey,2745,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0195_current,Freshwater and Diadromous Fish,2761,aquatic,aquatic,protein_per_capita_day,g/cap/d,1.3030791833333335
+USA,share_0p0195_current,Demersal Fish,2762,aquatic,aquatic,protein_per_capita_day,g/cap/d,1.0931201333333336
+USA,share_0p0195_current,Pelagic Fish,2763,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.7698498500000001
+USA,share_0p0195_current,Marine Fish; Other,2764,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.06998635000000002
+USA,share_0p0195_current,Crustaceans,2765,aquatic,aquatic,protein_per_capita_day,g/cap/d,1.3963943166666666
+USA,share_0p0195_current,Cephalopods,2766,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.19996100000000006
+USA,share_0p0195_current,Molluscs; Other,2767,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.18996295000000005
+USA,share_0p0195_current,Aquatic Animals; Other,2769,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.009998050000000001
+USA,share_0p0195_current,Aquatic Plants,2775,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Fish; Body Oil,2781,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Fish; Liver Oil,2782,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0195_current,Rice and products,2807,rest,rest,protein_per_capita_day,g/cap/d,1.6266666666666667
+USA,share_0p0195_current,Milk - Excluding Butter,2848,dairy,land_animal,protein_per_capita_day,g/cap/d,22.8555423
+USA,share_0p0195_current,Miscellaneous,2899,rest,rest,protein_per_capita_day,g/cap/d,0.04666666666666667
+USA,share_0p0195_current,Wheat and products,2511,rest,rest,kcal_per_capita_day,kcal/cap/d,601.85
+USA,share_0p0195_current,Barley and products,2513,rest,rest,kcal_per_capita_day,kcal/cap/d,12.290000000000001
+USA,share_0p0195_current,Maize and products,2514,rest,rest,kcal_per_capita_day,kcal/cap/d,84.21
+USA,share_0p0195_current,Rye and products,2515,rest,rest,kcal_per_capita_day,kcal/cap/d,5.919999999999999
+USA,share_0p0195_current,Oats,2516,rest,rest,kcal_per_capita_day,kcal/cap/d,27.953333333333333
+USA,share_0p0195_current,Sorghum and products,2518,rest,rest,kcal_per_capita_day,kcal/cap/d,5.336666666666666
+USA,share_0p0195_current,Cereals; other,2520,rest,rest,kcal_per_capita_day,kcal/cap/d,8.383333333333333
+USA,share_0p0195_current,Potatoes and products,2531,rest,rest,kcal_per_capita_day,kcal/cap/d,84.42333333333333
+USA,share_0p0195_current,Cassava and products,2532,rest,rest,kcal_per_capita_day,kcal/cap/d,0.5833333333333334
+USA,share_0p0195_current,Sweet potatoes,2533,rest,rest,kcal_per_capita_day,kcal/cap/d,8.37
+USA,share_0p0195_current,Roots; Other,2534,rest,rest,kcal_per_capita_day,kcal/cap/d,0.3233333333333333
+USA,share_0p0195_current,Yams,2535,rest,rest,kcal_per_capita_day,kcal/cap/d,0.27666666666666667
+USA,share_0p0195_current,Sugar (Raw Equivalent),2542,rest,rest,kcal_per_capita_day,kcal/cap/d,342.89000000000004
+USA,share_0p0195_current,Sweeteners; Other,2543,rest,rest,kcal_per_capita_day,kcal/cap/d,239.36333333333334
+USA,share_0p0195_current,Beans,2546,pulses,plant_protein,kcal_per_capita_day,kcal/cap/d,20.87970678821328
+USA,share_0p0195_current,Peas,2547,pulses,plant_protein,kcal_per_capita_day,kcal/cap/d,4.973200270981708
+USA,share_0p0195_current,Pulses; Other and products,2549,pulses,plant_protein,kcal_per_capita_day,kcal/cap/d,9.773479773206216
+USA,share_0p0195_current,Nuts and products,2551,tree_nuts,plant_protein,kcal_per_capita_day,kcal/cap/d,44.31134062588983
+USA,share_0p0195_current,Groundnuts,2552,groundnuts,plant_protein,kcal_per_capita_day,kcal/cap/d,54.121562804258474
+USA,share_0p0195_current,Soyabeans,2555,soybeans,plant_protein,kcal_per_capita_day,kcal/cap/d,0.17980763183591444
+USA,share_0p0195_current,Sunflower seed,2557,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,6.787324299096046
+USA,share_0p0195_current,Rape and Mustardseed,2558,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,1.2091591517090396
+USA,share_0p0195_current,Coconuts - Incl Copra,2560,rest,rest,kcal_per_capita_day,kcal/cap/d,2.4933333333333336
+USA,share_0p0195_current,Sesame seed,2561,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,1.1557156532909605
+USA,share_0p0195_current,Olives (including preserved),2563,rest,rest,kcal_per_capita_day,kcal/cap/d,1.79
+USA,share_0p0195_current,Oilcrops; Other,2570,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,0.1603304952542373
+USA,share_0p0195_current,Soyabean Oil,2571,rest,rest,kcal_per_capita_day,kcal/cap/d,558.1133333333333
+USA,share_0p0195_current,Groundnut Oil,2572,rest,rest,kcal_per_capita_day,kcal/cap/d,5.263333333333333
+USA,share_0p0195_current,Sunflowerseed Oil,2573,rest,rest,kcal_per_capita_day,kcal/cap/d,6.6000000000000005
+USA,share_0p0195_current,Rape and Mustard Oil,2574,rest,rest,kcal_per_capita_day,kcal/cap/d,55.35666666666666
+USA,share_0p0195_current,Cottonseed Oil,2575,rest,rest,kcal_per_capita_day,kcal/cap/d,10.216666666666667
+USA,share_0p0195_current,Palmkernel Oil,2576,rest,rest,kcal_per_capita_day,kcal/cap/d,1.1966666666666665
+USA,share_0p0195_current,Palm Oil,2577,rest,rest,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0195_current,Coconut Oil,2578,rest,rest,kcal_per_capita_day,kcal/cap/d,6.223333333333334
+USA,share_0p0195_current,Olive Oil,2580,rest,rest,kcal_per_capita_day,kcal/cap/d,28.293333333333333
+USA,share_0p0195_current,Maize Germ Oil,2582,rest,rest,kcal_per_capita_day,kcal/cap/d,66.45333333333333
+USA,share_0p0195_current,Oilcrops Oil; Other,2586,rest,rest,kcal_per_capita_day,kcal/cap/d,25.313333333333333
+USA,share_0p0195_current,Tomatoes and products,2601,rest,rest,kcal_per_capita_day,kcal/cap/d,19.08
+USA,share_0p0195_current,Onions,2602,rest,rest,kcal_per_capita_day,kcal/cap/d,11.456666666666665
+USA,share_0p0195_current,Vegetables; other,2605,rest,rest,kcal_per_capita_day,kcal/cap/d,44.23666666666667
+USA,share_0p0195_current,Oranges; Mandarines,2611,rest,rest,kcal_per_capita_day,kcal/cap/d,21.283333333333335
+USA,share_0p0195_current,Lemons; Limes and products,2612,rest,rest,kcal_per_capita_day,kcal/cap/d,7.383333333333333
+USA,share_0p0195_current,Grapefruit and products,2613,rest,rest,kcal_per_capita_day,kcal/cap/d,0.6566666666666666
+USA,share_0p0195_current,Citrus; Other,2614,rest,rest,kcal_per_capita_day,kcal/cap/d,0.3233333333333333
+USA,share_0p0195_current,Bananas,2615,rest,rest,kcal_per_capita_day,kcal/cap/d,21.206666666666667
+USA,share_0p0195_current,Plantains,2616,rest,rest,kcal_per_capita_day,kcal/cap/d,2.27
+USA,share_0p0195_current,Apples and products,2617,rest,rest,kcal_per_capita_day,kcal/cap/d,40.916666666666664
+USA,share_0p0195_current,Pineapples and products,2618,rest,rest,kcal_per_capita_day,kcal/cap/d,7.47
+USA,share_0p0195_current,Dates,2619,rest,rest,kcal_per_capita_day,kcal/cap/d,1.0533333333333335
+USA,share_0p0195_current,Grapes and products (excl wine),2620,rest,rest,kcal_per_capita_day,kcal/cap/d,14.676666666666668
+USA,share_0p0195_current,Fruits; other,2625,rest,rest,kcal_per_capita_day,kcal/cap/d,32.086666666666666
+USA,share_0p0195_current,Coffee and products,2630,rest,rest,kcal_per_capita_day,kcal/cap/d,2.223333333333333
+USA,share_0p0195_current,Cocoa Beans and products,2633,rest,rest,kcal_per_capita_day,kcal/cap/d,23.253333333333334
+USA,share_0p0195_current,Tea (including mate),2635,rest,rest,kcal_per_capita_day,kcal/cap/d,0.13333333333333333
+USA,share_0p0195_current,Pepper,2640,rest,rest,kcal_per_capita_day,kcal/cap/d,1.7366666666666666
+USA,share_0p0195_current,Pimento,2641,rest,rest,kcal_per_capita_day,kcal/cap/d,4.113333333333333
+USA,share_0p0195_current,Cloves,2642,rest,rest,kcal_per_capita_day,kcal/cap/d,0.03333333333333333
+USA,share_0p0195_current,Spices; Other,2645,rest,rest,kcal_per_capita_day,kcal/cap/d,3.526666666666667
+USA,share_0p0195_current,Wine,2655,rest,rest,kcal_per_capita_day,kcal/cap/d,18.349999999999998
+USA,share_0p0195_current,Beer,2656,rest,rest,kcal_per_capita_day,kcal/cap/d,85.88333333333333
+USA,share_0p0195_current,Beverages; Fermented,2657,rest,rest,kcal_per_capita_day,kcal/cap/d,0.5133333333333333
+USA,share_0p0195_current,Beverages; Alcoholic,2658,rest,rest,kcal_per_capita_day,kcal/cap/d,32.42333333333333
+USA,share_0p0195_current,Infant food,2680,rest,rest,kcal_per_capita_day,kcal/cap/d,0.023333333333333334
+USA,share_0p0195_current,Bovine Meat,2731,bovine_meat,land_animal,kcal_per_capita_day,kcal/cap/d,124.0558044
+USA,share_0p0195_current,Mutton & Goat Meat,2732,sheep_goat_meat,land_animal,kcal_per_capita_day,kcal/cap/d,3.7192746000000003
+USA,share_0p0195_current,Pigmeat,2733,pig_meat,land_animal,kcal_per_capita_day,kcal/cap/d,159.21894625000002
+USA,share_0p0195_current,Poultry Meat,2734,poultry_meat,land_animal,kcal_per_capita_day,kcal/cap/d,198.1880124666667
+USA,share_0p0195_current,Meat; Other,2735,other_meat,land_animal,kcal_per_capita_day,kcal/cap/d,3.2593643
+USA,share_0p0195_current,Offals; Edible,2736,offals,land_animal,kcal_per_capita_day,kcal/cap/d,1.5163709166666668
+USA,share_0p0195_current,Fats; Animals; Raw,2737,animal_fats,land_animal,kcal_per_capita_day,kcal/cap/d,65.69052118333333
+USA,share_0p0195_current,Butter; Ghee,2740,animal_fats,land_animal,kcal_per_capita_day,kcal/cap/d,56.565634216666666
+USA,share_0p0195_current,Cream,2743,animal_fats,land_animal,kcal_per_capita_day,kcal/cap/d,0.19662831666666666
+USA,share_0p0195_current,Eggs,2744,eggs,land_animal,kcal_per_capita_day,kcal/cap/d,54.52603201666667
+USA,share_0p0195_current,Honey,2745,rest,rest,kcal_per_capita_day,kcal/cap/d,6.8
+USA,share_0p0195_current,Freshwater and Diadromous Fish,2761,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,9.22820015
+USA,share_0p0195_current,Demersal Fish,2762,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,5.9688358500000005
+USA,share_0p0195_current,Pelagic Fish,2763,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,6.388753950000001
+USA,share_0p0195_current,Marine Fish; Other,2764,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.41325273333333334
+USA,share_0p0195_current,Crustaceans,2765,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,6.455407616666667
+USA,share_0p0195_current,Cephalopods,2766,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,1.0564606166666668
+USA,share_0p0195_current,Molluscs; Other,2767,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,1.1364450166666666
+USA,share_0p0195_current,Aquatic Animals; Other,2769,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.049990250000000014
+USA,share_0p0195_current,Aquatic Plants,2775,rest,rest,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0195_current,Fish; Body Oil,2781,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0195_current,Fish; Liver Oil,2782,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0195_current,Rice and products,2807,rest,rest,kcal_per_capita_day,kcal/cap/d,79.58
+USA,share_0p0195_current,Milk - Excluding Butter,2848,dairy,land_animal,kcal_per_capita_day,kcal/cap/d,398.68557448333337
+USA,share_0p0195_current,Miscellaneous,2899,rest,rest,kcal_per_capita_day,kcal/cap/d,0.7566666666666667
+USA,share_0p0479_current,Wheat and products,2511,rest,rest,food,t,30397333.333333332
+USA,share_0p0479_current,Barley and products,2513,rest,rest,food,t,663333.3333333334
+USA,share_0p0479_current,Maize and products,2514,rest,rest,food,t,3886333.3333333335
+USA,share_0p0479_current,Rye and products,2515,rest,rest,food,t,280666.6666666667
+USA,share_0p0479_current,Oats,2516,rest,rest,food,t,2060000.0
+USA,share_0p0479_current,Sorghum and products,2518,rest,rest,food,t,193333.33333333334
+USA,share_0p0479_current,Cereals; other,2520,rest,rest,food,t,1639666.6666666667
+USA,share_0p0479_current,Potatoes and products,2531,rest,rest,food,t,16830666.666666668
+USA,share_0p0479_current,Cassava and products,2532,rest,rest,food,t,20666.666666666668
+USA,share_0p0479_current,Sweet potatoes,2533,rest,rest,food,t,939666.6666666666
+USA,share_0p0479_current,Roots; Other,2534,rest,rest,food,t,83333.33333333333
+USA,share_0p0479_current,Yams,2535,rest,rest,food,t,38333.333333333336
+USA,share_0p0479_current,Sugar (Raw Equivalent),2542,rest,rest,food,t,11450333.333333334
+USA,share_0p0479_current,Sweeteners; Other,2543,rest,rest,food,t,10543333.333333334
+USA,share_0p0479_current,Beans,2546,pulses,plant_protein,food,t,826505.8112015537
+USA,share_0p0479_current,Peas,2547,pulses,plant_protein,food,t,192937.58590860735
+USA,share_0p0479_current,Pulses; Other and products,2549,pulses,plant_protein,food,t,344405.3400548023
+USA,share_0p0479_current,Nuts and products,2551,tree_nuts,plant_protein,food,t,3594479.4683346045
+USA,share_0p0479_current,Groundnuts,2552,groundnuts,plant_protein,food,t,1536088.019602401
+USA,share_0p0479_current,Soyabeans,2555,soybeans,plant_protein,food,t,11302.182124834171
+USA,share_0p0479_current,Sunflower seed,2557,seeds,plant_protein,food,t,183928.53277245763
+USA,share_0p0479_current,Rape and Mustardseed,2558,seeds,plant_protein,food,t,29147.144537711865
+USA,share_0p0479_current,Coconuts - Incl Copra,2560,rest,rest,food,t,252666.66666666666
+USA,share_0p0479_current,Sesame seed,2561,seeds,plant_protein,food,t,24791.824089548023
+USA,share_0p0479_current,Olives (including preserved),2563,rest,rest,food,t,525000.0
+USA,share_0p0479_current,Oilcrops; Other,2570,seeds,plant_protein,food,t,4020.2957983050846
+USA,share_0p0479_current,Soyabean Oil,2571,rest,rest,food,t,4584333.333333333
+USA,share_0p0479_current,Groundnut Oil,2572,rest,rest,food,t,64666.666666666664
+USA,share_0p0479_current,Sunflowerseed Oil,2573,rest,rest,food,t,44000.0
+USA,share_0p0479_current,Rape and Mustard Oil,2574,rest,rest,food,t,694000.0
+USA,share_0p0479_current,Cottonseed Oil,2575,rest,rest,food,t,93333.33333333333
+USA,share_0p0479_current,Palmkernel Oil,2576,rest,rest,food,t,16000.0
+USA,share_0p0479_current,Palm Oil,2577,rest,rest,food,t,0.0
+USA,share_0p0479_current,Coconut Oil,2578,rest,rest,food,t,69333.33333333333
+USA,share_0p0479_current,Olive Oil,2580,rest,rest,food,t,392000.0
+USA,share_0p0479_current,Maize Germ Oil,2582,rest,rest,food,t,825666.6666666666
+USA,share_0p0479_current,Oilcrops Oil; Other,2586,rest,rest,food,t,367333.3333333333
+USA,share_0p0479_current,Tomatoes and products,2601,rest,rest,food,t,10816333.333333334
+USA,share_0p0479_current,Onions,2602,rest,rest,food,t,3226666.6666666665
+USA,share_0p0479_current,Vegetables; other,2605,rest,rest,food,t,28740000.0
+USA,share_0p0479_current,Oranges; Mandarines,2611,rest,rest,food,t,12225666.666666666
+USA,share_0p0479_current,Lemons; Limes and products,2612,rest,rest,food,t,5901000.0
+USA,share_0p0479_current,Grapefruit and products,2613,rest,rest,food,t,320000.0
+USA,share_0p0479_current,Citrus; Other,2614,rest,rest,food,t,71000.0
+USA,share_0p0479_current,Bananas,2615,rest,rest,food,t,3736333.3333333335
+USA,share_0p0479_current,Plantains,2616,rest,rest,food,t,381000.0
+USA,share_0p0479_current,Apples and products,2617,rest,rest,food,t,18187000.0
+USA,share_0p0479_current,Pineapples and products,2618,rest,rest,food,t,6579333.333333333
+USA,share_0p0479_current,Dates,2619,rest,rest,food,t,64000.0
+USA,share_0p0479_current,Grapes and products (excl wine),2620,rest,rest,food,t,2502000.0
+USA,share_0p0479_current,Fruits; other,2625,rest,rest,food,t,9663666.666666666
+USA,share_0p0479_current,Coffee and products,2630,rest,rest,food,t,1590333.3333333333
+USA,share_0p0479_current,Cocoa Beans and products,2633,rest,rest,food,t,931666.6666666666
+USA,share_0p0479_current,Tea (including mate),2635,rest,rest,food,t,157000.0
+USA,share_0p0479_current,Pepper,2640,rest,rest,food,t,72333.33333333333
+USA,share_0p0479_current,Pimento,2641,rest,rest,food,t,160666.66666666666
+USA,share_0p0479_current,Cloves,2642,rest,rest,food,t,2000.0
+USA,share_0p0479_current,Spices; Other,2645,rest,rest,food,t,181000.0
+USA,share_0p0479_current,Wine,2655,rest,rest,food,t,2916333.3333333335
+USA,share_0p0479_current,Beer,2656,rest,rest,food,t,24344333.333333332
+USA,share_0p0479_current,Beverages; Fermented,2657,rest,rest,food,t,122666.66666666667
+USA,share_0p0479_current,Beverages; Alcoholic,2658,rest,rest,food,t,1429333.3333333333
+USA,share_0p0479_current,Infant food,2680,rest,rest,food,t,1000.0
+USA,share_0p0479_current,Bovine Meat,2731,bovine_meat,land_animal,food,t,12769547.122333333
+USA,share_0p0479_current,Mutton & Goat Meat,2732,sheep_goat_meat,land_animal,food,t,219894.62
+USA,share_0p0479_current,Pigmeat,2733,pig_meat,land_animal,food,t,10026528.324666668
+USA,share_0p0479_current,Poultry Meat,2734,poultry_meat,land_animal,food,t,18286569.868666664
+USA,share_0p0479_current,Meat; Other,2735,other_meat,land_animal,food,t,282198.09566666663
+USA,share_0p0479_current,Offals; Edible,2736,offals,land_animal,food,t,151260.84466666667
+USA,share_0p0479_current,Fats; Animals; Raw,2737,animal_fats,land_animal,food,t,1171105.4383333335
+USA,share_0p0479_current,Butter; Ghee,2740,animal_fats,land_animal,food,t,948878.6026666667
+USA,share_0p0479_current,Cream,2743,animal_fats,land_animal,food,t,9662.036333333333
+USA,share_0p0479_current,Eggs,2744,eggs,land_animal,food,t,5351768.607666667
+USA,share_0p0479_current,Honey,2745,rest,rest,food,t,258666.66666666666
+USA,share_0p0479_current,Freshwater and Diadromous Fish,2761,aquatic,aquatic,food,t,1971055.412
+USA,share_0p0479_current,Demersal Fish,2762,aquatic,aquatic,food,t,1443308.324
+USA,share_0p0479_current,Pelagic Fish,2763,aquatic,aquatic,food,t,797617.758
+USA,share_0p0479_current,Marine Fish; Other,2764,aquatic,aquatic,food,t,80961.201
+USA,share_0p0479_current,Crustaceans,2765,aquatic,aquatic,food,t,2647731.129
+USA,share_0p0479_current,Cephalopods,2766,aquatic,aquatic,food,t,179913.78
+USA,share_0p0479_current,Molluscs; Other,2767,aquatic,aquatic,food,t,1014513.815
+USA,share_0p0479_current,Aquatic Animals; Other,2769,aquatic,aquatic,food,t,15992.336
+USA,share_0p0479_current,Aquatic Plants,2775,rest,rest,food,t,0.0
+USA,share_0p0479_current,Fish; Body Oil,2781,aquatic,aquatic,food,t,0.0
+USA,share_0p0479_current,Fish; Liver Oil,2782,aquatic,aquatic,food,t,0.0
+USA,share_0p0479_current,Rice and products,2807,rest,rest,food,t,4037333.3333333335
+USA,share_0p0479_current,Milk - Excluding Butter,2848,dairy,land_animal,food,t,78207187.47133334
+USA,share_0p0479_current,Miscellaneous,2899,rest,rest,food,t,86000.0
+USA,share_0p0479_current,Wheat and products,2511,rest,rest,protein_per_capita_day,g/cap/d,18.26
+USA,share_0p0479_current,Barley and products,2513,rest,rest,protein_per_capita_day,g/cap/d,0.3566666666666667
+USA,share_0p0479_current,Maize and products,2514,rest,rest,protein_per_capita_day,g/cap/d,1.4566666666666668
+USA,share_0p0479_current,Rye and products,2515,rest,rest,protein_per_capita_day,g/cap/d,0.20666666666666667
+USA,share_0p0479_current,Oats,2516,rest,rest,protein_per_capita_day,g/cap/d,1.02
+USA,share_0p0479_current,Sorghum and products,2518,rest,rest,protein_per_capita_day,g/cap/d,0.15666666666666665
+USA,share_0p0479_current,Cereals; other,2520,rest,rest,protein_per_capita_day,g/cap/d,0.2966666666666667
+USA,share_0p0479_current,Potatoes and products,2531,rest,rest,protein_per_capita_day,g/cap/d,2.0433333333333334
+USA,share_0p0479_current,Cassava and products,2532,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Sweet potatoes,2533,rest,rest,protein_per_capita_day,g/cap/d,0.09000000000000001
+USA,share_0p0479_current,Roots; Other,2534,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0479_current,Yams,2535,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0479_current,Sugar (Raw Equivalent),2542,rest,rest,protein_per_capita_day,g/cap/d,0.1366666666666667
+USA,share_0p0479_current,Sweeteners; Other,2543,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0479_current,Beans,2546,pulses,plant_protein,protein_per_capita_day,g/cap/d,1.4305552548968925
+USA,share_0p0479_current,Peas,2547,pulses,plant_protein,protein_per_capita_day,g/cap/d,0.34172514285593225
+USA,share_0p0479_current,Pulses; Other and products,2549,pulses,plant_protein,protein_per_capita_day,g/cap/d,0.6097448627429377
+USA,share_0p0479_current,Nuts and products,2551,tree_nuts,plant_protein,protein_per_capita_day,g/cap/d,1.3769513109194915
+USA,share_0p0479_current,Groundnuts,2552,groundnuts,plant_protein,protein_per_capita_day,g/cap/d,2.2815178655381354
+USA,share_0p0479_current,Soyabeans,2555,soybeans,plant_protein,protein_per_capita_day,g/cap/d,0.027712403355932204
+USA,share_0p0479_current,Sunflower seed,2557,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.23451725490112993
+USA,share_0p0479_current,Rape and Mustardseed,2558,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.0569541904759887
+USA,share_0p0479_current,Coconuts - Incl Copra,2560,rest,rest,protein_per_capita_day,g/cap/d,0.02666666666666667
+USA,share_0p0479_current,Sesame seed,2561,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.04020295798305085
+USA,share_0p0479_current,Olives (including preserved),2563,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0479_current,Oilcrops; Other,2570,seeds,plant_protein,protein_per_capita_day,g/cap/d,0.006700492997175142
+USA,share_0p0479_current,Soyabean Oil,2571,rest,rest,protein_per_capita_day,g/cap/d,0.06666666666666667
+USA,share_0p0479_current,Groundnut Oil,2572,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Sunflowerseed Oil,2573,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Rape and Mustard Oil,2574,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Cottonseed Oil,2575,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Palmkernel Oil,2576,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Palm Oil,2577,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Coconut Oil,2578,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Olive Oil,2580,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Maize Germ Oil,2582,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Oilcrops Oil; Other,2586,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Tomatoes and products,2601,rest,rest,protein_per_capita_day,g/cap/d,0.8033333333333333
+USA,share_0p0479_current,Onions,2602,rest,rest,protein_per_capita_day,g/cap/d,0.37666666666666665
+USA,share_0p0479_current,Vegetables; other,2605,rest,rest,protein_per_capita_day,g/cap/d,2.2866666666666666
+USA,share_0p0479_current,Oranges; Mandarines,2611,rest,rest,protein_per_capita_day,g/cap/d,0.24
+USA,share_0p0479_current,Lemons; Limes and products,2612,rest,rest,protein_per_capita_day,g/cap/d,0.07
+USA,share_0p0479_current,Grapefruit and products,2613,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0479_current,Citrus; Other,2614,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Bananas,2615,rest,rest,protein_per_capita_day,g/cap/d,0.26
+USA,share_0p0479_current,Plantains,2616,rest,rest,protein_per_capita_day,g/cap/d,0.03
+USA,share_0p0479_current,Apples and products,2617,rest,rest,protein_per_capita_day,g/cap/d,0.39999999999999997
+USA,share_0p0479_current,Pineapples and products,2618,rest,rest,protein_per_capita_day,g/cap/d,0.06666666666666667
+USA,share_0p0479_current,Dates,2619,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0479_current,Grapes and products (excl wine),2620,rest,rest,protein_per_capita_day,g/cap/d,0.1366666666666667
+USA,share_0p0479_current,Fruits; other,2625,rest,rest,protein_per_capita_day,g/cap/d,0.44
+USA,share_0p0479_current,Coffee and products,2630,rest,rest,protein_per_capita_day,g/cap/d,0.08666666666666667
+USA,share_0p0479_current,Cocoa Beans and products,2633,rest,rest,protein_per_capita_day,g/cap/d,0.7133333333333334
+USA,share_0p0479_current,Tea (including mate),2635,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Pepper,2640,rest,rest,protein_per_capita_day,g/cap/d,0.06333333333333334
+USA,share_0p0479_current,Pimento,2641,rest,rest,protein_per_capita_day,g/cap/d,0.17333333333333334
+USA,share_0p0479_current,Cloves,2642,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Spices; Other,2645,rest,rest,protein_per_capita_day,g/cap/d,0.11
+USA,share_0p0479_current,Wine,2655,rest,rest,protein_per_capita_day,g/cap/d,0.043333333333333335
+USA,share_0p0479_current,Beer,2656,rest,rest,protein_per_capita_day,g/cap/d,0.7799999999999999
+USA,share_0p0479_current,Beverages; Fermented,2657,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Beverages; Alcoholic,2658,rest,rest,protein_per_capita_day,g/cap/d,0.03333333333333333
+USA,share_0p0479_current,Infant food,2680,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Bovine Meat,2731,bovine_meat,land_animal,protein_per_capita_day,g/cap/d,13.690105963333334
+USA,share_0p0479_current,Mutton & Goat Meat,2732,sheep_goat_meat,land_animal,protein_per_capita_day,g/cap/d,0.28986109
+USA,share_0p0479_current,Pigmeat,2733,pig_meat,land_animal,protein_per_capita_day,g/cap/d,11.184639989999999
+USA,share_0p0479_current,Poultry Meat,2734,poultry_meat,land_animal,protein_per_capita_day,g/cap/d,24.504923183333332
+USA,share_0p0479_current,Meat; Other,2735,other_meat,land_animal,protein_per_capita_day,g/cap/d,0.42979403
+USA,share_0p0479_current,Offals; Edible,2736,offals,land_animal,protein_per_capita_day,g/cap/d,0.18657725333333333
+USA,share_0p0479_current,Fats; Animals; Raw,2737,animal_fats,land_animal,protein_per_capita_day,g/cap/d,0.17325030666666666
+USA,share_0p0479_current,Butter; Ghee,2740,animal_fats,land_animal,protein_per_capita_day,g/cap/d,0.05997126
+USA,share_0p0479_current,Cream,2743,animal_fats,land_animal,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Eggs,2744,eggs,land_animal,protein_per_capita_day,g/cap/d,4.890989426666667
+USA,share_0p0479_current,Honey,2745,rest,rest,protein_per_capita_day,g/cap/d,0.01
+USA,share_0p0479_current,Freshwater and Diadromous Fish,2761,aquatic,aquatic,protein_per_capita_day,g/cap/d,1.3027090366666667
+USA,share_0p0479_current,Demersal Fish,2762,aquatic,aquatic,protein_per_capita_day,g/cap/d,1.092809626666667
+USA,share_0p0479_current,Pelagic Fish,2763,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.76963117
+USA,share_0p0479_current,Marine Fish; Other,2764,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.06996647
+USA,share_0p0479_current,Crustaceans,2765,aquatic,aquatic,protein_per_capita_day,g/cap/d,1.395997663333333
+USA,share_0p0479_current,Cephalopods,2766,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.19990420000000003
+USA,share_0p0479_current,Molluscs; Other,2767,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.18990899000000003
+USA,share_0p0479_current,Aquatic Animals; Other,2769,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.009995210000000001
+USA,share_0p0479_current,Aquatic Plants,2775,rest,rest,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Fish; Body Oil,2781,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Fish; Liver Oil,2782,aquatic,aquatic,protein_per_capita_day,g/cap/d,0.0
+USA,share_0p0479_current,Rice and products,2807,rest,rest,protein_per_capita_day,g/cap/d,1.6266666666666667
+USA,share_0p0479_current,Milk - Excluding Butter,2848,dairy,land_animal,protein_per_capita_day,g/cap/d,22.84905006
+USA,share_0p0479_current,Miscellaneous,2899,rest,rest,protein_per_capita_day,g/cap/d,0.04666666666666667
+USA,share_0p0479_current,Wheat and products,2511,rest,rest,kcal_per_capita_day,kcal/cap/d,601.85
+USA,share_0p0479_current,Barley and products,2513,rest,rest,kcal_per_capita_day,kcal/cap/d,12.290000000000001
+USA,share_0p0479_current,Maize and products,2514,rest,rest,kcal_per_capita_day,kcal/cap/d,84.21
+USA,share_0p0479_current,Rye and products,2515,rest,rest,kcal_per_capita_day,kcal/cap/d,5.919999999999999
+USA,share_0p0479_current,Oats,2516,rest,rest,kcal_per_capita_day,kcal/cap/d,27.953333333333333
+USA,share_0p0479_current,Sorghum and products,2518,rest,rest,kcal_per_capita_day,kcal/cap/d,5.336666666666666
+USA,share_0p0479_current,Cereals; other,2520,rest,rest,kcal_per_capita_day,kcal/cap/d,8.383333333333333
+USA,share_0p0479_current,Potatoes and products,2531,rest,rest,kcal_per_capita_day,kcal/cap/d,84.42333333333333
+USA,share_0p0479_current,Cassava and products,2532,rest,rest,kcal_per_capita_day,kcal/cap/d,0.5833333333333334
+USA,share_0p0479_current,Sweet potatoes,2533,rest,rest,kcal_per_capita_day,kcal/cap/d,8.37
+USA,share_0p0479_current,Roots; Other,2534,rest,rest,kcal_per_capita_day,kcal/cap/d,0.3233333333333333
+USA,share_0p0479_current,Yams,2535,rest,rest,kcal_per_capita_day,kcal/cap/d,0.27666666666666667
+USA,share_0p0479_current,Sugar (Raw Equivalent),2542,rest,rest,kcal_per_capita_day,kcal/cap/d,342.89000000000004
+USA,share_0p0479_current,Sweeteners; Other,2543,rest,rest,kcal_per_capita_day,kcal/cap/d,239.36333333333334
+USA,share_0p0479_current,Beans,2546,pulses,plant_protein,kcal_per_capita_day,kcal/cap/d,20.94239086267091
+USA,share_0p0479_current,Peas,2547,pulses,plant_protein,kcal_per_capita_day,kcal/cap/d,4.987570580172159
+USA,share_0p0479_current,Pulses; Other and products,2549,pulses,plant_protein,kcal_per_capita_day,kcal/cap/d,9.802821254867233
+USA,share_0p0479_current,Nuts and products,2551,tree_nuts,plant_protein,kcal_per_capita_day,kcal/cap/d,44.44437005026271
+USA,share_0p0479_current,Groundnuts,2552,groundnuts,plant_protein,kcal_per_capita_day,kcal/cap/d,54.2840440166144
+USA,share_0p0479_current,Soyabeans,2555,soybeans,plant_protein,kcal_per_capita_day,kcal/cap/d,0.20865566999693858
+USA,share_0p0479_current,Sunflower seed,2557,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,6.807700885129943
+USA,share_0p0479_current,Rape and Mustardseed,2558,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,1.2127892324887006
+USA,share_0p0479_current,Coconuts - Incl Copra,2560,rest,rest,kcal_per_capita_day,kcal/cap/d,2.4933333333333336
+USA,share_0p0479_current,Sesame seed,2561,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,1.1591852885112994
+USA,share_0p0479_current,Olives (including preserved),2563,rest,rest,kcal_per_capita_day,kcal/cap/d,1.79
+USA,share_0p0479_current,Oilcrops; Other,2570,seeds,plant_protein,kcal_per_capita_day,kcal/cap/d,0.1608118319322034
+USA,share_0p0479_current,Soyabean Oil,2571,rest,rest,kcal_per_capita_day,kcal/cap/d,558.1133333333333
+USA,share_0p0479_current,Groundnut Oil,2572,rest,rest,kcal_per_capita_day,kcal/cap/d,5.263333333333333
+USA,share_0p0479_current,Sunflowerseed Oil,2573,rest,rest,kcal_per_capita_day,kcal/cap/d,6.6000000000000005
+USA,share_0p0479_current,Rape and Mustard Oil,2574,rest,rest,kcal_per_capita_day,kcal/cap/d,55.35666666666666
+USA,share_0p0479_current,Cottonseed Oil,2575,rest,rest,kcal_per_capita_day,kcal/cap/d,10.216666666666667
+USA,share_0p0479_current,Palmkernel Oil,2576,rest,rest,kcal_per_capita_day,kcal/cap/d,1.1966666666666665
+USA,share_0p0479_current,Palm Oil,2577,rest,rest,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0479_current,Coconut Oil,2578,rest,rest,kcal_per_capita_day,kcal/cap/d,6.223333333333334
+USA,share_0p0479_current,Olive Oil,2580,rest,rest,kcal_per_capita_day,kcal/cap/d,28.293333333333333
+USA,share_0p0479_current,Maize Germ Oil,2582,rest,rest,kcal_per_capita_day,kcal/cap/d,66.45333333333333
+USA,share_0p0479_current,Oilcrops Oil; Other,2586,rest,rest,kcal_per_capita_day,kcal/cap/d,25.313333333333333
+USA,share_0p0479_current,Tomatoes and products,2601,rest,rest,kcal_per_capita_day,kcal/cap/d,19.08
+USA,share_0p0479_current,Onions,2602,rest,rest,kcal_per_capita_day,kcal/cap/d,11.456666666666665
+USA,share_0p0479_current,Vegetables; other,2605,rest,rest,kcal_per_capita_day,kcal/cap/d,44.23666666666667
+USA,share_0p0479_current,Oranges; Mandarines,2611,rest,rest,kcal_per_capita_day,kcal/cap/d,21.283333333333335
+USA,share_0p0479_current,Lemons; Limes and products,2612,rest,rest,kcal_per_capita_day,kcal/cap/d,7.383333333333333
+USA,share_0p0479_current,Grapefruit and products,2613,rest,rest,kcal_per_capita_day,kcal/cap/d,0.6566666666666666
+USA,share_0p0479_current,Citrus; Other,2614,rest,rest,kcal_per_capita_day,kcal/cap/d,0.3233333333333333
+USA,share_0p0479_current,Bananas,2615,rest,rest,kcal_per_capita_day,kcal/cap/d,21.206666666666667
+USA,share_0p0479_current,Plantains,2616,rest,rest,kcal_per_capita_day,kcal/cap/d,2.27
+USA,share_0p0479_current,Apples and products,2617,rest,rest,kcal_per_capita_day,kcal/cap/d,40.916666666666664
+USA,share_0p0479_current,Pineapples and products,2618,rest,rest,kcal_per_capita_day,kcal/cap/d,7.47
+USA,share_0p0479_current,Dates,2619,rest,rest,kcal_per_capita_day,kcal/cap/d,1.0533333333333335
+USA,share_0p0479_current,Grapes and products (excl wine),2620,rest,rest,kcal_per_capita_day,kcal/cap/d,14.676666666666668
+USA,share_0p0479_current,Fruits; other,2625,rest,rest,kcal_per_capita_day,kcal/cap/d,32.086666666666666
+USA,share_0p0479_current,Coffee and products,2630,rest,rest,kcal_per_capita_day,kcal/cap/d,2.223333333333333
+USA,share_0p0479_current,Cocoa Beans and products,2633,rest,rest,kcal_per_capita_day,kcal/cap/d,23.253333333333334
+USA,share_0p0479_current,Tea (including mate),2635,rest,rest,kcal_per_capita_day,kcal/cap/d,0.13333333333333333
+USA,share_0p0479_current,Pepper,2640,rest,rest,kcal_per_capita_day,kcal/cap/d,1.7366666666666666
+USA,share_0p0479_current,Pimento,2641,rest,rest,kcal_per_capita_day,kcal/cap/d,4.113333333333333
+USA,share_0p0479_current,Cloves,2642,rest,rest,kcal_per_capita_day,kcal/cap/d,0.03333333333333333
+USA,share_0p0479_current,Spices; Other,2645,rest,rest,kcal_per_capita_day,kcal/cap/d,3.526666666666667
+USA,share_0p0479_current,Wine,2655,rest,rest,kcal_per_capita_day,kcal/cap/d,18.349999999999998
+USA,share_0p0479_current,Beer,2656,rest,rest,kcal_per_capita_day,kcal/cap/d,85.88333333333333
+USA,share_0p0479_current,Beverages; Fermented,2657,rest,rest,kcal_per_capita_day,kcal/cap/d,0.5133333333333333
+USA,share_0p0479_current,Beverages; Alcoholic,2658,rest,rest,kcal_per_capita_day,kcal/cap/d,32.42333333333333
+USA,share_0p0479_current,Infant food,2680,rest,rest,kcal_per_capita_day,kcal/cap/d,0.023333333333333334
+USA,share_0p0479_current,Bovine Meat,2731,bovine_meat,land_animal,kcal_per_capita_day,kcal/cap/d,124.02056568
+USA,share_0p0479_current,Mutton & Goat Meat,2732,sheep_goat_meat,land_animal,kcal_per_capita_day,kcal/cap/d,3.71821812
+USA,share_0p0479_current,Pigmeat,2733,pig_meat,land_animal,kcal_per_capita_day,kcal/cap/d,159.17371925
+USA,share_0p0479_current,Poultry Meat,2734,poultry_meat,land_animal,kcal_per_capita_day,kcal/cap/d,198.13171609333335
+USA,share_0p0479_current,Meat; Other,2735,other_meat,land_animal,kcal_per_capita_day,kcal/cap/d,3.25843846
+USA,share_0p0479_current,Offals; Edible,2736,offals,land_animal,kcal_per_capita_day,kcal/cap/d,1.5159401833333332
+USA,share_0p0479_current,Fats; Animals; Raw,2737,animal_fats,land_animal,kcal_per_capita_day,kcal/cap/d,65.67186143666666
+USA,share_0p0479_current,Butter; Ghee,2740,animal_fats,land_animal,kcal_per_capita_day,kcal/cap/d,56.549566443333326
+USA,share_0p0479_current,Cream,2743,animal_fats,land_animal,kcal_per_capita_day,kcal/cap/d,0.1965724633333333
+USA,share_0p0479_current,Eggs,2744,eggs,land_animal,kcal_per_capita_day,kcal/cap/d,54.51054360333333
+USA,share_0p0479_current,Honey,2745,rest,rest,kcal_per_capita_day,kcal/cap/d,6.8
+USA,share_0p0479_current,Freshwater and Diadromous Fish,2761,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,9.225578829999998
+USA,share_0p0479_current,Demersal Fish,2762,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,5.96714037
+USA,share_0p0479_current,Pelagic Fish,2763,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,6.3869391900000005
+USA,share_0p0479_current,Marine Fish; Other,2764,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.4131353466666667
+USA,share_0p0479_current,Crustaceans,2765,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,6.453573923333334
+USA,share_0p0479_current,Cephalopods,2766,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,1.0561605233333333
+USA,share_0p0479_current,Molluscs; Other,2767,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,1.1361222033333331
+USA,share_0p0479_current,Aquatic Animals; Other,2769,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.04997605000000001
+USA,share_0p0479_current,Aquatic Plants,2775,rest,rest,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0479_current,Fish; Body Oil,2781,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0479_current,Fish; Liver Oil,2782,aquatic,aquatic,kcal_per_capita_day,kcal/cap/d,0.0
+USA,share_0p0479_current,Rice and products,2807,rest,rest,kcal_per_capita_day,kcal/cap/d,79.58
+USA,share_0p0479_current,Milk - Excluding Butter,2848,dairy,land_animal,kcal_per_capita_day,kcal/cap/d,398.57232569666667
+USA,share_0p0479_current,Miscellaneous,2899,rest,rest,kcal_per_capita_day,kcal/cap/d,0.7566666666666667

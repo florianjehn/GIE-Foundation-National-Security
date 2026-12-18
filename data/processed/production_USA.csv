@@ -58053,3 +58053,595 @@ USA,share_100_eat_lancet_no_exports,total,,cropland_needed,ha,19008954.103629768
 USA,share_100_eat_lancet_no_exports,total,,cropland_left_over,ha,25583402.023402542
 USA,share_100_eat_lancet_no_exports,total,,grassland_freed,ha,266806240.0
 USA,share_100_eat_lancet_no_exports,total,,land_freed_total,ha,292389642.0234026
+USA,share_0p0246_current,Bovine Meat,2731,production_change,t,-2763.2273740256196
+USA,share_0p0246_current,Mutton & Goat Meat,2732,production_change,t,-17.52722503725558
+USA,share_0p0246_current,Pigmeat,2733,production_change,t,-2333.896194936691
+USA,share_0p0246_current,Poultry Meat,2734,production_change,t,-4472.395717617597
+USA,share_0p0246_current,Meat; Other,2735,production_change,t,-68.5183197199136
+USA,share_0p0246_current,Offals; Edible,2736,production_change,t,-257.7023493162842
+USA,share_0p0246_current,Fats; Animals; Raw,2737,production_change,t,-1584.4513533845297
+USA,share_0p0246_current,Butter; Ghee,2740,production_change,t,-223.4341692561697
+USA,share_0p0246_current,Cream,2743,production_change,t,-1.6785882352931447
+USA,share_0p0246_current,Eggs,2744,production_change,t,-1345.594752632014
+USA,share_0p0246_current,Milk - Excluding Butter,2848,production_change,t,-24244.96868712743
+USA,share_0p0246_current,Bovine Meat,2731,imports_change,t,-379.5866259739772
+USA,share_0p0246_current,Mutton & Goat Meat,2732,imports_change,t,-36.92077496273744
+USA,share_0p0246_current,Pigmeat,2733,imports_change,t,-133.81180506410684
+USA,share_0p0246_current,Poultry Meat,2734,imports_change,t,-33.25828238182482
+USA,share_0p0246_current,Meat; Other,2735,imports_change,t,-2.657680280045141
+USA,share_0p0246_current,Offals; Edible,2736,imports_change,t,-17.243650683680578
+USA,share_0p0246_current,Fats; Animals; Raw,2737,imports_change,t,-176.58064661524472
+USA,share_0p0246_current,Butter; Ghee,2740,imports_change,t,-12.807830743800013
+USA,share_0p0246_current,Cream,2743,imports_change,t,-0.6994117647054768
+USA,share_0p0246_current,Eggs,2744,imports_change,t,-3.961247368422224
+USA,share_0p0246_current,Milk - Excluding Butter,2848,imports_change,t,-1528.861312869267
+USA,share_0p0246_current,Beans,2546,production_change,t,2142.8591974576702
+USA,share_0p0246_current,Peas,2547,production_change,t,481.51593636203324
+USA,share_0p0246_current,Pulses; Other and products,2549,production_change,t,892.9303830508725
+USA,share_0p0246_current,Nuts and products,2551,production_change,t,9319.30941610178
+USA,share_0p0246_current,Groundnuts,2552,production_change,t,3982.5737415254116
+USA,share_0p0246_current,Soyabeans,2555,production_change,t,1353.5215087874876
+USA,share_0p0246_current,Sunflower seed,2557,production_change,t,476.8665177966177
+USA,share_0p0246_current,Rape and Mustardseed,2558,production_change,t,75.56901101694893
+USA,share_0p0246_current,Sesame seed,2561,production_change,t,64.2770898305098
+USA,share_0p0246_current,Oilcrops; Other,2570,production_change,t,10.423311864406969
+USA,share_0p0246_current,Wheat,15,feed_production_change,t,-437.89295740680166
+USA,share_0p0246_current,Bran of wheat,17,feed_production_change,t,-1166.72345531089
+USA,share_0p0246_current,Rice,27,feed_production_change,t,-30.93096775442813
+USA,share_0p0246_current,"Rice, broken",32,feed_production_change,t,-65.27719403875905
+USA,share_0p0246_current,Bran of rice,35,feed_production_change,t,-112.2974418808682
+USA,share_0p0246_current,Barley,44,feed_production_change,t,-203.66573391391992
+USA,share_0p0246_current,Maize (corn),56,feed_production_change,t,-30179.934762143363
+USA,share_0p0246_current,Germ of maize,57,feed_production_change,t,-0.0466556734816965
+USA,share_0p0246_current,Cake of maize,61,feed_production_change,t,-235.42151463273112
+USA,share_0p0246_current,Rye,71,feed_production_change,t,-15.675296568800487
+USA,share_0p0246_current,Bran of rye,73,feed_production_change,t,-9.549302209616911
+USA,share_0p0246_current,Oats,75,feed_production_change,t,-52.551683299074455
+USA,share_0p0246_current,Bran of oats,77,feed_production_change,t,-53.943012346977
+USA,share_0p0246_current,Millet,79,feed_production_change,t,-54.98063209221694
+USA,share_0p0246_current,Sorghum,83,feed_production_change,t,-335.6990417062124
+USA,share_0p0246_current,Buckwheat,89,feed_production_change,t,-12.886904885771152
+USA,share_0p0246_current,Bran of buckwheat,91,feed_production_change,t,-0.09373762523883387
+USA,share_0p0246_current,Cereal preparations,113,feed_production_change,t,-14.117148658280284
+USA,share_0p0246_current,Potatoes,116,feed_production_change,t,-21.479295676135102
+USA,share_0p0246_current,Sweet potatoes,122,feed_production_change,t,-9.661985408467467
+USA,share_0p0246_current,Taro,136,feed_production_change,t,-0.17627976626975841
+USA,share_0p0246_current,Sugar cane,156,feed_production_change,t,-598.5007695181088
+USA,share_0p0246_current,Sugar beet,157,feed_production_change,t,-95.72503505944692
+USA,share_0p0246_current,Raw cane or beet sugar (centrifugal only),162,feed_production_change,t,-70.7346416405809
+USA,share_0p0246_current,Molasses,165,feed_production_change,t,-406.5309346034201
+USA,share_0p0246_current,"Beans, dry",176,feed_production_change,t,-0.06891978531991856
+USA,share_0p0246_current,"Peas, dry",187,feed_production_change,t,-23.15845371210457
+USA,share_0p0246_current,"Chick peas, dry",191,feed_production_change,t,-18.87507861629774
+USA,share_0p0246_current,"Cow peas, dry",195,feed_production_change,t,-1.9411537071485023
+USA,share_0p0246_current,"Lentils, dry",201,feed_production_change,t,-7.4001689813174565
+USA,share_0p0246_current,Bran of pulses,213,feed_production_change,t,-6.05535765829
+USA,share_0p0246_current,Soya beans,236,feed_production_change,t,-406.92455774277227
+USA,share_0p0246_current,Cake of soya beans,238,feed_production_change,t,-8025.982481027739
+USA,share_0p0246_current,Cake of groundnuts,245,feed_production_change,t,-29.045447414034832
+USA,share_0p0246_current,Sunflower seed,267,feed_production_change,t,-63.52687866463222
+USA,share_0p0246_current,Cake of sunflower seed,269,feed_production_change,t,-48.786227333141944
+USA,share_0p0246_current,Rape or colza seed,270,feed_production_change,t,-3.2709013075167856
+USA,share_0p0246_current,Cake of rapeseed,272,feed_production_change,t,-240.3144047192306
+USA,share_0p0246_current,Cake of safflowerseed,282,feed_production_change,t,-7.085846860119732
+USA,share_0p0246_current,Mustard seed,292,feed_production_change,t,-0.042481035471586145
+USA,share_0p0246_current,Cotton seed,329,feed_production_change,t,-527.4843787494201
+USA,share_0p0246_current,Cake of cottonseed,332,feed_production_change,t,-110.30673404003421
+USA,share_0p0246_current,Linseed,333,feed_production_change,t,-0.39422298199840344
+USA,share_0p0246_current,Cake of linseed,335,feed_production_change,t,-26.488326284967652
+USA,share_0p0246_current,Hempseed,336,feed_production_change,t,-0.31848015651451894
+USA,share_0p0246_current,Watermelons,567,feed_production_change,t,-27.971424288400026
+USA,share_0p0246_current,Cantaloupes and other melons,568,feed_production_change,t,-5.618080971480537
+USA,share_0p0246_current,Cocoa husks and shells,663,feed_production_change,t,-15.416583396641842
+USA,share_0p0246_current,Gluten feed and meal,846,feed_production_change,t,-999.3663614459014
+USA,share_0p0246_current,"Edible offal of cattle, fresh, chilled or frozen",868,feed_production_change,t,-100.87871400830153
+USA,share_0p0246_current,Raw milk of cattle,882,feed_production_change,t,-105.92797691608861
+USA,share_0p0246_current,Ghee from cow milk,887,feed_production_change,t,-0.009542398185836139
+USA,share_0p0246_current,Skim milk of cows,888,feed_production_change,t,-39.37520036375669
+USA,share_0p0246_current,"Whey, condensed",890,feed_production_change,t,-2.871554998700257
+USA,share_0p0246_current,"Buttermilk, curdled and acidified milk",893,feed_production_change,t,-50.061418027783546
+USA,share_0p0246_current,Whole milk powder,897,feed_production_change,t,-4.23534415604806
+USA,share_0p0246_current,Skim milk and whey powder,898,feed_production_change,t,-0.8752135618258552
+USA,share_0p0246_current,"Buttermilk, dry",899,feed_production_change,t,-0.13909794127276168
+USA,share_0p0246_current,"Whey, dry",900,feed_production_change,t,-13.753470888578132
+USA,share_0p0246_current,"Whey, fresh",903,feed_production_change,t,-2773.9585107120283
+USA,share_0p0246_current,"Edible offal of sheep, fresh, chilled or frozen",978,feed_production_change,t,-0.6600428272854775
+USA,share_0p0246_current,"Meat of goat, fresh or chilled",1017,feed_production_change,t,-0.0890603782114626
+USA,share_0p0246_current,Raw milk of goats,1020,feed_production_change,t,-5.49604196720738
+USA,share_0p0246_current,"Edible offal of pigs, fresh, chilled or frozen",1036,feed_production_change,t,-58.93760012145982
+USA,share_0p0246_current,"Horse meat, fresh or chilled",1097,feed_production_change,t,-1.332825120415867
+USA,share_0p0246_current,Tallow,1225,feed_production_change,t,-268.97726033899534
+USA,share_0p0246_current,Wheat,15,cropland_freed,ha,140.09832912769542
+USA,share_0p0246_current,Rice,27,cropland_freed,ha,3.6345308099141067
+USA,share_0p0246_current,Barley,44,cropland_freed,ha,55.05307001335667
+USA,share_0p0246_current,Maize (corn),56,cropland_freed,ha,2733.595877821827
+USA,share_0p0246_current,Rye,71,cropland_freed,ha,7.353863844644927
+USA,share_0p0246_current,Oats,75,cropland_freed,ha,22.38323282259523
+USA,share_0p0246_current,Millet,79,cropland_freed,ha,38.430662224086475
+USA,share_0p0246_current,Sorghum,83,cropland_freed,ha,96.35355930001155
+USA,share_0p0246_current,Buckwheat,89,cropland_freed,ha,12.20951294675368
+USA,share_0p0246_current,Potatoes,116,cropland_freed,ha,0.42862446280182603
+USA,share_0p0246_current,Sweet potatoes,122,cropland_freed,ha,0.43999524090019226
+USA,share_0p0246_current,Taro,136,cropland_freed,ha,0.015717388244439936
+USA,share_0p0246_current,Sugar cane,156,cropland_freed,ha,7.432836809553939
+USA,share_0p0246_current,Sugar beet,157,cropland_freed,ha,1.3765906638818763
+USA,share_0p0246_current,"Beans, dry",176,cropland_freed,ha,0.03148934660525095
+USA,share_0p0246_current,"Peas, dry",187,cropland_freed,ha,13.160422794139283
+USA,share_0p0246_current,"Chick peas, dry",191,cropland_freed,ha,15.761387656374355
+USA,share_0p0246_current,"Cow peas, dry",195,cropland_freed,ha,1.0557501211046343
+USA,share_0p0246_current,"Lentils, dry",201,cropland_freed,ha,7.659804716020863
+USA,share_0p0246_current,Soya beans,236,cropland_freed,ha,119.52467029202072
+USA,share_0p0246_current,Cake of soya beans,238,cropland_freed,ha,1764.441082972591
+USA,share_0p0246_current,Sunflower seed,267,cropland_freed,ha,33.399886386499105
+USA,share_0p0246_current,Cake of sunflower seed,269,cropland_freed,ha,10.23565541899551
+USA,share_0p0246_current,Rape or colza seed,270,cropland_freed,ha,1.791664936793674
+USA,share_0p0246_current,Cake of rapeseed,272,cropland_freed,ha,57.14286614838366
+USA,share_0p0246_current,Cake of safflowerseed,282,cropland_freed,ha,6.78868061698219
+USA,share_0p0246_current,Mustard seed,292,cropland_freed,ha,0.06621602604555571
+USA,share_0p0246_current,Linseed,333,cropland_freed,ha,0.4278642526317959
+USA,share_0p0246_current,Cake of linseed,335,cropland_freed,ha,14.433408151811763
+USA,share_0p0246_current,Hempseed,336,cropland_freed,ha,0.5053586996228381
+USA,share_0p0246_current,Watermelons,567,cropland_freed,ha,0.7112918955892313
+USA,share_0p0246_current,Cantaloupes and other melons,568,cropland_freed,ha,0.1887752018875695
+USA,share_0p0246_current,Beans,2546,cropland_needed,ha,979.0691552762688
+USA,share_0p0246_current,Peas,2547,cropland_needed,ha,273.63456055479185
+USA,share_0p0246_current,Pulses; Other and products,2549,cropland_needed,ha,838.3534328864072
+USA,share_0p0246_current,Nuts and products,2551,cropland_needed,ha,2986.5811172756776
+USA,share_0p0246_current,Groundnuts,2552,cropland_needed,ha,894.6482620691127
+USA,share_0p0246_current,Soyabeans,2555,cropland_needed,ha,397.5656150328675
+USA,share_0p0246_current,Sunflower seed,2557,cropland_needed,ha,250.7173003102354
+USA,share_0p0246_current,Rape and Mustardseed,2558,cropland_needed,ha,43.381550377769564
+USA,share_0p0246_current,Oilcrops; Other,2570,cropland_needed,ha,10.20367495345789
+USA,share_0p0246_current,total,,feed_fall_fraction,fraction,0.0002126035757773825
+USA,share_0p0246_current,total,,ruminant_fall_fraction,fraction,0.0002306964011244659
+USA,share_0p0246_current,total,,cropland_freed_feed,ha,5166.132679110367
+USA,share_0p0246_current,total,,cropland_freed_hay,ha,4727.972557688797
+USA,share_0p0246_current,total,,cropland_freed,ha,9894.105236799163
+USA,share_0p0246_current,total,,cropland_needed,ha,6674.154668736588
+USA,share_0p0246_current,total,,cropland_left_over,ha,3219.9505680625753
+USA,share_0p0246_current,total,,grassland_freed,ha,61551.23936555052
+USA,share_0p0246_current,total,,land_freed_total,ha,64771.189933613095
+USA,share_0p0038_current,Bovine Meat,2731,production_change,t,-426.84000086560417
+USA,share_0p0038_current,Mutton & Goat Meat,2732,production_change,t,-2.7074575260792297
+USA,share_0p0038_current,Pigmeat,2733,production_change,t,-360.52055043709237
+USA,share_0p0038_current,Poultry Meat,2734,production_change,t,-690.8578750789113
+USA,share_0p0038_current,Meat; Other,2735,production_change,t,-10.584130688443198
+USA,share_0p0038_current,Offals; Edible,2736,production_change,t,-39.80767997567293
+USA,share_0p0038_current,Fats; Animals; Raw,2737,production_change,t,-244.75264808299264
+USA,share_0p0038_current,Butter; Ghee,2740,production_change,t,-34.51422126720173
+USA,share_0p0038_current,Cream,2743,production_change,t,-0.2592941176469394
+USA,share_0p0038_current,Eggs,2744,production_change,t,-207.85609999990425
+USA,share_0p0038_current,Milk - Excluding Butter,2848,production_change,t,-3745.1577646769756
+USA,share_0p0038_current,Bovine Meat,2731,imports_change,t,-58.63533246750544
+USA,share_0p0038_current,Mutton & Goat Meat,2732,imports_change,t,-5.703209140583562
+USA,share_0p0038_current,Pigmeat,2733,imports_change,t,-20.670116229398673
+USA,share_0p0038_current,Poultry Meat,2734,imports_change,t,-5.137458254101313
+USA,share_0p0038_current,Meat; Other,2735,imports_change,t,-0.4105359782184039
+USA,share_0p0038_current,Offals; Edible,2736,imports_change,t,-2.6636533576408294
+USA,share_0p0038_current,Fats; Animals; Raw,2737,imports_change,t,-27.27668524942058
+USA,share_0p0038_current,Butter; Ghee,2740,imports_change,t,-1.9784453994481246
+USA,share_0p0038_current,Cream,2743,imports_change,t,-0.10803921568622471
+USA,share_0p0038_current,Eggs,2744,imports_change,t,-0.6118999999997012
+USA,share_0p0038_current,Milk - Excluding Butter,2848,imports_change,t,-236.16556865452367
+USA,share_0p0038_current,Beans,2546,production_change,t,331.0107703389367
+USA,share_0p0038_current,Peas,2547,production_change,t,74.38051049495698
+USA,share_0p0038_current,Pulses; Other and products,2549,production_change,t,137.9323355932138
+USA,share_0p0038_current,Nuts and products,2551,production_change,t,1439.5681211864576
+USA,share_0p0038_current,Groundnuts,2552,production_change,t,615.1943177965004
+USA,share_0p0038_current,Soyabeans,2555,production_change,t,209.0805582679859
+USA,share_0p0038_current,Sunflower seed,2557,production_change,t,73.66230762712075
+USA,share_0p0038_current,Rape and Mustardseed,2558,production_change,t,11.673261864405504
+USA,share_0p0038_current,Sesame seed,2561,production_change,t,9.928981355933502
+USA,share_0p0038_current,Oilcrops; Other,2570,production_change,t,1.6101050847455554
+USA,share_0p0038_current,Wheat,15,feed_production_change,t,-67.64200155061386
+USA,share_0p0038_current,Bran of wheat,17,feed_production_change,t,-180.22557439753643
+USA,share_0p0038_current,Rice,27,feed_production_change,t,-4.777954368568059
+USA,share_0p0038_current,"Rice, broken",32,feed_production_change,t,-10.083468997852574
+USA,share_0p0038_current,Bran of rice,35,feed_production_change,t,-17.34675931492309
+USA,share_0p0038_current,Barley,44,feed_production_change,t,-31.460560523274356
+USA,share_0p0038_current,Maize (corn),56,feed_production_change,t,-4661.941142117619
+USA,share_0p0038_current,Germ of maize,57,feed_production_change,t,-0.007206973952453955
+USA,share_0p0038_current,Cake of maize,61,feed_production_change,t,-36.365925024551935
+USA,share_0p0038_current,Rye,71,feed_production_change,t,-2.4213872748542755
+USA,share_0p0038_current,Bran of rye,73,feed_production_change,t,-1.4750954632734965
+USA,share_0p0038_current,Oats,75,feed_production_change,t,-8.117739696601362
+USA,share_0p0038_current,Bran of oats,77,feed_production_change,t,-8.332660443838243
+USA,share_0p0038_current,Millet,79,feed_production_change,t,-8.492943168712635
+USA,share_0p0038_current,Sorghum,83,feed_production_change,t,-51.85594953183073
+USA,share_0p0038_current,Buckwheat,89,feed_production_change,t,-1.9906601043052212
+USA,share_0p0038_current,Bran of buckwheat,91,feed_production_change,t,-0.01447979576859387
+USA,share_0p0038_current,Cereal preparations,113,feed_production_change,t,-2.180697760221181
+USA,share_0p0038_current,Potatoes,116,feed_production_change,t,-3.317939982490928
+USA,share_0p0038_current,Sweet potatoes,122,feed_production_change,t,-1.4925018110634118
+USA,share_0p0038_current,Taro,136,feed_production_change,t,-0.02723020779775536
+USA,share_0p0038_current,Sugar cane,156,feed_production_change,t,-92.45133838080467
+USA,share_0p0038_current,Sugar beet,157,feed_production_change,t,-14.786794033566478
+USA,share_0p0038_current,Raw cane or beet sugar (centrifugal only),162,feed_production_change,t,-10.926489359109231
+USA,share_0p0038_current,Molasses,165,feed_production_change,t,-62.79746144277661
+USA,share_0p0038_current,"Beans, dry",176,feed_production_change,t,-0.010646145699820052
+USA,share_0p0038_current,"Peas, dry",187,feed_production_change,t,-3.5773221181283725
+USA,share_0p0038_current,"Chick peas, dry",191,feed_production_change,t,-2.915662550483711
+USA,share_0p0038_current,"Cow peas, dry",195,feed_production_change,t,-0.2998530116732116
+USA,share_0p0038_current,"Lentils, dry",201,feed_production_change,t,-1.1431155336989327
+USA,share_0p0038_current,Bran of pulses,213,feed_production_change,t,-0.9353804512801502
+USA,share_0p0038_current,Soya beans,236,feed_production_change,t,-62.85826501714805
+USA,share_0p0038_current,Cake of soya beans,238,feed_production_change,t,-1239.7859117029168
+USA,share_0p0038_current,Cake of groundnuts,245,feed_production_change,t,-4.486695128995241
+USA,share_0p0038_current,Sunflower seed,267,feed_production_change,t,-9.813095078272129
+USA,share_0p0038_current,Cake of sunflower seed,269,feed_production_change,t,-7.536083896986031
+USA,share_0p0038_current,Rape or colza seed,270,feed_production_change,t,-0.5052611775836675
+USA,share_0p0038_current,Cake of rapeseed,272,feed_production_change,t,-37.12173731433607
+USA,share_0p0038_current,Cake of safflowerseed,282,feed_production_change,t,-1.094561710099306
+USA,share_0p0038_current,Mustard seed,292,feed_production_change,t,-0.006562111170404678
+USA,share_0p0038_current,Cotton seed,329,feed_production_change,t,-81.48132679865442
+USA,share_0p0038_current,Cake of cottonseed,332,feed_production_change,t,-17.03925159967245
+USA,share_0p0038_current,Linseed,333,feed_production_change,t,-0.06089623299159603
+USA,share_0p0038_current,Cake of linseed,335,feed_production_change,t,-4.091692678163902
+USA,share_0p0038_current,Hempseed,336,feed_production_change,t,-0.04919612173799309
+USA,share_0p0038_current,Watermelons,567,feed_production_change,t,-4.320789117718394
+USA,share_0p0038_current,Cantaloupes and other melons,568,feed_production_change,t,-0.8678336460006698
+USA,share_0p0038_current,Cocoa husks and shells,663,feed_production_change,t,-2.381423451512714
+USA,share_0p0038_current,Gluten feed and meal,846,feed_production_change,t,-154.37366558913516
+USA,share_0p0038_current,"Edible offal of cattle, fresh, chilled or frozen",868,feed_production_change,t,-15.582890781763174
+USA,share_0p0038_current,Raw milk of cattle,882,feed_production_change,t,-16.36285822280311
+USA,share_0p0038_current,Ghee from cow milk,887,feed_production_change,t,-0.0014740289880553288
+USA,share_0p0038_current,Skim milk of cows,888,feed_production_change,t,-6.082348023667009
+USA,share_0p0038_current,"Whey, condensed",890,feed_production_change,t,-0.44357353638439384
+USA,share_0p0038_current,"Buttermilk, curdled and acidified milk",893,feed_production_change,t,-7.733064573393995
+USA,share_0p0038_current,Whole milk powder,897,feed_production_change,t,-0.6542401541859928
+USA,share_0p0038_current,Skim milk and whey powder,898,feed_production_change,t,-0.13519559085108784
+USA,share_0p0038_current,"Buttermilk, dry",899,feed_production_change,t,-0.021486673855132424
+USA,share_0p0038_current,"Whey, dry",900,feed_production_change,t,-2.1245198933566463
+USA,share_0p0038_current,"Whey, fresh",903,feed_production_change,t,-428.49765612605637
+USA,share_0p0038_current,"Edible offal of sheep, fresh, chilled or frozen",978,feed_production_change,t,-0.10195783510909313
+USA,share_0p0038_current,"Meat of goat, fresh or chilled",1017,feed_production_change,t,-0.01375729419526042
+USA,share_0p0038_current,Raw milk of goats,1020,feed_production_change,t,-0.8489820924950687
+USA,share_0p0038_current,"Edible offal of pigs, fresh, chilled or frozen",1036,feed_production_change,t,-9.104182132579147
+USA,share_0p0038_current,"Horse meat, fresh or chilled",1097,feed_production_change,t,-0.20588355518609863
+USA,share_0p0038_current,Tallow,1225,feed_production_change,t,-41.549332897874976
+USA,share_0p0038_current,Wheat,15,cropland_freed,ha,21.64120531239854
+USA,share_0p0038_current,Rice,27,cropland_freed,ha,0.5614315885230658
+USA,share_0p0038_current,Barley,44,cropland_freed,ha,8.504132766287059
+USA,share_0p0038_current,Maize (corn),56,cropland_freed,ha,422.2627778747273
+USA,share_0p0038_current,Rye,71,cropland_freed,ha,1.1359627077088703
+USA,share_0p0038_current,Oats,75,cropland_freed,ha,3.457572549830235
+USA,share_0p0038_current,Millet,79,cropland_freed,ha,5.9364437581895615
+USA,share_0p0038_current,Sorghum,83,cropland_freed,ha,14.88388314389756
+USA,share_0p0038_current,Buckwheat,89,cropland_freed,ha,1.8860223251074473
+USA,share_0p0038_current,Potatoes,116,cropland_freed,ha,0.06621028287179713
+USA,share_0p0038_current,Sweet potatoes,122,cropland_freed,ha,0.06796674452926756
+USA,share_0p0038_current,Taro,136,cropland_freed,ha,0.0024278892410099597
+USA,share_0p0038_current,Sugar cane,156,cropland_freed,ha,1.148161783589119
+USA,share_0p0038_current,Sugar beet,157,cropland_freed,ha,0.21264408629060108
+USA,share_0p0038_current,"Beans, dry",176,cropland_freed,ha,0.004864208012191058
+USA,share_0p0038_current,"Peas, dry",187,cropland_freed,ha,2.032910838118166
+USA,share_0p0038_current,"Chick peas, dry",191,cropland_freed,ha,2.4346858981380377
+USA,share_0p0038_current,"Cow peas, dry",195,cropland_freed,ha,0.16308335204048022
+USA,share_0p0038_current,"Lentils, dry",201,cropland_freed,ha,1.18322186670188
+USA,share_0p0038_current,Soya beans,236,cropland_freed,ha,18.463160451604686
+USA,share_0p0038_current,Cake of soya beans,238,cropland_freed,ha,272.5559396460506
+USA,share_0p0038_current,Sunflower seed,267,cropland_freed,ha,5.159332043440641
+USA,share_0p0038_current,Cake of sunflower seed,269,cropland_freed,ha,1.581117503746566
+USA,share_0p0038_current,Rape or colza seed,270,cropland_freed,ha,0.2767612503988989
+USA,share_0p0038_current,Cake of rapeseed,272,cropland_freed,ha,8.826946803404907
+USA,share_0p0038_current,Cake of safflowerseed,282,cropland_freed,ha,1.0486579814845842
+USA,share_0p0038_current,Mustard seed,292,cropland_freed,ha,0.010228491828170694
+USA,share_0p0038_current,Linseed,333,cropland_freed,ha,0.06609285203252424
+USA,share_0p0038_current,Cake of linseed,335,cropland_freed,ha,2.2295508527178916
+USA,share_0p0038_current,Hempseed,336,cropland_freed,ha,0.07806353896609451
+USA,share_0p0038_current,Watermelons,567,cropland_freed,ha,0.10987435785519789
+USA,share_0p0038_current,Cantaloupes and other melons,568,cropland_freed,ha,0.029160397039530196
+USA,share_0p0038_current,Beans,2546,cropland_needed,ha,151.238324798749
+USA,share_0p0038_current,Peas,2547,cropland_needed,ha,42.26875325643624
+USA,share_0p0038_current,Pulses; Other and products,2549,cropland_needed,ha,129.5017497954515
+USA,share_0p0038_current,Nuts and products,2551,cropland_needed,ha,461.34179860356113
+USA,share_0p0038_current,Groundnuts,2552,cropland_needed,ha,138.1976990187818
+USA,share_0p0038_current,Soyabeans,2555,cropland_needed,ha,61.41257467987385
+USA,share_0p0038_current,Sunflower seed,2557,cropland_needed,ha,38.72868866580922
+USA,share_0p0038_current,Rape and Mustardseed,2558,cropland_needed,ha,6.701215099004341
+USA,share_0p0038_current,Oilcrops; Other,2570,cropland_needed,ha,1.576177431834727
+USA,share_0p0038_current,total,,feed_fall_fraction,fraction,3.284120276234519e-05
+USA,share_0p0038_current,total,,ruminant_fall_fraction,fraction,3.563602944197882e-05
+USA,share_0p0038_current,total,,cropland_freed_feed,ha,798.0204951467724
+USA,share_0p0038_current,total,,cropland_freed_hay,ha,730.3372243581891
+USA,share_0p0038_current,total,,cropland_freed,ha,1528.3577195049616
+USA,share_0p0038_current,total,,cropland_needed,ha,1030.966981349502
+USA,share_0p0038_current,total,,cropland_left_over,ha,497.39073815545953
+USA,share_0p0038_current,total,,grassland_freed,ha,9507.915023943668
+USA,share_0p0038_current,total,,land_freed_total,ha,10005.305762099128
+USA,share_0p0195_current,Bovine Meat,2731,production_change,t,-2190.3631623370466
+USA,share_0p0195_current,Mutton & Goat Meat,2732,production_change,t,-13.89353204172486
+USA,share_0p0195_current,Pigmeat,2733,production_change,t,-1850.039666716991
+USA,share_0p0195_current,Poultry Meat,2734,production_change,t,-3545.191727379261
+USA,share_0p0195_current,Meat; Other,2735,production_change,t,-54.313302217020905
+USA,share_0p0195_current,Offals; Edible,2736,production_change,t,-204.27625250666316
+USA,share_0p0195_current,Fats; Animals; Raw,2737,production_change,t,-1255.9675362185374
+USA,share_0p0195_current,Butter; Ghee,2740,production_change,t,-177.11245123961967
+USA,share_0p0195_current,Cream,2743,production_change,t,-1.3305882352945015
+USA,share_0p0195_current,Eggs,2744,production_change,t,-1066.6299868418057
+USA,share_0p0195_current,Milk - Excluding Butter,2848,production_change,t,-19218.5727397932
+USA,share_0p0195_current,Bovine Meat,2731,imports_change,t,-300.89183766225307
+USA,share_0p0195_current,Mutton & Goat Meat,2732,imports_change,t,-29.266467958263014
+USA,share_0p0195_current,Pigmeat,2733,imports_change,t,-106.07033328245963
+USA,share_0p0195_current,Poultry Meat,2734,imports_change,t,-26.36327261973516
+USA,share_0p0195_current,Meat; Other,2735,imports_change,t,-2.1066977829632405
+USA,share_0p0195_current,Offals; Edible,2736,imports_change,t,-13.668747493151566
+USA,share_0p0195_current,Fats; Animals; Raw,2737,imports_change,t,-139.97246378027583
+USA,share_0p0195_current,Butter; Ghee,2740,imports_change,t,-10.15254876032773
+USA,share_0p0195_current,Cream,2743,imports_change,t,-0.5544117647060421
+USA,share_0p0195_current,Eggs,2744,imports_change,t,-3.1400131578937684
+USA,share_0p0195_current,Milk - Excluding Butter,2848,imports_change,t,-1211.902260201063
+USA,share_0p0195_current,Beans,2546,production_change,t,1698.6079004236963
+USA,share_0p0195_current,Peas,2547,production_change,t,381.6894617503858
+USA,share_0p0195_current,Pulses; Other and products,2549,production_change,t,707.8106694915332
+USA,share_0p0195_current,Nuts and products,2551,production_change,t,7387.25746398326
+USA,share_0p0195_current,Groundnuts,2552,production_change,t,3156.9182097457815
+USA,share_0p0195_current,Soyabeans,2555,production_change,t,1072.9133911120316
+USA,share_0p0195_current,Sunflower seed,2557,production_change,t,378.0039470338961
+USA,share_0p0195_current,Rape and Mustardseed,2558,production_change,t,59.90226483050719
+USA,share_0p0195_current,Sesame seed,2561,production_change,t,50.9513516949155
+USA,share_0p0195_current,Oilcrops; Other,2570,production_change,t,8.26238135593212
+USA,share_0p0195_current,Wheat,15,feed_production_change,t,-347.11027111506087
+USA,share_0p0195_current,Bran of wheat,17,feed_production_change,t,-924.841763355962
+USA,share_0p0195_current,Rice,27,feed_production_change,t,-24.518450049235685
+USA,share_0p0195_current,"Rice, broken",32,feed_production_change,t,-51.74411722583266
+USA,share_0p0195_current,Bran of rice,35,feed_production_change,t,-89.01626490554402
+USA,share_0p0195_current,Barley,44,feed_production_change,t,-161.44235005367668
+USA,share_0p0195_current,Maize (corn),56,feed_production_change,t,-23923.1190187662
+USA,share_0p0195_current,Germ of maize,57,feed_production_change,t,-0.036983155808652614
+USA,share_0p0195_current,Cake of maize,61,feed_production_change,t,-186.6146152576061
+USA,share_0p0195_current,Rye,71,feed_production_change,t,-12.425539963070452
+USA,share_0p0195_current,Bran of rye,73,feed_production_change,t,-7.569568824694441
+USA,share_0p0195_current,Oats,75,feed_production_change,t,-41.65682212730471
+USA,share_0p0195_current,Bran of oats,77,feed_production_change,t,-42.7597049091784
+USA,share_0p0195_current,Millet,79,feed_production_change,t,-43.58220836577083
+USA,share_0p0195_current,Sorghum,83,feed_production_change,t,-266.1028989133946
+USA,share_0p0195_current,Buckwheat,89,feed_production_change,t,-10.215229482620922
+USA,share_0p0195_current,Bran of buckwheat,91,feed_production_change,t,-0.07430421512832536
+USA,share_0p0195_current,Cereal preparations,113,feed_production_change,t,-11.190422716926697
+USA,share_0p0195_current,Potatoes,116,feed_production_change,t,-17.026270962785766
+USA,share_0p0195_current,Sweet potatoes,122,feed_production_change,t,-7.658890872563762
+USA,share_0p0195_current,Taro,136,feed_production_change,t,-0.1397339610674565
+USA,share_0p0195_current,Sugar cane,156,feed_production_change,t,-474.4213416910653
+USA,share_0p0195_current,Sugar beet,157,feed_production_change,t,-75.87960096173775
+USA,share_0p0195_current,Raw cane or beet sugar (centrifugal only),162,feed_production_change,t,-56.07014276386111
+USA,share_0p0195_current,Molasses,165,feed_production_change,t,-322.25013108799635
+USA,share_0p0195_current,"Beans, dry",176,feed_production_change,t,-0.05463153714382424
+USA,share_0p0195_current,"Peas, dry",187,feed_production_change,t,-18.3573108693466
+USA,share_0p0195_current,"Chick peas, dry",191,feed_production_change,t,-14.96195256169569
+USA,share_0p0195_current,"Cow peas, dry",195,feed_production_change,t,-1.5387194020075747
+USA,share_0p0195_current,"Lentils, dry",201,feed_production_change,t,-5.86598760714042
+USA,share_0p0195_current,Bran of pulses,213,feed_production_change,t,-4.799978631570142
+USA,share_0p0195_current,Soya beans,236,feed_production_change,t,-322.5621494301657
+USA,share_0p0195_current,Cake of soya beans,238,feed_production_change,t,-6362.059283739911
+USA,share_0p0195_current,Cake of groundnuts,245,feed_production_change,t,-23.02383026721698
+USA,share_0p0195_current,Sunflower seed,267,feed_production_change,t,-50.35667211219589
+USA,share_0p0195_current,Cake of sunflower seed,269,feed_production_change,t,-38.67200947138334
+USA,share_0p0195_current,Rape or colza seed,270,feed_production_change,t,-2.5927876218114383
+USA,share_0p0195_current,Cake of rapeseed,272,feed_production_change,t,-190.49312569202544
+USA,share_0p0195_current,Cake of safflowerseed,282,feed_production_change,t,-5.616829828142287
+USA,share_0p0195_current,Mustard seed,292,feed_production_change,t,-0.03367399153234646
+USA,share_0p0195_current,Cotton seed,329,feed_production_change,t,-418.1278612037042
+USA,share_0p0195_current,Cake of cottonseed,332,feed_production_change,t,-87.43826478781014
+USA,share_0p0195_current,Linseed,333,feed_production_change,t,-0.31249382719377833
+USA,share_0p0195_current,Cake of linseed,335,feed_production_change,t,-20.99684400637155
+USA,share_0p0195_current,Hempseed,336,feed_production_change,t,-0.2524537826029093
+USA,share_0p0195_current,Watermelons,567,feed_production_change,t,-22.172470472506674
+USA,share_0p0195_current,Cantaloupes and other melons,568,feed_production_change,t,-4.4533568676358986
+USA,share_0p0195_current,Cocoa husks and shells,663,feed_production_change,t,-12.220462448554505
+USA,share_0p0195_current,Gluten feed and meal,846,feed_production_change,t,-792.1806523654557
+USA,share_0p0195_current,"Edible offal of cattle, fresh, chilled or frozen",868,feed_production_change,t,-79.96483427485317
+USA,share_0p0195_current,Raw milk of cattle,882,feed_production_change,t,-83.9672987749273
+USA,share_0p0195_current,Ghee from cow milk,887,feed_production_change,t,-0.0075640961229170006
+USA,share_0p0195_current,Skim milk of cows,888,feed_production_change,t,-31.212049068823728
+USA,share_0p0195_current,"Whey, condensed",890,feed_production_change,t,-2.2762326209203665
+USA,share_0p0195_current,"Buttermilk, curdled and acidified milk",893,feed_production_change,t,-39.68283136347705
+USA,share_0p0195_current,Whole milk powder,897,feed_production_change,t,-3.3572850017445752
+USA,share_0p0195_current,Skim milk and whey powder,898,feed_production_change,t,-0.6937668477886143
+USA,share_0p0195_current,"Buttermilk, dry",899,feed_production_change,t,-0.11026056320399087
+USA,share_0p0195_current,"Whey, dry",900,feed_production_change,t,-10.902141558016526
+USA,share_0p0195_current,"Whey, fresh",903,feed_production_change,t,-2198.8695511736196
+USA,share_0p0195_current,"Edible offal of sheep, fresh, chilled or frozen",978,feed_production_change,t,-0.5232046801651867
+USA,share_0p0195_current,"Meat of goat, fresh or chilled",1017,feed_production_change,t,-0.07059664126516614
+USA,share_0p0195_current,Raw milk of goats,1020,feed_production_change,t,-4.3566186325413465
+USA,share_0p0195_current,"Edible offal of pigs, fresh, chilled or frozen",1036,feed_production_change,t,-46.718829364560136
+USA,share_0p0195_current,"Horse meat, fresh or chilled",1097,feed_production_change,t,-1.0565077174025574
+USA,share_0p0195_current,Tallow,1225,feed_production_change,t,-213.2136819759796
+USA,share_0p0195_current,Wheat,15,cropland_freed,ha,111.05355357680398
+USA,share_0p0195_current,Rice,27,cropland_freed,ha,2.8810305200531454
+USA,share_0p0195_current,Barley,44,cropland_freed,ha,43.63962866911328
+USA,share_0p0195_current,Maize (corn),56,cropland_freed,ha,2166.8747811996873
+USA,share_0p0195_current,Rye,71,cropland_freed,ha,5.82928231587562
+USA,share_0p0195_current,Oats,75,cropland_freed,ha,17.742806505711297
+USA,share_0p0195_current,Millet,79,cropland_freed,ha,30.46332981176825
+USA,share_0p0195_current,Sorghum,83,cropland_freed,ha,76.37782139633154
+USA,share_0p0195_current,Buckwheat,89,cropland_freed,ha,9.678272457790133
+USA,share_0p0195_current,Potatoes,116,cropland_freed,ha,0.3397632936842894
+USA,share_0p0195_current,Sweet potatoes,122,cropland_freed,ha,0.3487767153476263
+USA,share_0p0195_current,Taro,136,cropland_freed,ha,0.01245890531571147
+USA,share_0p0195_current,Sugar cane,156,cropland_freed,ha,5.891882836840066
+USA,share_0p0195_current,Sugar beet,157,cropland_freed,ha,1.0911999164914585
+USA,share_0p0195_current,"Beans, dry",176,cropland_freed,ha,0.02496106743098537
+USA,share_0p0195_current,"Peas, dry",187,cropland_freed,ha,10.432042458766338
+USA,share_0p0195_current,"Chick peas, dry",191,cropland_freed,ha,12.493782898342404
+USA,share_0p0195_current,"Cow peas, dry",195,cropland_freed,ha,0.8368750959973669
+USA,share_0p0195_current,"Lentils, dry",201,cropland_freed,ha,6.071796421234533
+USA,share_0p0195_current,Soya beans,236,cropland_freed,ha,94.74516547535859
+USA,share_0p0195_current,Cake of soya beans,238,cropland_freed,ha,1398.642321868168
+USA,share_0p0195_current,Sunflower seed,267,cropland_freed,ha,26.47551969660853
+USA,share_0p0195_current,Cake of sunflower seed,269,cropland_freed,ha,8.113629295543195
+USA,share_0p0195_current,Rape or colza seed,270,cropland_freed,ha,1.4202222059946306
+USA,share_0p0195_current,Cake of rapeseed,272,cropland_freed,ha,45.29617438590256
+USA,share_0p0195_current,Cake of safflowerseed,282,cropland_freed,ha,5.381271220777221
+USA,share_0p0195_current,Mustard seed,292,cropland_freed,ha,0.05248831332878105
+USA,share_0p0195_current,Linseed,333,cropland_freed,ha,0.3391606880617047
+USA,share_0p0195_current,Cake of linseed,335,cropland_freed,ha,11.441116217896708
+USA,share_0p0195_current,Hempseed,336,cropland_freed,ha,0.40058921311556434
+USA,share_0p0195_current,Watermelons,567,cropland_freed,ha,0.5638289416254693
+USA,share_0p0195_current,Cantaloupes and other melons,568,cropland_freed,ha,0.14963887954498722
+USA,share_0p0195_current,Beans,2546,cropland_needed,ha,776.0914035726216
+USA,share_0p0195_current,Peas,2547,cropland_needed,ha,216.90544434220942
+USA,share_0p0195_current,Pulses; Other and products,2549,cropland_needed,ha,664.5484528977505
+USA,share_0p0195_current,Nuts and products,2551,cropland_needed,ha,2367.4118612551556
+USA,share_0p0195_current,Groundnuts,2552,cropland_needed,ha,709.1724028596689
+USA,share_0p0195_current,Soyabeans,2555,cropland_needed,ha,315.1434753309312
+USA,share_0p0195_current,Sunflower seed,2557,cropland_needed,ha,198.73932341664573
+USA,share_0p0195_current,Rape and Mustardseed,2558,cropland_needed,ha,34.38781432384109
+USA,share_0p0195_current,Oilcrops; Other,2570,cropland_needed,ha,8.088278926521271
+USA,share_0p0195_current,total,,feed_fall_fraction,fraction,0.00016852722470154157
+USA,share_0p0195_current,total,,ruminant_fall_fraction,fraction,0.0001828690984522926
+USA,share_0p0195_current,total,,cropland_freed_feed,ha,4095.105172464511
+USA,share_0p0195_current,total,,cropland_freed_hay,ha,3747.7831249966443
+USA,share_0p0195_current,total,,cropland_freed,ha,7842.888297461155
+USA,share_0p0195_current,total,,cropland_needed,ha,5290.488456925345
+USA,share_0p0195_current,total,,cropland_left_over,ha,2552.3998405358097
+USA,share_0p0195_current,total,,grassland_freed,ha,48790.616570246006
+USA,share_0p0195_current,total,,land_freed_total,ha,51343.01641078181
+USA,share_0p0479_current,Bovine Meat,2731,production_change,t,-5380.430537229518
+USA,share_0p0479_current,Mutton & Goat Meat,2732,production_change,t,-34.12821460506758
+USA,share_0p0479_current,Pigmeat,2733,production_change,t,-4544.456412090774
+USA,share_0p0479_current,Poultry Meat,2734,production_change,t,-8708.445320079807
+USA,share_0p0479_current,Meat; Other,2735,production_change,t,-133.41575262543955
+USA,share_0p0479_current,Offals; Edible,2736,production_change,t,-501.7862817988529
+USA,share_0p0479_current,Fats; Animals; Raw,2737,production_change,t,-3085.1715376874895
+USA,share_0p0479_current,Butter; Ghee,2740,production_change,t,-435.06084176309196
+USA,share_0p0479_current,Cream,2743,production_change,t,-3.2684705882345853
+USA,share_0p0479_current,Eggs,2744,production_change,t,-2620.0808394731166
+USA,share_0p0479_current,Milk - Excluding Butter,2848,production_change,t,-47208.699191608546
+USA,share_0p0479_current,Bovine Meat,2731,imports_change,t,-739.1137961039071
+USA,share_0p0479_current,Mutton & Goat Meat,2732,imports_change,t,-71.89045206160068
+USA,share_0p0479_current,Pigmeat,2733,imports_change,t,-260.55225457596515
+USA,share_0p0479_current,Poultry Meat,2734,imports_change,t,-64.75901325569131
+USA,share_0p0479_current,Meat; Other,2735,imports_change,t,-5.174914041229184
+USA,share_0p0479_current,Offals; Edible,2736,imports_change,t,-33.576051534488535
+USA,share_0p0479_current,Fats; Animals; Raw,2737,imports_change,t,-343.8297956451005
+USA,share_0p0479_current,Butter; Ghee,2740,imports_change,t,-24.938824903581644
+USA,share_0p0479_current,Cream,2743,imports_change,t,-1.3618627450977436
+USA,share_0p0479_current,Eggs,2744,imports_change,t,-7.7131605263139065
+USA,share_0p0479_current,Milk - Excluding Butter,2848,imports_change,t,-2976.9291417255436
+USA,share_0p0479_current,Beans,2546,production_change,t,4172.477868220303
+USA,share_0p0479_current,Peas,2547,production_change,t,937.5859086073469
+USA,share_0p0479_current,Pulses; Other and products,2549,production_change,t,1738.6733881356195
+USA,share_0p0479_current,Nuts and products,2551,production_change,t,18146.13500127103
+USA,share_0p0479_current,Groundnuts,2552,production_change,t,7754.6862690676935
+USA,share_0p0479_current,Soyabeans,2555,production_change,t,2635.515458167505
+USA,share_0p0479_current,Sunflower seed,2557,production_change,t,928.5327724576346
+USA,share_0p0479_current,Rape and Mustardseed,2558,production_change,t,147.14453771186527
+USA,share_0p0479_current,Sesame seed,2561,production_change,t,125.15742288135516
+USA,share_0p0479_current,Oilcrops; Other,2570,production_change,t,20.295798305084645
+USA,share_0p0479_current,Wheat,15,feed_production_change,t,-852.6452300726894
+USA,share_0p0479_current,Bran of wheat,17,feed_production_change,t,-2271.790793064956
+USA,share_0p0479_current,Rice,27,feed_production_change,t,-60.227372172246916
+USA,share_0p0479_current,"Rice, broken",32,feed_production_change,t,-127.10478026247603
+USA,share_0p0479_current,Bran of rice,35,feed_production_change,t,-218.66046610138991
+USA,share_0p0479_current,Barley,44,feed_production_change,t,-396.56864449097
+USA,share_0p0479_current,Maize (corn),56,feed_production_change,t,-58764.99492304186
+USA,share_0p0479_current,Germ of maize,57,feed_production_change,t,-0.09084580324282576
+USA,share_0p0479_current,Cake of maize,61,feed_production_change,t,-458.4020549150036
+USA,share_0p0479_current,Rye,71,feed_production_change,t,-30.522223806732836
+USA,share_0p0479_current,Bran of rye,73,feed_production_change,t,-18.593966497589495
+USA,share_0p0479_current,Oats,75,feed_production_change,t,-102.32624512300607
+USA,share_0p0479_current,Bran of oats,77,feed_production_change,t,-105.03537770001988
+USA,share_0p0479_current,Millet,79,feed_production_change,t,-107.05578362672715
+USA,share_0p0479_current,Sorghum,83,feed_production_change,t,-653.657890151601
+USA,share_0p0479_current,Buckwheat,89,feed_production_change,t,-25.09279447270356
+USA,share_0p0479_current,Bran of buckwheat,91,feed_production_change,t,-0.1825216361357987
+USA,share_0p0479_current,Cereal preparations,113,feed_production_change,t,-27.48826913543503
+USA,share_0p0479_current,Potatoes,116,feed_production_change,t,-41.82350662142225
+USA,share_0p0479_current,Sweet potatoes,122,feed_production_change,t,-18.813378092099338
+USA,share_0p0479_current,Taro,136,feed_production_change,t,-0.343243935135056
+USA,share_0p0479_current,Sugar cane,156,feed_production_change,t,-1165.37344959027
+USA,share_0p0479_current,Sugar beet,157,feed_production_change,t,-186.3914300547977
+USA,share_0p0479_current,Raw cane or beet sugar (centrifugal only),162,feed_production_change,t,-137.73127376358565
+USA,share_0p0479_current,Molasses,165,feed_production_change,t,-791.5785271343908
+USA,share_0p0479_current,"Beans, dry",176,feed_production_change,t,-0.13419746816359637
+USA,share_0p0479_current,"Peas, dry",187,feed_production_change,t,-45.0930866995908
+USA,share_0p0479_current,"Chick peas, dry",191,feed_production_change,t,-36.75269372848632
+USA,share_0p0479_current,"Cow peas, dry",195,feed_production_change,t,-3.7797261208302326
+USA,share_0p0479_current,"Lentils, dry",201,feed_production_change,t,-14.40927212216041
+USA,share_0p0479_current,Bran of pulses,213,feed_production_change,t,-11.790716741143235
+USA,share_0p0479_current,Soya beans,236,feed_production_change,t,-792.3449721902839
+USA,share_0p0479_current,Cake of soya beans,238,feed_production_change,t,-15627.827676474468
+USA,share_0p0479_current,Cake of groundnuts,245,feed_production_change,t,-56.555972810261174
+USA,share_0p0479_current,Sunflower seed,267,feed_production_change,t,-123.69664585513112
+USA,share_0p0479_current,Cake of sunflower seed,269,feed_production_change,t,-94.99432070153503
+USA,share_0p0479_current,Rape or colza seed,270,feed_production_change,t,-6.368950106913482
+USA,share_0p0479_current,Cake of rapeseed,272,feed_production_change,t,-467.929267725709
+USA,share_0p0479_current,Cake of safflowerseed,282,feed_production_change,t,-13.79723839836477
+USA,share_0p0479_current,Mustard seed,292,feed_production_change,t,-0.08271713817435794
+USA,share_0p0479_current,Cotton seed,329,feed_production_change,t,-1027.0935667520353
+USA,share_0p0479_current,Cake of cottonseed,332,feed_production_change,t,-214.78425042757044
+USA,share_0p0479_current,Linseed,333,feed_production_change,t,-0.7676130421839695
+USA,share_0p0479_current,Cake of linseed,335,feed_production_change,t,-51.576862969515986
+USA,share_0p0479_current,Hempseed,336,feed_production_change,t,-0.6201300608555762
+USA,share_0p0479_current,Watermelons,567,feed_production_change,t,-54.464683878638695
+USA,share_0p0479_current,Cantaloupes and other melons,568,feed_production_change,t,-10.939271485119836
+USA,share_0p0479_current,Cocoa husks and shells,663,feed_production_change,t,-30.01846929671656
+USA,share_0p0479_current,Gluten feed and meal,846,feed_production_change,t,-1945.920679400978
+USA,share_0p0479_current,"Edible offal of cattle, fresh, chilled or frozen",868,feed_production_change,t,-196.42643906496693
+USA,share_0p0479_current,Raw milk of cattle,882,feed_production_change,t,-206.25813391387055
+USA,share_0p0479_current,Ghee from cow milk,887,feed_production_change,t,-0.01858052329681311
+USA,share_0p0479_current,Skim milk of cows,888,feed_production_change,t,-76.66959745626657
+USA,share_0p0479_current,"Whey, condensed",890,feed_production_change,t,-5.591361156006413
+USA,share_0p0479_current,"Buttermilk, curdled and acidified milk",893,feed_production_change,t,-97.47731396467893
+USA,share_0p0479_current,Whole milk powder,897,feed_production_change,t,-8.246869311980689
+USA,share_0p0479_current,Skim milk and whey powder,898,feed_production_change,t,-1.704176000465983
+USA,share_0p0479_current,"Buttermilk, dry",899,feed_production_change,t,-0.2708451783319526
+USA,share_0p0479_current,"Whey, dry",900,feed_production_change,t,-26.780132339957994
+USA,share_0p0479_current,"Whey, fresh",903,feed_production_change,t,-5401.325718013053
+USA,share_0p0479_current,"Edible offal of sheep, fresh, chilled or frozen",978,feed_production_change,t,-1.2852053425600782
+USA,share_0p0479_current,"Meat of goat, fresh or chilled",1017,feed_production_change,t,-0.17341431367193247
+USA,share_0p0479_current,Raw milk of goats,1020,feed_production_change,t,-10.701642692246468
+USA,share_0p0479_current,"Edible offal of pigs, fresh, chilled or frozen",1036,feed_production_change,t,-114.76061161862776
+USA,share_0p0479_current,"Horse meat, fresh or chilled",1097,feed_production_change,t,-2.5952163930051713
+USA,share_0p0479_current,Tallow,1225,feed_production_change,t,-523.7402752129806
+USA,share_0p0479_current,Wheat,15,cropland_freed,ha,272.79308801696607
+USA,share_0p0479_current,Rice,27,cropland_freed,ha,7.076992918492086
+USA,share_0p0479_current,Barley,44,cropland_freed,ha,107.19683144878377
+USA,share_0p0479_current,Maize (corn),56,cropland_freed,ha,5322.733436897571
+USA,share_0p0479_current,Rye,71,cropland_freed,ha,14.319108868232993
+USA,share_0p0479_current,Oats,75,cropland_freed,ha,43.58361187814764
+USA,share_0p0479_current,Millet,79,cropland_freed,ha,74.83043579406298
+USA,share_0p0479_current,Sorghum,83,cropland_freed,ha,187.61526384028753
+USA,share_0p0479_current,Buckwheat,89,cropland_freed,ha,23.773807729657197
+USA,share_0p0479_current,Potatoes,116,cropland_freed,ha,0.8345980393581212
+USA,share_0p0479_current,Sweet potatoes,122,cropland_freed,ha,0.8567387007773
+USA,share_0p0479_current,Taro,136,cropland_freed,ha,0.030604182801169014
+USA,share_0p0479_current,Sugar cane,156,cropland_freed,ha,14.47288142998674
+USA,share_0p0479_current,Sugar beet,157,cropland_freed,ha,2.6804346666646053
+USA,share_0p0479_current,"Beans, dry",176,cropland_freed,ha,0.061314622048442693
+USA,share_0p0479_current,"Peas, dry",187,cropland_freed,ha,25.625376091030187
+USA,share_0p0479_current,"Chick peas, dry",191,cropland_freed,ha,30.689856452862465
+USA,share_0p0479_current,"Cow peas, dry",195,cropland_freed,ha,2.0557085691429946
+USA,share_0p0479_current,"Lentils, dry",201,cropland_freed,ha,14.914823003961002
+USA,share_0p0479_current,Soya beans,236,cropland_freed,ha,232.73299621904212
+USA,share_0p0479_current,Cake of soya beans,238,cropland_freed,ha,3435.639344487667
+USA,share_0p0479_current,Sunflower seed,267,cropland_freed,ha,65.03473812656452
+USA,share_0p0479_current,Cake of sunflower seed,269,cropland_freed,ha,19.930402218290247
+USA,share_0p0479_current,Rape or colza seed,270,cropland_freed,ha,3.4886483931880745
+USA,share_0p0479_current,Cake of rapeseed,272,cropland_freed,ha,111.26598733771893
+USA,share_0p0479_current,Cake of safflowerseed,282,cropland_freed,ha,13.218609819247296
+USA,share_0p0479_current,Mustard seed,292,cropland_freed,ha,0.12893283120253965
+USA,share_0p0479_current,Linseed,333,cropland_freed,ha,0.8331177927262329
+USA,share_0p0479_current,Cake of linseed,335,cropland_freed,ha,28.10407522243338
+USA,share_0p0479_current,Hempseed,336,cropland_freed,ha,0.9840114517047427
+USA,share_0p0479_current,Watermelons,567,cropland_freed,ha,1.3849951950702444
+USA,share_0p0479_current,Cantaloupes and other melons,568,cropland_freed,ha,0.36757447847217867
+USA,share_0p0479_current,Beans,2546,cropland_needed,ha,1906.3988836476394
+USA,share_0p0479_current,Peas,2547,cropland_needed,ha,532.808758153421
+USA,share_0p0479_current,Pulses; Other and products,2549,cropland_needed,ha,1632.4036355796093
+USA,share_0p0479_current,Nuts and products,2551,cropland_needed,ha,5815.334777134245
+USA,share_0p0479_current,Groundnuts,2552,cropland_needed,ha,1742.0183639475633
+USA,share_0p0479_current,Soyabeans,2555,cropland_needed,ha,774.1216650436726
+USA,share_0p0479_current,Sunflower seed,2557,cropland_needed,ha,488.1853123926904
+USA,share_0p0479_current,Rape and Mustardseed,2558,cropland_needed,ha,84.47057980061709
+USA,share_0p0479_current,Oilcrops; Other,2570,cropland_needed,ha,19.868131311813887
+USA,share_0p0479_current,total,,feed_fall_fraction,fraction,0.00041397200324137264
+USA,share_0p0479_current,total,,ruminant_fall_fraction,fraction,0.00044920152901884147
+USA,share_0p0479_current,total,,cropland_freed_feed,ha,10059.258346724162
+USA,share_0p0479_current,total,,cropland_freed_hay,ha,9206.092907045764
+USA,share_0p0479_current,total,,cropland_freed,ha,19265.351253769928
+USA,share_0p0479_current,total,,cropland_needed,ha,12995.61010701127
+USA,share_0p0479_current,total,,cropland_left_over,ha,6269.741146758657
+USA,share_0p0479_current,total,,grassland_freed,ha,119849.77095976798
+USA,share_0p0479_current,total,,land_freed_total,ha,126119.51210652664

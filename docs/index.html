@@ -43,6 +43,7 @@
       <div class="control" id="presets-control" hidden>
         <div class="label" id="presets-label">Scenario</div>
         <div class="buttons" id="presets" role="group" aria-labelledby="presets-label"></div>
+        <p class="note" id="preset-note"></p>
       </div>
       <div class="control">
         <label class="label" for="share">Animal protein replaced</label>
@@ -68,6 +69,13 @@
           <div class="buttons" id="exports" role="group" aria-labelledby="exports-label">
             <button class="button" data-value="false" aria-pressed="true">Keep exports</button>
             <button class="button" data-value="true" aria-pressed="false">Stop exports</button>
+          </div>
+        </div>
+        <div class="control">
+          <div class="label" id="animals-label">Animal lives spared</div>
+          <div class="buttons" id="animals-toggle" role="group" aria-labelledby="animals-label">
+            <button class="button" data-value="false" aria-pressed="true">Hide</button>
+            <button class="button" data-value="true" aria-pressed="false">Show</button>
           </div>
         </div>
       </div>
@@ -119,6 +127,21 @@
       <p class="note" id="feed-note"></p>
       <div class="sources"><span class="label">Sources</span><ul>
         <li>FAOSTAT Food Balances and supply-utilization accounts (FAO, CC BY 4.0)</li>
+      </ul></div>
+    </section>
+
+    <section class="card" id="panel-animals" hidden>
+      <div class="label">Animals</div>
+      <h2 id="animals-title">Farm animals spared each year</h2>
+      <div class="legend"><span class="swatch" style="background:#329190"></span>In the country<span class="swatch" style="background:#A9D3D2"></span>Abroad, behind imports that fall</div>
+      <div class="chart" id="animals-chart" data-title="animals-title" data-legend="animals"></div>
+      <div class="downloads">
+        <button class="button export" data-chart="animals-chart" data-format="png" type="button">Download PNG</button>
+        <button class="button export" data-chart="animals-chart" data-format="csv" type="button">Download CSV</button>
+      </div>
+      <p class="note">Fewer animals slaughtered (cattle, pigs, poultry, sheep and goats) and fewer kept (laying hens, dairy cows and goats) per year, from the fall in production and imports. Animals per tonne of product come from the country's own slaughter and herd counts; animals abroad use the same rates. Fish are not counted for now.</p>
+      <div class="sources"><span class="label">Sources</span><ul>
+        <li>FAOSTAT Crops and livestock products: animals slaughtered, laying hens and milk animals; Food Balances (FAO, CC BY 4.0)</li>
       </ul></div>
     </section>
 

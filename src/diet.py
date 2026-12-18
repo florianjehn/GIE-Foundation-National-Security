@@ -29,7 +29,7 @@ from src.config import (
     print_assumptions,
 )
 from src.plot_style import TEAL, TERRACOTTA, save_figure, use_style
-from src.scenarios import CURRENT_MIX, load_scenarios, model_runs
+from src.scenarios import CURRENT_MIX, load_scenarios, model_runs, resolve_levers
 from src.trade_network import country_name, load_production
 
 ANIMAL = ["land_animal"]
@@ -45,6 +45,8 @@ PROTEIN_CONTENT = "protein_content_{group}"
 CAPPED_GROUPS = "capped_substitute_groups"
 PEAK_AREA = "historic_peak_area_{group}_{iso3}"
 CAP_TOLERANCE = 1e-12
+ID_DECIMALS = 4
+SCENARIO_PATTERN = r"share_(\d+(?:p\d+)?)_(.+?)(_land_only)?(_no_exports)?$"
 
 
 def load_baseline(iso3):
@@ -319,9 +321,40 @@ def scenario_items(items, share, include_aquatic, shares, density, persons, caps
     return result
 
 
+def share_key(share):
+    """
+    Writes a share as the percent part of a scenario id: three digits for
+    whole percents ("005"), otherwise four decimals with "p" for the point
+    ("0p0350"), for policy levers far below 1 %.
+
+    Arguments:
+        share (float): fraction replaced
+
+    Returns:
+        str: the key.
+    """
+    percent = round(100 * share, ID_DECIMALS)
+    if percent == round(percent):
+        return f"{round(percent):03d}"
+    return f"{percent:.{ID_DECIMALS}f}".replace(".", "p")
+
+
+def key_percent(key):
+    """
+    Reads the percent back from the share part of a scenario id.
+
+    Arguments:
+        key (str): e.g. "005" or "0p0246"
+
+    Returns:
+        float: percent replaced.
+    """
+    return float(key.replace("p", "."))
+
+
 def scenario_id(share, mix, include_aquatic):
     """
-    Names a sweep scenario, e.g. "share_050_current".
+    Names a diet scenario, e.g. "share_050_current".
 
     Arguments:
         share (float): fraction replaced
@@ -332,7 +365,40 @@ def scenario_id(share, mix, include_aquatic):
         str: the scenario id.
     """
     land_only = "" if include_aquatic else "_land_only"
-    return f"share_{round(100 * share):03d}_{mix}{land_only}"
+    return f"share_{share_key(share)}_{mix}{land_only}"
+
+
+def animal_protein_per_year(baseline, include_aquatic):
+    """
+    The country's yearly supply of the animal protein a scenario replaces.
+
+    Arguments:
+        baseline (pandas.DataFrame): output of load_baseline
+        include_aquatic (bool): whether fish and seafood count
+
+    Returns:
+        float: g per year.
+    """
+    rows = baseline[
+        (baseline["variable"] == "protein_per_capita_day")
+        & baseline["category"].isin(replaced_categories(include_aquatic))
+    ]
+    return rows["value"].sum() * population(baseline) * DAYS
+
+
+def country_tables(baseline):
+    """
+    Loads the scenario tables with every policy lever turned into its
+    national-equivalent share.
+
+    Arguments:
+        baseline (pandas.DataFrame): output of load_baseline
+
+    Returns:
+        dict[str, pandas.DataFrame]: output of load_scenarios, levers resolved.
+    """
+    supply = {flag: animal_protein_per_year(baseline, flag) for flag in (True, False)}
+    return resolve_levers(load_scenarios(), supply)
 
 
 def to_long(result, iso3, scenario):
@@ -537,8 +603,9 @@ def plot_sweep(diets, items, iso3):
         list[pathlib.Path]: the PNG and SVG written to results/figures/checks/.
     """
     kcal = totals(diets, "kcal_per_capita_day").reset_index()
-    parts = kcal["scenario"].str.extract(r"share_(\d+)_(.+)")
-    kcal = kcal.assign(share=parts[0].astype(int), mix=parts[1])
+    parts = kcal["scenario"].str.extract(SCENARIO_PATTERN)
+    kcal = kcal.assign(share=parts[0].map(key_percent), mix=parts[1])
+    kcal = kcal[parts[2].isna().values].sort_values("share")
     use_style()
     fig, ax = plt.subplots(figsize=(7, 4.5))
     labels = {"current": "Current plant protein foods", "eat_lancet": "EAT-Lancet mix"}
@@ -565,6 +632,24 @@ def plot_sweep(diets, items, iso3):
     return save_figure(fig, f"diet_kcal_{iso3}", FIGURES / "checks")
 
 
+def print_levers(tables, iso3):
+    """
+    Prints the national-equivalent share of each of the country's policy
+    levers.
+
+    Arguments:
+        tables (dict[str, pandas.DataFrame]): output of country_tables
+        iso3 (str): the country
+
+    Returns:
+        None
+    """
+    named = tables["scenarios"]
+    levers = named[(named["country"] == iso3) & (named["type"] == "policy_lever")]
+    for row in levers.itertuples():
+        print(f"Policy lever {row.id}: {100 * row.share:.4f} % of animal protein")
+
+
 def main(iso3="USA"):
     """
     Writes the diet of every sweep scenario and prints its checks.
@@ -582,7 +667,9 @@ def main(iso3="USA"):
     print(
         "Extra food allowed by peak area (Mt/yr):", (food_caps / 1e6).round(2).to_dict()
     )
-    diets = sweep_diets(iso3, baseline, load_scenarios(), parameters, food_caps)
+    tables = country_tables(baseline)
+    print_levers(tables, iso3)
+    diets = sweep_diets(iso3, baseline, tables, parameters, food_caps)
     path = DATA_PROCESSED / f"diet_{iso3}.csv"
     diets.to_csv(path, index=False)
     print(f"Wrote {len(diets)} rows to {path}")

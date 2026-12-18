@@ -32,8 +32,10 @@ get end-to-end numbers early, then refine.
    4–6). Where the two disagree, this file wins.
 3. `context/style_guide.md`: GIE Foundation style. Sections 8 (charts), 9 (web) and
    10 (writing) are binding. Section 12 is replaced by section 4 of this file.
-4. `context/GIE Foundation - Food Security is National Security - Strategy (December 2026).pdf`:
-   the policy mechanisms and the numbers the program already uses.
+4. The GIE Foundation strategy (December 2026) is an internal document and is
+   not kept in the repo (Florian, 2026-12-18). The figures the model takes
+   from it are in `config/scenarios/policy_levers.csv` and in
+   `context/model_assumptions.md` (D14, S4).
 5. pytradeshifts: https://github.com/allfed/pytradeshifts (its `CLAUDE.md`,
    `src/model.py`, `src/preprocessing.py`, `src/utils.py`).
 6. `context/model_assumptions.md`: every significant assumption the model makes,
@@ -91,7 +93,7 @@ get end-to-end numbers early, then refine.
 | Substitutes | **Two mixes**, replacing on a protein basis, **grown domestically**: (1) the protein-rich plant foods the country already eats (FAOSTAT pulses, soy foods, groundnuts, tree nuts and seeds; not cereals) in their **current proportions**, with soy protein FAOSTAT misses added from `parameters.yaml`; (2) the **EAT-Lancet** proportions of these foods. Both run the full share sweep (Florian, 2026-12-17). No other mixes |
 | Livestock | Production **falls with domestic demand** |
 | Freed land | Grows the substitutes. Anything left over leaves production |
-| Inputs | Fertilizer (N, P, K, plus natural gas for N), pesticides, energy (diesel, power). **No feed additives** |
+| Inputs | Fertilizer (N, P, K, plus natural gas for N), pesticides, energy (diesel, power), and **feed additives**: lysine and methionine, plus vitamins only where good global data on their feed share exists; use = net imports (Florian, 2026-12-18, reversing the earlier exclusion). No veterinary drugs |
 | Dependency | Import dependency ratio, supplier concentration (HHI), import share weighted by geopolitical risk |
 | Trade data | **Exporter-reported** FAOSTAT bilateral trade, re-export corrected (Croft et al. 2018). Dependency headline uses imports **consumed in the country** by producing country; gross imports reported beside it. Base years 2021–2023 |
 | Geopolitical risk | **WGI Political Stability** (main) combined with **UN General Assembly voting distance** to the home country. IFPRI export restriction tracker for validation only |
@@ -104,10 +106,15 @@ get end-to-end numbers early, then refine.
 
 ### Things to avoid
 
+- Don't keep GIE Foundation internal documents in `context/` (Florian,
+  2026-12-18). Extract the figures the model needs into the config or the
+  assumptions register, with the document as source, then remove the file.
+
 - No full economic equilibrium model. Prices only enter through the
   parameterized elasticities in `shocks.py`.
 - No sub-national modelling yet.
-- No feed additives (lysine, amino acids, veterinary drugs).
+- No veterinary drugs. Feed additives are limited to lysine, methionine and,
+  with good feed-share data, vitamins.
 - Don't use the Caldara & Iacoviello GPR index in the risk weighting. It is only
   a candidate for a context figure in section I.
 - Don't hide assumptions in code. If it's a number, it goes in
@@ -255,7 +262,7 @@ data/
   raw/              # downloads, gitignored, with README.md (URL + date)
   processed/        # tidy CSVs written by the modules
   border.geojson    # Winkel Tripel map border
-context/            # outline, build spec, style guide, strategy PDF, assumptions register
+context/            # outline, build spec, style guide, assumptions register
 notebooks/          # final visualizations and explanations only
   templates/        # the scenario notebook template
   scenarios/        # generated: one notebook per named scenario
@@ -266,7 +273,7 @@ src/
   download.py  trade_network.py  baseline.py  diet.py  production.py
   inputs.py  trade.py  dependency.py  shocks.py  buffer.py  impacts.py
   grid.py  figures.py  notebooks.py  config.py  scenarios.py  plot_style.py
-  commodity_tree.py
+  commodity_tree.py  animals.py
   run_all.py
 style/
   gie.mplstyle      # GIE chart style (see section 7)
@@ -421,6 +428,11 @@ variant outputs (keep the combined index).
    GitHub shows them (default: yes, if their size stays small).
 
 ### Ideas for later
+
+- **Affordability** (Florian, 2026-12-18): what price shocks do to
+  families' food budgets, raised by Tilt and the Protein Project. Likely
+  fits the gas and Brazil soy shocks (`shocks.py`) and the money section
+  (`impacts.py`). Scope to decide with Florian.
 
 - **Figure: global decrease in imports** (Florian, 2026-12-15): a final figure
   showing how much imports from all countries decrease globally. To confirm

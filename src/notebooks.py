@@ -16,7 +16,7 @@ from IPython.display import Markdown
 from matplotlib import pyplot as plt
 
 from src.config import DATA_PROCESSED, REPO_ROOT
-from src.diet import scenario_id, totals
+from src.diet import ID_DECIMALS, country_tables, load_baseline, scenario_id, totals
 from src.grid import animal_groups, animal_production
 from src.plot_style import (
     CHARCOAL,
@@ -28,11 +28,12 @@ from src.plot_style import (
     use_style,
 )
 from src.production import production_id, totals_table
-from src.scenarios import CURRENT_MIX, load_scenarios, named_scenarios
+from src.scenarios import CURRENT_MIX, named_scenarios
 from src.trade_network import country_name
 
 TEMPLATE = REPO_ROOT / "notebooks" / "templates" / "Scenario Template.ipynb"
 OUTPUT = REPO_ROOT / "notebooks" / "scenarios"
+SIGNIFICANT = 3
 MIN_ITEM_CHANGE = 0.5
 ITEM_LABELS = {
     "production_change": "Production change (kt)",
@@ -98,6 +99,22 @@ def load_results(iso3):
         "totals": totals_table(production),
         "animal": animal_production(baseline),
     }
+
+
+def significant(table, digits=SIGNIFICANT):
+    """
+    Rounds every cell to a few significant digits, so small policy levers
+    and large shares both stay readable; removes negative zeros.
+
+    Arguments:
+        table (pandas.DataFrame): numbers
+        digits (int): significant digits
+
+    Returns:
+        pandas.DataFrame: the rounded table.
+    """
+    rounded = table.map(lambda v: float(f"{v:.{digits}g}") if pd.notna(v) else v)
+    return rounded + 0.0
 
 
 def run_ids(share, mix, include_aquatic, stop_exports):
@@ -204,7 +221,7 @@ def diet_table(results, shares, mixes, include_aquatic):
     table = frame(data, keys, show_exports=False)
     table = table.reindex([*order, "Food energy (kcal)"])
     table.index.name = "Protein (g per person per day)"
-    return table.round(1) + 0.0
+    return significant(table)
 
 
 def livestock_table(results, shares, mixes, exports, include_aquatic):
@@ -237,7 +254,7 @@ def livestock_table(results, shares, mixes, exports, include_aquatic):
         )
     table = frame(data, keys).fillna(0.0)
     table.index.name = "Production change (%)"
-    return table.round(0) + 0.0
+    return significant(table)
 
 
 def land_table(results, shares, mixes, exports, include_aquatic):
@@ -262,7 +279,7 @@ def land_table(results, shares, mixes, exports, include_aquatic):
         data[(mix, stop, share)] = row.rename(LAND_ROWS)
     table = frame(data, keys)
     table.index.name = "Land"
-    return table.astype(float).round(1) + 0.0
+    return significant(table.astype(float))
 
 
 def item_table(results, variable, shares, mixes, exports, include_aquatic, category):
@@ -303,7 +320,7 @@ def item_table(results, variable, shares, mixes, exports, include_aquatic, categ
     order = table.abs().max(axis=1).sort_values(ascending=False).index
     table = table.reindex(order)
     table.index.name = ITEM_LABELS.get(variable, variable)
-    return table.round(0) + 0.0
+    return significant(table)
 
 
 def curve(results, mix, include_aquatic, stop_exports, variable):
@@ -323,6 +340,26 @@ def curve(results, mix, include_aquatic, stop_exports, variable):
     shares = range(0, 101, 5)
     ids = [run_ids(s, mix, include_aquatic, stop_exports)[1] for s in shares]
     return pd.Series(results["totals"].loc[ids, variable].values, index=shares)
+
+
+def point(results, share, mix, include_aquatic, stop_exports, variable):
+    """
+    One production total of one run, also for shares between slider
+    positions (policy levers).
+
+    Arguments:
+        results (dict): output of load_results
+        share (float): percent replaced
+        mix (str): substitute mix
+        include_aquatic (bool): whether fish is replaced too
+        stop_exports (bool): whether livestock exports stop
+        variable (str): a totals column
+
+    Returns:
+        float: the value.
+    """
+    scenario = run_ids(share, mix, include_aquatic, stop_exports)[1]
+    return results["totals"].loc[scenario, variable]
 
 
 def label_ends(ax, ends, x=100):
@@ -404,6 +441,28 @@ def kcal_figure(results, mixes, include_aquatic, highlight=None):
     return fig
 
 
+def area_range(values):
+    """
+    Writes a range of areas for a title: in Mha from 0.1 Mha up, otherwise
+    in hectares (policy levers).
+
+    Arguments:
+        values (list[float]): areas (Mha)
+
+    Returns:
+        str: e.g. "19–26 Mha" or "3,220 ha".
+    """
+    if max(abs(v) for v in values) >= 0.1:
+        low, high = f"{min(values):.3g}", f"{max(values):.3g}"
+        unit = "Mha"
+    else:
+        low, high = (
+            f"{float(f'{v * 1e6:.3g}'):,.0f}" for v in (min(values), max(values))
+        )
+        unit = "ha"
+    return f"{low}–{high} {unit}" if low != high else f"{low} {unit}"
+
+
 def land_figure(results, mixes, exports, include_aquatic, highlight=None):
     """
     Cropland freed, needed and left over against the share replaced: one
@@ -433,18 +492,19 @@ def land_figure(results, mixes, exports, include_aquatic, highlight=None):
                 ax.plot(values.index, values.values, style, color=color)
                 if mix == mixes[0]:
                     ends.append((values.iloc[-1], f"  {label}", color))
+                share = 100 if highlight is None else highlight
+                value = point(results, share, mix, include_aquatic, stop, variable)
                 if variable == "cropland_left_over":
-                    left.append(values[100 if highlight is None else highlight])
+                    left.append(value / 1e6)
                 if highlight is not None:
-                    ax.plot([highlight], [values[highlight]], "o", color=color)
+                    ax.plot([highlight], [value / 1e6], "o", color=color)
         label_ends(ax, ends)
         ax.set_title(f"Livestock {EXPORT_LABELS[stop]}", loc="left", fontsize=10)
         ax.set_xlabel("Animal protein replaced (%)")
     axes[0][0].set_ylabel("Cropland (Mha)")
     share = "all" if highlight is None else f"{highlight} % of"
-    amount = f"{min(left):.0f}–{max(left):.0f}" if len(left) > 1 else f"{left[0]:.1f}"
     fig.suptitle(
-        f"Replacing {share} animal protein leaves {amount} Mha "
+        f"Replacing {share} animal protein leaves {area_range(left)} "
         f"of cropland beyond the substitutes ({country_name(results['iso3'])})",
         x=0.01,
         ha="left",
@@ -499,16 +559,18 @@ def notebook_name(iso3, name):
 
 def scenario_parameters(iso3, row):
     """
-    Parameters of one named share scenario's notebook.
+    Parameters of one named scenario's notebook.
 
     Arguments:
         iso3 (str): the country
-        row: a scenarios.csv row of type share
+        row: a scenarios.csv row with a share (levers resolved)
 
     Returns:
         dict: papermill parameters.
     """
-    share = round(100 * row.share)
+    share = round(100 * row.share, ID_DECIMALS)
+    if share == round(share):
+        share = round(share)
     return {
         "iso3": iso3,
         "title": row.name,
@@ -523,21 +585,20 @@ def scenario_parameters(iso3, row):
 
 def notebook_jobs(iso3, tables):
     """
-    Lists the notebooks to generate, one per named scenario of the country.
-    Guideline diet
-    and policy lever scenarios are skipped until the model runs them
-    (step 6).
+    Lists the notebooks to generate, one per named scenario of the country
+    that has a share (share scenarios and resolved policy levers). Guideline
+    diets are skipped until the model runs them (step 6).
 
     Arguments:
         iso3 (str): the country
-        tables (dict[str, pandas.DataFrame]): output of load_scenarios
+        tables (dict[str, pandas.DataFrame]): output of diet.country_tables
 
     Returns:
         list[tuple[str, dict]]: file name and parameters per notebook.
     """
     jobs = []
     for row in named_scenarios(tables, iso3).itertuples():
-        if row.type != "share":
+        if pd.isna(row.share):
             print(f"Skipped {row.id}: {row.type} scenarios run from step 6")
             continue
         jobs.append((notebook_name(iso3, row.name), scenario_parameters(iso3, row)))
@@ -587,9 +648,10 @@ def main(iso3="USA"):
     Returns:
         list[pathlib.Path]: the notebooks written.
     """
-    paths = generate(iso3, notebook_jobs(iso3, load_scenarios()))
+    tables = country_tables(load_baseline(iso3))
+    paths = generate(iso3, notebook_jobs(iso3, tables))
     if not paths:
-        print("No named share scenarios in scenarios.csv: no notebooks written")
+        print("No named scenarios with a share for this country: no notebooks")
     for path in paths:
         print(
             f"Wrote {path.relative_to(REPO_ROOT)} ({path.stat().st_size / 1e3:.0f} kB)"

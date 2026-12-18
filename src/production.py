@@ -31,7 +31,14 @@ from src.config import (
     load_config,
     load_parameters,
 )
-from src.diet import item_table, population, protein_tonnes, scenario_id
+from src.diet import (
+    SCENARIO_PATTERN,
+    item_table,
+    key_percent,
+    population,
+    protein_tonnes,
+    scenario_id,
+)
 from src.plot_style import (
     CONTEXT_GREY,
     MUTED,
@@ -40,7 +47,7 @@ from src.plot_style import (
     save_figure,
     use_style,
 )
-from src.scenarios import load_scenarios, model_runs
+from src.scenarios import model_runs
 from src.trade_network import (
     PRODUCTION_COLUMNS,
     TRADE_COLUMNS,
@@ -61,7 +68,6 @@ PASTURE_ITEM = "Permanent meadows and pastures"
 HAY_AREA = "hay_area_{iso3}"
 NO_EXPORTS = "_no_exports"
 NON_FOOD_USES = ["feed", "processing", "other_uses", "losses"]
-SCENARIO_PATTERN = r"share_(\d+)_(.+?)(_land_only)?(_no_exports)?$"
 THOUSAND = 1000
 SCL_ELEMENTS = {
     "production": "Production",
@@ -794,7 +800,7 @@ def totals_table(table):
     wide = totals.pivot(index="scenario", columns="variable", values="value")
     parts = wide.index.str.extract(SCENARIO_PATTERN)
     return wide.assign(
-        share=parts[0].astype(int).values,
+        share=parts[0].map(key_percent).values,
         mix=parts[1].values,
         exports=parts[3].isna().map({True: "kept", False: "stopped"}).values,
     )
@@ -899,11 +905,13 @@ def main(iso3="USA"):
     Returns:
         pathlib.Path: the CSV written to data/processed/.
     """
-    from src.diet import load_baseline
+    from src.diet import country_tables, load_baseline
 
     parameters = load_parameters()
-    prep = prepare(iso3, load_baseline(iso3), parameters)
-    table = sweep(iso3, load_diets(iso3), prep, model_runs(load_scenarios(), iso3))
+    baseline = load_baseline(iso3)
+    prep = prepare(iso3, baseline, parameters)
+    runs = model_runs(country_tables(baseline), iso3)
+    table = sweep(iso3, load_diets(iso3), prep, runs)
     path = DATA_PROCESSED / f"production_{iso3}.csv"
     table.to_csv(path, index=False)
     print(f"Wrote {len(table)} rows to {path}")

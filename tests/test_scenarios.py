@@ -1,5 +1,6 @@
 """Tests for src/scenarios.py and the CSVs in config/scenarios/."""
 
+import pandas as pd
 import pytest
 
 from src import scenarios
@@ -306,3 +307,55 @@ def test_model_runs_and_named_scenarios_keep_one_country(tmp_path):
     assert 0.33 not in scenarios.model_runs(tables, "USA")["share"].tolist()
     assert 0.33 in scenarios.model_runs(tables, "DEU")["share"].tolist()
     assert list(scenarios.named_scenarios(tables, "DEU")["id"]) == ["de"]
+
+
+def test_lever_share_is_protein_shifted_over_supply():
+    """
+    Tests 1000 meals x 20 g x 5 % = 1000 g against a supply of 1e6 g.
+    """
+    lever = {
+        "meals_per_year": 1000,
+        "animal_protein_g_per_meal": 20,
+        "shift_share": 0.05,
+    }
+    assert scenarios.lever_share(lever, 1e6) == pytest.approx(0.001)
+
+
+def test_resolve_levers_fills_lever_shares_by_fish_setting(tmp_path):
+    """
+    Tests that the lever scenario (fish replaced) uses the supply with fish,
+    and that share and guideline rows keep their shares.
+    """
+    tables = scenarios.load_scenarios(write_tables(tmp_path))
+    resolved = scenarios.resolve_levers(tables, {True: 1e9, False: 5e8})
+    rows = resolved["scenarios"].set_index("id")
+    # federal: 1e6 meals x 20 g x 0.05 = 1e6 g over 1e9 g
+    assert rows.loc["meals", "share"] == pytest.approx(0.001)
+    assert rows.loc["half", "share"] == 0.5
+    assert pd.isna(rows.loc["eat", "share"])
+    assert pd.isna(tables["scenarios"].set_index("id").loc["meals", "share"])
+
+
+def test_lever_scenario_can_join_several_levers(tmp_path):
+    """
+    Tests that "a+b" adds both levers' shares and an unknown lever in the
+    list is reported.
+    """
+    levers = VALID["policy_levers"] + ["schools,Schools,2000000,10,0.05,Test,"]
+    named = VALID["scenarios"] + [
+        "both,USA,Both,policy_lever,,federal+schools,true,current,false,All,Test",
+    ]
+    write_tables(tmp_path, scenarios=named, policy_levers=levers)
+    tables = scenarios.load_scenarios(tmp_path)
+    resolved = scenarios.resolve_levers(tables, {True: 1e9, False: 5e8})
+    # 1e6 g (federal) + 2e6 x 10 x 0.05 = 1e6 g (schools), over 1e9 g
+    assert resolved["scenarios"].set_index("id").loc["both", "share"] == (
+        pytest.approx(0.002)
+    )
+    bad = VALID["scenarios"][:1] + [
+        "x,USA,X,policy_lever,,federal+nope,true,current,false,X,Test",
+    ]
+    problems = problems_for(tmp_path, scenarios=bad, policy_levers=levers)
+    assert problems == [
+        "scenarios.csv row 2, column reference: 'nope' not found in policy_levers.csv"
+    ]

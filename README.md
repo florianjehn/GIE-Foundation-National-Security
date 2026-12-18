@@ -25,8 +25,13 @@ in six steps, for any country (US first, then Germany and the EU).
    record; protein above that comes from the other foods in the mix.
    Guideline diets (EAT-Lancet, the US healthy vegetarian
    pattern) and concrete policy levers (school meals, federal purchasing) are
-   named scenarios on the same scale. Each named scenario belongs to one
-   country. All scenarios are defined in plain CSV files in
+   named scenarios on the same scale. A policy lever becomes a
+   national-equivalent share: meals per year × animal protein per meal ×
+   shift, over the country's animal protein supply. The first US examples
+   (school lunches, military dining, state prisons and jails, and all three
+   at once) are
+   placeholders from the GIE Foundation strategy until the policy map
+   arrives. Each named scenario belongs to one country. All scenarios are defined in plain CSV files in
    `config/scenarios/` that anyone can edit.
 3. **Production and inputs.** Livestock production and imports fall with
    demand, in proportion to their current shares; exports stay. Feed falls by
@@ -71,7 +76,9 @@ with results and those that also have named policy scenarios. A slider sets
 the share replaced, 1–10 % in 1 % steps, starting at 5 %; a country's named
 scenarios from `scenarios.csv` appear as buttons above it. Extended options
 switch the slider to 1–100 %, switch between the two substitute mixes and
-stop livestock exports. Every chart can be downloaded as a PNG that states
+stop livestock exports, and show the farm animals spared each year (in the
+country and abroad, from FAOSTAT slaughter and herd counts per tonne; fish
+not yet). Every chart can be downloaded as a PNG that states
 the scenario in its title, and as a CSV of the numbers behind it. A second
 page explains how the model works and its key assumptions. Run `uv run python src/grid.py USA`, then
 `uv run python -m http.server -d docs` and open http://localhost:8000.
@@ -111,7 +118,7 @@ flowchart TD
         download["download.py<br/>fetch raw data to data/raw/"]
         trade_network["trade_network.py<br/>trade matrix + re-export correction<br/>+ farm origin of processed food"]
         baseline["baseline.py<br/>what the country eats, produces, imports<br/>+ food groups, checked against USDA"]
-        diet["diet.py<br/>scenario demand per food item<br/>(share sweep built; guideline diets, levers: step 6)"]
+        diet["diet.py<br/>scenario demand per food item<br/>(share sweep and policy levers built;<br/>guideline diets: step 6)"]
         production["production.py<br/>livestock, feed, freed land, substitutes"]
         inputs["inputs.py<br/>N, P, K, gas, pesticides, energy"]
         trade["trade.py<br/>imports by partner country"]
@@ -119,6 +126,7 @@ flowchart TD
         shocks["shocks.py<br/>fertilizer cutoff, gas spike, Brazil soy"]
         buffer["buffer.py<br/>meat buffer: size, speed, cost"]
         impacts["impacts.py<br/>money, emissions, health"]
+        animals["animals.py<br/>farm animals spared:<br/>in the country and abroad"]
         grid["grid.py<br/>precomputed scenario grid"]
     end
 
@@ -157,6 +165,9 @@ flowchart TD
     trade_network -->|Brazil soy| shocks
     baseline --> buffer
     production --> impacts
+    production --> animals
+    download --> animals
+    animals --> grid
     trade --> impacts
     diet -->|health| impacts
     diet & production --> grid
@@ -176,7 +187,7 @@ flowchart TD
     classDef data fill:#FFFFFF,color:#4F4F4F,stroke:#D6D6D3
 
     class fao,usda,baci,risk,ne,lit,cfg,scen,tree_csv,paper data
-    class config,plot_style,download,scenarios,commodity_tree,trade_network,baseline built
+    class config,plot_style,download,scenarios,commodity_tree,trade_network,baseline,animals built
     class diet progress
     class production built
     class grid,site,notebooks progress

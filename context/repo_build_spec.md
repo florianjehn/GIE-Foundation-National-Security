@@ -12,7 +12,7 @@ In the project folder (`.../260817 Kickstarting for Good Research Lead aka Vegan
 
 1. `white_paper_outline.md`: the paper this repo feeds. Every module exists to produce a section's numbers or figures.
 2. `style_guide.md`: GIE Foundation style. Section 8 (charts), section 9 (web), section 12 (code conventions) are binding for this repo.
-3. `Misc/GIE Foundation - Food Security is National Security - Strategy (December 2026).pdf`: the policy mechanisms and the numbers the program already uses.
+3. The GIE Foundation strategy (December 2026; internal, not in the repo, see CLAUDE.md): the policy mechanisms and the numbers the program already uses.
 4. `Interactive assumption mapping/assumptions.txt`, section M1: the resilience claims the model has to test, including the "livestock is a buffer" counterargument.
 5. pytradeshifts: https://github.com/allfed/pytradeshifts (read its `CLAUDE.md`, `src/model.py`, `src/preprocessing.py`, `src/utils.py`).
 
@@ -242,7 +242,7 @@ If time runs short: drop the gas-spike pass-through to energy (keep fertilizer),
 
 - Don't add a full economic equilibrium model. Prices only enter through the parameterized elasticities in `shocks.py`.
 - Don't model sub-national units yet.
-- Don't model feed additives (lysine, amino acids, veterinary drugs); out of scope by decision.
+- Feed additives: lysine and methionine (and vitamins with good feed-share data) are in scope since 2026-12-18; see CLAUDE.md section 3. No veterinary drugs.
 - Don't use the Caldara & Iacoviello GPR index in the weighting. It is only a candidate for a context figure in section I.
 - Don't hide assumptions in code. If it's a number, it goes in `parameters.yaml`.
 

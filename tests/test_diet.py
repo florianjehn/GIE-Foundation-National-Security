@@ -130,6 +130,34 @@ def test_scenario_id():
     )
 
 
+def test_share_key_keeps_lever_shares_below_one_percent():
+    """
+    Tests whole percents as three digits and small shares with four decimals,
+    and that key_percent reads both back.
+    """
+    assert diet.share_key(0.07) == "007"
+    assert diet.share_key(0.29) == "029"
+    assert diet.share_key(0.000246) == "0p0246"
+    assert diet.scenario_id(0.000246, "current", True) == "share_0p0246_current"
+    assert diet.key_percent("007") == 7.0
+    assert diet.key_percent("0p0246") == 0.0246
+
+
+def test_animal_protein_per_year_counts_fish_only_when_replaced():
+    """
+    Tests 10 g meat and 5 g fish per person and day for 1000 people.
+    """
+    baseline = pd.DataFrame(
+        {
+            "variable": ["protein_per_capita_day"] * 3 + ["population"],
+            "category": ["land_animal", "aquatic", "plant_protein", None],
+            "value": [10.0, 5.0, 7.0, 1000.0],
+        }
+    )
+    assert diet.animal_protein_per_year(baseline, True) == 15 * 1000 * 365
+    assert diet.animal_protein_per_year(baseline, False) == 10 * 1000 * 365
+
+
 def test_allocate_moves_protein_above_cap_to_other_groups():
     """
     Tests 10 g split 0.5/0.3/0.2 with nuts capped at 2 g: nuts would get 3 g,
